@@ -1,0 +1,15 @@
+{
+  "_ajuda": "Mensagens do botão MENSAGENS (envelope), a mais nova em cima. 'de' = quem mandou. 'foto' = 'srShiranui' ou o caminho de uma imagem. 'texto' = lista de parágrafos.",
+  "mensagens": [
+    {
+      "id": "boas-vindas",
+      "de": "Sr. Shiranui",
+      "foto": "srShiranui",
+      "texto": [
+        "Boas-vindas ao novo site do ARCHIRIDION!",
+        "Esta é a nossa nova casa: os contratos, as mesas e as novidades ficam todos aqui. Ainda estamos construindo cada canto dela, então volte sempre.",
+        "Nos vemos na mesa."
+      ]
+    }
+  ]
+}

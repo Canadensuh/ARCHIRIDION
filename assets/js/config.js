@@ -58,7 +58,7 @@ export const CONFIG = {
     // Link EXATO do projeto "ARCHIRIDION O RPG" (data/exibicao/cenas.js), cor #270000.
     // Chat do Discord (StreamKit) que aparece DENTRO da TV (canto inferior direito da tela inicial).
     // Ele só abre pela PONTE local: rode tools/INICIAR-CHAT.bat (Discord aberto no PC) e abra o site
-    // por localhost / 127.0.0.1 (Live Server). Vazio = tela apagada.
+    // por localhost / 127.0.0.1 (Live Server). Vazio ou Discord fechado = tela SEM SINAL.
     chat: 'https://streamkit.discord.com/overlay/chat/963280082221269062/1347718360263295036?icon=true&online=true&logo=white&text_color=%23ffffff&text_size=14&text_outline_color=%23000000&text_outline_size=0&text_shadow_color=%23000000&text_shadow_size=0&bg_color=%23270000&bg_opacity=0.95&bg_shadow_color=%23000000&bg_shadow_size=0&invite_code=VJeNq2aDKq&limit_speaking=false&small_avatars=false&hide_names=false&fade_chat=0&streamer_avatar_first=false',
   },
 };

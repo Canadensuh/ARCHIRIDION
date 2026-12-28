@@ -19,6 +19,16 @@ const SONS = {
   tap: asset('audios/efeitos/tabuleiro/tap-click.wav'),          // clique dos botões
   bloqueado: asset('audios/efeitos/clash-coin/coin-fail.wav'),   // botão BLOQUEADO (ainda sem função) — arquivo coin-fail
 };
+/* SALA DE CONTROLE e COFRE: ainda no Cloudinary; só baixam quando tocam pela primeira vez */
+const nuvem = (arquivo) => `https://res.cloudinary.com/ddzhvrcai/video/upload/${arquivo}`;
+const SONS_SOB_DEMANDA = {
+  tvLiga: nuvem('v1772411884/UI_TV_On_fgywg1.wav'),              // mouse em cima de uma câmera
+  cameraAbre: nuvem('v1772411650/Theater_o6jmti.mp3'),           // câmera em tela cheia
+  cameraFecha: nuvem('v1782684596/Cam_Exit_rqyqku.ogg'),         // volta para a grade
+  cameraClique: nuvem('v1782684889/Camera_Som_fmu8s7.ogg'),      // de vez em quando
+  suspense: nuvem('v1782684831/Supense_kenl1h.mp3'),             // a cada minuto com a sala aberta
+  cadeado: nuvem('v1772411531/004_BattleUI_ClickMenuButton_a_v1_h3ined.wav'),   // cadeado do Cofre
+};
 const cacheSom = {};   // um <audio> pré-carregado por som; cada toque usa uma cópia
 for (const [nome, url] of Object.entries(SONS)) cacheSom[nome] = Object.assign(new Audio(url), { preload: 'auto' });
 
@@ -27,15 +37,17 @@ const volEfeitos = () => {
   return s.volumeGeral * s.volumeEfeitos;
 };
 
+/** Toca um efeito. Devolve o <audio> (para poder parar) ou null. */
 export function sfx(nome) {
-  const url = SONS[nome];
-  if (!url || volEfeitos() <= 0) return;
+  const url = SONS[nome] || SONS_SOB_DEMANDA[nome];
+  if (!url || volEfeitos() <= 0) return null;
   try {
     const base = cacheSom[nome] || (cacheSom[nome] = Object.assign(new Audio(url), { preload: 'auto' }));
     const a = base.cloneNode();
     a.volume = Math.min(1, volEfeitos());
     a.play().catch(() => {});
-  } catch { /* áudio indisponível */ }
+    return a;
+  } catch { return null; /* áudio indisponível */ }
 }
 
 /** Chamado no primeiro gesto do usuário (política de autoplay dos navegadores). */
@@ -71,6 +83,13 @@ export function stopMusic() {
     music.pause();
     music = null;
   }
+}
+
+/** A MESA tem o próprio som: a música do Lobby pausa ao descer e continua de onde parou ao subir. */
+export function pausarMusica(pausar) {
+  if (!music) return;
+  if (pausar) music.pause();
+  else music.play().catch(() => {});
 }
 
 on('settings', () => {

@@ -341,147 +341,147 @@ window.CATALOGO = (function () {
         { id:'manopla-do-destino', name:'MANOPLA DO DESTINO',
           icon:A('itens/wrist-guards.png'),
           category:'ARMA', level:3, effect:'AUMENTO_DE_DANO',
-          desc:'Uma manopla robusta e desgastada, capaz de potencializar qualquer golpe desferido por seu usuário, independentemente do tipo de dano causado. Seus ataques causam +10 de dano.',
+          desc:'Uma manopla robusta e desgastada, capaz de potencializar qualquer golpe desferido por seu usuário, independentemente do tipo de dano causado.',
           skill:['Armas Contundentes','Luta'],
           bonus:[{skill:'Luta',value:6},{skill:'Armas Contundentes',value:6}] },
 
         { id:'guarda-gasta', name:'GUARDA GASTA',
           icon:A('itens/worn-hilt.png'),
           category:'ARMA', level:1, effect:'AUMENTO_DE_DANO_CONTUNDENTE',
-          desc:'Apenas o cabo de uma katana, com a guarda desgastada pelo tempo e sem a lâmina. Seus golpes causam +5 de dano contundente.',
+          desc:'Apenas o cabo de uma katana, com a guarda desgastada pelo tempo e sem a lâmina. Leve, ainda serve para golpes contundentes.',
           skill:['Armas Contundentes','Armas Cortantes'],
           bonus:[{skill:'Armas Contundentes',value:6},{skill:'Armas Cortantes',value:6}] },
 
         { id:'martelo-voraz', name:'MARTELO VORAZ',
           icon:A('itens/voracious-hammer.png'),
           category:'ARMA', level:3, effect:'TREMOR',
-          desc:'Um martelo pesado e brutal, projetado para esmagar tudo em seu caminho. Seus ataques causam +10 de dano contundente e aplicam Tremor quando crítico.',
+          desc:'Um martelo pesado e brutal, projetado para esmagar tudo em seu caminho. Aplica Tremor quando crítico.',
           skill:['Armas Contundentes','Luta'], bonus:[] },
 
         { id:'interminavel', name:'INTERMINÁVEL',
           icon:A('itens/unbending.png'),
           category:'ARMA', level:4, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Uma espada de lâmina longa e afiada, cuja aparência transmite a sensação de uma arma que jamais deixará de cumprir seu propósito. Seus ataques causam +15 de dano cortante.',
+          desc:'Uma espada de lâmina longa e afiada, cuja aparência transmite a sensação de uma arma que jamais deixará de cumprir seu propósito.',
           skill:['Armas Cortantes','Luta'], bonus:[] },
 
         { id:'corte-violeta', name:'CORTE VIOLETA',
           icon:A('itens/tailor-s-scissors.png'),
           category:'ARMA', level:2, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Uma grande tesoura de cabo violeta, com lâminas pesadas capazes de abrir cortes profundos. Seus ataques causam +7 de dano cortante.',
+          desc:'Uma grande tesoura de cabo violeta, com lâminas pesadas capazes de abrir cortes profundos.',
           skill:['Armas Cortantes','Crime'], bonus:[] },
 
         { id:'bengala', name:'BENGALA',
           icon:A('itens/short-cane-sword.png'),
           category:'ARMA', level:1, effect:'AUMENTO_DE_DANO_CONTUNDENTE',
-          desc:'Uma bengala simples e resistente, capaz de ser utilizada para golpear inimigos. Seus ataques causam +5 de dano contundente.',
+          desc:'Uma bengala simples e resistente, capaz de ser utilizada para golpear inimigos.',
           skill:['Luta','Fortitude'], bonus:[] },
 
         { id:'sylver-bite', name:'SYLVER BITE',
           icon:A('itens/severed-snake-head.png'),
           category:'ARMA', level:1, effect:'ENVENENAMENTO',
-          desc:'A cabeça decapitada de uma serpente sylveris cujo veneno continua ativo mesmo após a morte. Seus ataques causam +4 de dano perfurante e aplicam +5 de dano de Envenenamento por +1 turno.',
+          desc:'A cabeça decapitada de uma serpente sylveris cujo veneno continua ativo mesmo após a morte. Cada acerto aplica Envenenamento de +5 por 1 turno.',
           skill:['Sobrevivência','Luta'], bonus:[] },
 
         { id:'estilete-enferrujado', name:'ESTILETE ENFERRUJADO',
           icon:A('itens/rusted-cutting-knife.png'),
           category:'ARMA', level:1, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Um estilete velho e enferrujado, com uma lâmina deteriorada que ainda consegue provocar cortes profundos. Seus ataques causam +5 de dano cortante.',
+          desc:'Um estilete velho e enferrujado, com uma lâmina deteriorada que ainda consegue provocar cortes profundos.',
           skill:['Armas Perfurantes','Crime'], bonus:[] },
 
         { id:'parasol', name:'PARASOL',
           icon:A('itens/ragged-umbrella.png'),
           category:'ARMA', level:2, effect:'AFUNDADO',
-          desc:'Um guarda-chuva rasgado, pertencente a uma anomalia raposa. Seus ataques causam +7 de dano perfurante e aplica Afundamento quando crítico.',
+          desc:'Um guarda-chuva rasgado, pertencente a uma anomalia raposa. Sua ponta perfura os alvos e aplica Afundamento quando crítico.',
           skill:['Reflexos','Luta'], bonus:[] },
 
         { id:'ferrugem', name:'FERRUGEM',
           icon:A('itens/oil-gunked-spanner.png'),
           category:'ARMA', level:1, effect:'AUMENTO_DE_DANO_CONTUNDENTE',
-          desc:'Uma chave enferrujada e pesada, usada para golpear inimigos com a força do metal. Seus ataques causam +5 de dano contundente.',
+          desc:'Uma chave enferrujada e pesada, usada para golpear inimigos com a força do metal.',
           skill:['Armas Contundentes','Profissão'], bonus:[] },
 
         { id:'estaca-tres-cabecas', name:'ESTACA TRÊS CABEÇAS',
           icon:A('itens/gathering-skulls.png'),
           category:'ARMA', level:2, effect:'SANIDADE',
-          desc:'Uma estaca de madeira que sustenta três crânios empalados. Seus ataques causam +5 de dano perfurante e, quando críticos, causam +5 de dano à Sanidade.',
+          desc:'Uma estaca de madeira que sustenta três crânios empalados. Quando crítico, o alvo também perde 5 de Sanidade.',
           skill:['Luta','Intimidação'], bonus:[] },
 
         { id:'estilhaco', name:'ESTILHAÇO',
           icon:A('itens/fractured-blade.png'),
           category:'ARMA', level:1, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Um fragmento de espada quebrada que ainda conserva parte de seu fio, permitindo golpes cortantes apesar de sua estrutura danificada. Seus ataques causam +5 de dano cortante.',
+          desc:'Um fragmento de espada quebrada que ainda conserva parte de seu fio, permitindo golpes cortantes apesar de sua estrutura danificada.',
           skill:['Armas Cortantes','Percepção'], bonus:[] },
 
         { id:'equalizador', name:'EQUALIZADOR',
           icon:A('itens/equalizer.png'),
           category:'ARMA', level:4, effect:'AUMENTO_DE_DANO_PERFURANTE',
-          desc:'Uma pistola de alto calibre, projetada para neutralizar ameaças com disparos precisos e letais. Seus disparos causam +15 de dano perfurante.',
+          desc:'Uma pistola de alto calibre, projetada para neutralizar ameaças com disparos precisos e letais.',
           skill:['Pontaria','Determinação'], bonus:[] },
 
         { id:'devocao', name:'DEVOÇÃO',
           icon:A('itens/devotion.png'),
           category:'ARMA', level:3, effect:'SANGRAMENTO',
-          desc:'Uma estaca de madeira marcada por sangue na ponta, usada para perfurar os inimigos em rituais brutais. Seus ataques causam +10 de dano perfurante e, quando críticos, aplicam Sangramento causando +5 de dano por +1 turno e recuperam +5 de Vida para o usuário.',
+          desc:'Uma estaca de madeira marcada por sangue na ponta, usada em rituais brutais. Quando crítico, aplica Sangramento de +5 por 1 turno e recupera +5 de Vida do usuário.',
           skill:['Religião do ARCHIRIDION','Armas Perfurantes'], bonus:[] },
 
         { id:'colosso', name:'COLOSSO',
           icon:A('itens/broken-greatsword.png'),
           category:'ARMA', level:4, effect:'TREMOR',
-          desc:'Um enorme cabo de arma, reforçado para suportar impactos brutais e esmagar tudo em seu caminho. Seus ataques causam +15 de dano contundente e aplicam Tremor quando crítico.',
+          desc:'Um enorme cabo de arma, reforçado para suportar impactos brutais e esmagar tudo em seu caminho. Aplica Tremor quando crítico.',
           skill:['Armas Cortantes','Fortitude'], bonus:[] },
 
         { id:'chumbo', name:'CHUMBO',
           icon:A('itens/broken-revolver.png'),
           category:'ARMA', level:2, effect:'AUMENTO_DE_DANO_PERFURANTE',
-          desc:'Um revólver quebrado e desgastado, com o mecanismo danificado, mas ainda capaz de disparar projéteis contra seus alvos. Seus disparos causam +7 de dano perfurante.',
+          desc:'Um revólver quebrado e desgastado, com o mecanismo danificado, mas ainda capaz de disparar projéteis contra seus alvos.',
           skill:['Pontaria','Determinação'], bonus:[] },
 
         { id:'corta-ossos', name:'CORTA-OSSOS',
           icon:A('itens/bloodsevering-blade.png'),
           category:'ARMA', level:2, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Um facão enferrujado, com uma lâmina deteriorada que ainda é capaz de provocar cortes profundos. Seus ataques causam +7 de dano cortante.',
+          desc:'Um facão enferrujado, com uma lâmina deteriorada que ainda é capaz de provocar cortes profundos.',
           skill:['Armas Cortantes','Sobrevivência'], bonus:[] },
 
         { id:'impacto-glacial', name:'IMPACTO GLACIAL',
           icon:A('itens/enrapturing-trance.png'),
           category:'ARMA', level:4, effect:'CONGELAMENTO',
-          desc:'Uma espada formada por um cristal gélido, com uma ponta afiada capaz de perfurar seus alvos e liberar um frio sobrenatural. Seus ataques causam +15 de dano perfurante e aplicam Congelamento quando crítico.',
+          desc:'Uma espada formada por um cristal gélido, com uma ponta afiada que libera um frio sobrenatural. Aplica Congelamento quando crítico.',
           skill:['Armas Cortantes','Determinação'], bonus:[] },
 
         { id:'incandescente', name:'INCANDESCENTE',
           icon:A('itens/bloodflame-sword.png'),
           category:'ARMA', level:4, effect:'QUEIMADURA',
-          desc:'Uma espada cuja lâmina quente queima os alvos. Seus ataques causam +15 de dano cortante e, quando críticos, aplicam +5 de dano de Queimadura por +1 turno.',
+          desc:'Uma espada cuja lâmina quente queima os alvos. Quando crítico, aplica Queimadura de +5 por 1 turno.',
           skill:['Armas Cortantes','Determinação'], bonus:[] },
 
         { id:'punho-de-pedra', name:'PUNHO DE PEDRA',
           icon:A('itens/clasped-sculpture.png'),
           category:'ARMA', level:3, effect:'AUMENTO_DE_DANO_CONTUNDENTE',
-          desc:'Uma arma robusta feita de pedra maciça, moldada para concentrar o impacto dos golpes e esmagar os inimigos. Seus ataques causam +10 de dano contundente.',
+          desc:'Uma arma robusta feita de pedra maciça, moldada para concentrar o impacto dos golpes e esmagar os inimigos.',
           skill:['Armas Contundentes','Fortitude'], bonus:[] },
 
         { id:'steampunk', name:'STEAMPUNK',
           icon:A('itens/charge-type-gloves.png'),
           category:'ARMA', level:4, effect:'POISE',
-          desc:'Uma luva steampunk equipada com um medidor de gás que acumula pressão até atingir 100%, liberando seu potencial máximo de impacto. Seus ataques causam +20 de dano, independentemente do tipo, e aplicam Poise no inimigo por +1 turno quando críticos.',
+          desc:'Uma luva steampunk com um medidor de gás que acumula pressão até 100%, liberando seu potencial máximo de impacto. Aplica Poise no inimigo por 1 turno quando crítico.',
           skill:['Luta','Ciências'], bonus:[] },
 
         { id:'carnificina', name:'CARNIFICINA',
           icon:A('itens/arrested-hymn.png'),
           category:'ARMA', level:3, effect:'SANGRAMENTO',
-          desc:'Uma mão deformada pertencente a uma anomalia, com dedos alongados e garras capazes de rasgar a carne de suas vítimas. Seus ataques causam +10 de dano cortante e quando críticos aplicam Sangramento por +1 turno.',
+          desc:'Uma mão deformada pertencente a uma anomalia, com garras capazes de rasgar a carne de suas vítimas. Aplica Sangramento por 1 turno quando crítico.',
           skill:['Armas Cortantes','Ocultismo'], bonus:[] },
 
         { id:'ponto-vital', name:'PONTO VITAL',
           icon:A('itens/classical-design-letter-opener.png'),
           category:'ARMA', level:2, effect:'AUMENTO_DE_DANO_PERFURANTE',
-          desc:'Uma faca de design clássico, com uma lâmina fina e afiada, ideal para perfurar seus alvos com precisão. Seus ataques causam +7 de dano perfurante.',
+          desc:'Uma faca de design clássico, com uma lâmina fina e afiada, ideal para perfurar seus alvos com precisão.',
           skill:['Armas Perfurantes','Crime'], bonus:[] },
 
         { id:'guilhotina', name:'GUILHOTINA',
           icon:A('itens/lightening-axe.png'),
           category:'ARMA', level:3, effect:'AUMENTO_DE_DANO_CORTANTE',
-          desc:'Um enorme machado de guerra com uma lâmina pesada e afiada, capaz de abrir cortes profundos com golpes devastadores. Seus ataques causam +10 de dano cortante.',
+          desc:'Um enorme machado de guerra com uma lâmina pesada e afiada, capaz de abrir cortes profundos com golpes devastadores.',
           skill:['Armas Cortantes','Luta'], bonus:[] },
 
         /* ==================== UTILITÁRIOS ==================== */
@@ -495,7 +495,7 @@ window.CATALOGO = (function () {
         { id:'fortuna', name:'FORTUNA',
           icon:A('itens/wealth.png'),
           category:'UTILITARIO', level:3, effect:'AUMENTO_DE_MOEDA',
-          desc:'Uma pilha de dinheiro, moedas e sacos repletos de riquezas que concede +5 Moedas ao inventário e +5 Moedas de Clash ao ser coletada.',
+          desc:'Uma pilha de dinheiro, moedas e sacos repletos de riquezas que concede +5 Moedas ao inventário e +5 Moedas de Clash ao ser usada.',
           skill:['Determinação','Enganação'], bonus:[] },
 
         { id:'barril-bambo', name:'BARRIL BAMBO',
@@ -764,7 +764,7 @@ window.CATALOGO = (function () {
         { id:'moeda', name:'MOEDA',
           icon:A('itens/coin.png'),
           category:'UTILITARIO', level:1, effect:'AUMENTO_DE_MOEDA',
-          desc:'Uma moeda encontrada pelo caminho que pode ser adicionada ao inventário, concedendo +1 Moeda ao ser coletada.',
+          desc:'Uma moeda encontrada pelo caminho que pode ser adicionada ao inventário, concedendo +1 Moeda ao ser usada.',
           skill:['Profissão','Atualidades'], bonus:[] },
 
         { id:'luvas-flamejantes', name:'LUVAS FLAMEJANTES',
@@ -917,6 +917,150 @@ window.CATALOGO = (function () {
           skill:['Sobrevivência','Atletismo'], bonus:[] }
     ];
 
+    /* ===== GOLPES DOS PERSONAGENS: o card de cada um =====
+       Aparece com o botão direito no botão de ataque (o mesmo card da LOJA).
+       A chave é o name da arma em FICHA.armas; os números (dano, crítico, limiar, dodge) vêm de lá. */
+    /* (SOCO = Luta + Reflexos · CHUTE = Luta + Acrobacia, para todos) */
+    const GOLPES = {
+        /* 1º lugar: SOCO */
+        'SOCO SIMPLES': { icon: L('imagens/armas/card-soco.webp'), falha: 0, level: 1, effect: 'AUMENTO_DE_DANO_CONTUNDENTE', skill: ['Luta', 'Reflexos'],
+            desc: 'Um soco direto, de punho fechado. Não é o golpe mais forte, mas é rápido e confiável.' },
+        'SOCO ÁGIL': { icon: L('imagens/armas/card-soco.webp'), falha: 0, level: 1, effect: 'AUMENTO_DE_DANO_CONTUNDENTE', skill: ['Luta', 'Reflexos'],
+            desc: 'O soco veloz de Kaio, feito para responder ao inimigo no mesmo instante. No contra-ataque, causa +5 de dano extra.' },
+        'PORRADA': { icon: L('imagens/armas/card-soco.webp'), falha: 0, level: 2, effect: 'ESCUDO', skill: ['Luta', 'Reflexos'],
+            desc: 'Um golpe bruto de Chiharu, com todo o peso do corpo. Quando crítico, Chiharu recebe +5 de Escudo.' },
+        'BASTIÃO': { icon: L('imagens/armas/card-bastiao.webp'), falha: 8, level: 3, effect: 'ESCUDO', skill: ['Armas Contundentes', 'Fortitude'],
+            desc: 'O guarda-chuva fechado de Edgar, pesado como um porrete. Quando crítico, Edgar recebe +2 de Escudo. Maldição: perde 5 de Vida quando entra em Stagger.' },
+        /* 2º lugar: CHUTE */
+        'CHUTE BASICO': { icon: L('imagens/armas/card-chute.webp'), falha: 12, level: 1, effect: 'AUMENTO_DE_DANO_CONTUNDENTE', skill: ['Luta', 'Acrobacia'],
+            desc: 'Um chute com a sola da bota. Bate mais forte que o soco, mas é mais fácil de errar.' },
+        'BICUDA': { icon: L('imagens/armas/card-chute.webp'), falha: 12, level: 2, effect: 'REFORCO_ELEMENTOS', skill: ['Luta', 'Acrobacia'],
+            desc: 'O chute de bico de Chiharu, dado com raiva. Quando crítico, Chiharu recebe +1 ponto de Wrath.' },
+        'PARABELLUM': { icon: L('imagens/armas/card-parabellum.webp'), falha: 10, level: 3, effect: 'SANGRAMENTO', skill: ['Pontaria', 'Determinação'],
+            desc: 'A arma de fogo escondida no guarda-chuva de Edgar. Causa +8 de Sangramento se o alvo estiver com 30 de Vida. Maldição: o recuo tira 5 de Vida de Edgar a cada disparo.' }
+    };
+
+    /* ===== PONTOS DOS TESTES que mexem no jogo (pontos da tabela + bônus dos itens) =====
+         DANO      a arma ou o golpe que tem a perícia no card soma os pontos dela no dano (e no crítico)
+         DODGE     soma na % de desvio de qualquer arma
+         CURA      soma na Vida que os itens recuperam (em si, no grupo e no Kit Médico) */
+    const INFLUENCIA = {
+        DANO: ['Luta', 'Armas Cortantes', 'Armas Contundentes', 'Armas Perfurantes'],
+        DODGE: 'Reflexos',
+        CURA: 'Medicina'
+    };
+    /* ===== LOJA: preço em MOEDAS (as da bolsa, máx. 10) =====
+       Pelo nível do item (1 · 2 · 3 · 4). POR_ITEM: preço próprio.
+       Quem devolve moedas ao usar custa MAIS do que devolve (senão vira moeda infinita). */
+    const PRECOS = {
+        ARMA:       [2, 3, 5, 7],
+        UTILITARIO: [1, 2, 3, 4],
+        POR_ITEM: { 'cupom-violeta': 3, 'cartao-black-gold': 6, 'fortuna': 7, 'urna-dourada': 8 }
+    };
+    /* ===== SEÇÕES DA LOJA (as gavetas do Relicário) =====
+       icone = o item que representa a seção. Cada relíquia fica em UMA seção; as armas entram sozinhas em ARMAS.
+       Relíquia nova: pôr o id aqui (fora da lista ela só aparece na pesquisa). */
+    const LOJAS = [
+        { nome: 'ARMAS', icone: 'guilhotina', categoria: 'ARMA', itens: [] },
+        { nome: 'CURA', icone: 'kit-medico', itens: ['doces-sortidos', 'coxa-de-frango', 'kit-de-sutura', 'bolsa-de-sangue', 'vitalis',
+            'restaurador', 'nevoa', 'kit-medico', 'copo-de-licor', 'vinho-de-reserva'] },
+        { nome: 'COMBATE', icone: 'luvas-flamejantes', itens: ['estaca-de-madeira', 'dupla-de-tijolos', 'prego-gigante', 'rocha-do-sapo', 'barril-bambo',
+            'focinheira', 'corrente-de-ferro', 'formiga-rubi', 'ponta-de-arpao', 'corrosivo', 'luvas-flamejantes', 'incendiario', 'viuva-rubra',
+            'estrela-glacial', 'kryph-king'] },
+        { nome: 'DEFESA', icone: 'elmo-santino', itens: ['botas-espinhadas', 'companheiro-de-pelucia', 'globo-de-cosmus', 'motor-a-gas', 'elmo-santino',
+            'colar-de-diamante', 'medalha-de-archie'] },
+        { nome: 'MÍSTICA', icone: 'boneco-voodoo', itens: ['olhar-fixo', 'boneco-voodoo', 'frasco-do-ossario', 'virtude-de-kadrax', 'virtude-de-krypos',
+            'virtude-de-sylveris', 'contrato-de-sangue', 'esfera-do-vazio', 'cubo-devorador'] },
+        { nome: 'CONHECIMENTO', icone: 'livro-do-corpo-humano', itens: ['livro-esquecido', 'pasta-de-documentos', 'livro-do-corpo-humano', 'estojo-de-escrita',
+            'cracha-de-identificacao', 'chapeu-do-ilusionista', 'manual-de-combate', 'manual-de-armas'] },
+        { nome: 'EXPLORAÇÃO', icone: 'lamparina', itens: ['kit-reparo', 'pilha-de-pedras', 'chama-serena', 'isqueiro', 'bussola-quebrada',
+            'corda-de-sobrevivencia', 'dispositivo-de-alimentacao', 'lamparina', 'lanterna', 'bateria-portatil', 'bolsa-de-comunicacao',
+            'placa-de-circuito', 'visao-noturna', 'chave-mestra'] },
+        { nome: 'RIQUEZAS', icone: 'urna-dourada', itens: ['moeda', 'cupom-violeta', 'cartao-black-gold', 'fortuna', 'urna-dourada'] }
+    ];
+    const precoDe = (item) => PRECOS.POR_ITEM[item.id] || PRECOS[item.category][(item.level || 1) - 1];
+
+    /* chance (%) de um utilitário que dá dano sair CRÍTICO (dano + bonusCritico) */
+    const CHANCE_CRITICO_ITEM = 10;
+
+    /* ===== O QUE CADA ITEM FAZ DE VERDADE =====
+       A descrição (desc) é só o texto; quem vale no jogo é esta tabela. Mudou o número na descrição, mude aqui também.
+       ARMA equipada (slot grande 1 → arma 1 · slot 2 → arma 2):
+         (dano, crítico, limiar e dodge estão em ARMAS, logo abaixo)
+         acerto   aviso que sobe na mesa em todo ataque · critico: aviso só no crítico
+         criticoVida  vida que o usuário recupera no crítico
+       UTILITÁRIO usado (botão direito → SIM; sai do inventário):
+         vida · sanidade · escudo · moedas (as do retrato, máx. 10) · lunacy   → no próprio usuário
+         aliados  o mesmo, nas outras fichas abertas · reviver: vida do aliado morto que volta
+         dano     dano do arremesso, mostrado como um ataque · bonusCritico: a mais quando sai crítico
+         porTurno · turnos   dano por turno (entra no {d} do aviso) · bonusCritico: igual ao de cima
+         noCard   dano que não é arremesso, só para mostrar no card: { dano ou critico, turnos }
+         aviso    efeito no inimigo ou na cena: sobe escrito na mesa e o mestre aplica
+         bloqueiaStagger  quantos staggers a proteção segura
+       UTILITÁRIO que vale só por estar no inventário → carregado: { semStagger, sanidadePelaMetade, acerto, critico }
+       (os bônus de perícia "enquanto carregado" são o campo bonus do próprio item) */
+    const EFEITOS = {
+        'martelo-voraz':        { critico: 'TREMOR' },
+        'sylver-bite':          { acerto: 'ENVENENAMENTO +5 · 1 TURNO' },
+        'parasol':              { critico: 'AFUNDAMENTO' },
+        'estaca-tres-cabecas':  { critico: '-5 DE SANIDADE' },
+        'devocao':              { critico: 'SANGRAMENTO +5 · 1 TURNO', criticoVida: 5 },
+        'colosso':              { critico: 'TREMOR' },
+        'impacto-glacial':      { critico: 'CONGELAMENTO' },
+        'incandescente':        { critico: 'QUEIMADURA +5 · 1 TURNO' },
+        'steampunk':            { critico: 'POISE · 1 TURNO' },
+        'carnificina':          { critico: 'SANGRAMENTO · 1 TURNO' },
+
+
+        'doces-sortidos':       { vida: 10 },
+        'coxa-de-frango':       { vida: 15 },
+        'kit-de-sutura':        { vida: 20 },
+        'bolsa-de-sangue':      { vida: 25 },
+        'vitalis':              { vida: 15, sanidade: 15 },
+        'copo-de-licor':        { sanidade: 10 },
+        'vinho-de-reserva':     { sanidade: 20 },
+        'boneco-voodoo':        { sanidade: 15, aviso: 'INIMIGO -15 DE SANIDADE' },
+        'elmo-santino':         { escudo: 25 },
+        'botas-espinhadas':     { escudo: 15, noCard: { dano: 5 } },
+        'colar-de-diamante':    { escudo: 30, bloqueiaStagger: 1 },
+        'restaurador':          { vida: 15, aliados: { vida: 15 } },
+        'nevoa':                { vida: 20, aliados: { vida: 20 } },
+        'globo-de-cosmus':      { escudo: 15, aliados: { escudo: 15 } },
+        'kit-medico':           { reviver: 20 },
+        'cartao-black-gold':    { moedas: 5 },
+        'cupom-violeta':        { carregado: { reembolso: true } },      // a próxima compra na LOJA volta em moedas e ele é gasto
+        'moeda':                { lunacy: 1 },
+        'fortuna':              { lunacy: 5, moedas: 5 },
+        'urna-dourada':         { lunacy: 9, moedas: 5 },
+
+        'prego-gigante':        { dano: 7, bonusCritico: 3 },
+        'estaca-de-madeira':    { dano: 5, bonusCritico: 3 },
+        'dupla-de-tijolos':     { dano: 12, bonusCritico: 5 },
+        'ponta-de-arpao':       { dano: 15, bonusCritico: 6 },
+        'formiga-rubi':         { dano: 10, bonusCritico: 4, aviso: 'SANGRAMENTO +7 · 2 TURNOS' },
+        'viuva-rubra':          { dano: 15, bonusCritico: 6, aviso: 'ENVENENAMENTO +9 · 2 TURNOS' },
+        'cubo-devorador':       { dano: 30, bonusCritico: 10, vida: 30, sanidade: 30, aviso: 'INIMIGO -30 DE SANIDADE' },
+        'rocha-do-sapo':        { porTurno: 7, turnos: 2, bonusCritico: 3, aviso: 'ENVENENAMENTO +{d} · 2 TURNOS' },
+        'corrosivo':            { porTurno: 10, turnos: 3, bonusCritico: 4, aviso: 'ENVENENAMENTO +{d} · 3 TURNOS' },
+        'incendiario':          { porTurno: 15, turnos: 1, bonusCritico: 5, aviso: 'QUEIMADURA +{d} · 1 TURNO' },
+        'estrela-glacial':      { aviso: 'CONGELAMENTO · 1 TURNO' },
+        'kryph-king':           { aviso: 'CONGELAMENTO E RUPTURA · 1 TURNO' },
+        'barril-bambo':         { aviso: 'TREMOR' },
+        'focinheira':           { aviso: 'INIMIGO -20 DE DANO · 1 TURNO' },
+        'corrente-de-ferro':    { aviso: 'INIMIGO -5 DE DODGE · 1 TURNO' },
+        'contrato-de-sangue':   { aviso: 'CONTRATO DE SANGUE · 1 TURNO' },
+        'esfera-do-vazio':      { aviso: 'TELETRANSPORTE' },
+        'motor-a-gas':          { aviso: '+5 DODGE · +2 ACROBACIA · +2 REFLEXOS' },
+        'frasco-do-ossario':    { aviso: '+3 PONTOS DE UM ELEMENTO' },
+
+        'medalha-de-archie':      { carregado: { semStagger: true } },
+        'companheiro-de-pelucia': { carregado: { sanidadePelaMetade: true } },
+        'luvas-flamejantes':      { carregado: { acerto: 'QUEIMADURA +10 · 1 TURNO' }, noCard: { dano: 10, turnos: 1 } },
+        'virtude-de-kadrax':      { carregado: { critico: 'QUEIMADURA +20 · 1 TURNO' }, noCard: { critico: 20, turnos: 1 } },
+        'virtude-de-krypos':      { carregado: { critico: 'CONGELAMENTO · 1 TURNO' } },
+        'virtude-de-sylveris':    { carregado: { critico: 'ENVENENAMENTO +20 · 1 TURNO' }, noCard: { critico: 20, turnos: 1 } }
+    };
+
     /* ===== JOGADORES DA SESSÃO =====
        Quem senta na mesa. 'peca' = id da peça no tabuleiro (GRID.ALIADOS).
        vidaMax/sanidadeMax/moedas/arma = os da ficha de cada um (valem na mesa
@@ -930,5 +1074,43 @@ window.CATALOGO = (function () {
         { slug: 'kallias-kristallos', peca: 'kallias', pagina: 'kallias-kristallos.html', nome: 'KALLIAS KRISTALLOS', curto: 'KALLIAS', retrato: A('personagens/kallias-kristallos/kallias-square.png'),   vidaMax: 100, sanidadeMax: 100, moedas: 8, arma: IMG.ARMAS.SOCO }
     ];
 
-    return { SUPA, A, IMG, SONS, ASSETS, SINS, SKILLS, DICE, ITEMS_CATALOG, GRID, JOGADORES };
+    /* ===== ARMAS: os números de cada uma =====
+       A arma do inventário SUBSTITUI o golpe do personagem: slot 1 → no lugar do SOCO · slot 2 → no lugar do CHUTE.
+         dano     o dado vai de 1 até aqui            limiar  do limiar até o dano = CRÍTICO
+         critico  bônus do crítico (dano + critico)   dodge   % de chance do desvio perfeito (e o maior valor do dado de desvio)
+         tipo     CORTE · PERFURACAO · CONTUNDENTE (null = qualquer tipo)
+         falha    % de chance de ERRAR, em qualquer um dos dois slots (só o SOCO nunca erra: GOLPES)
+       Arma pesada → mais dano, menos dodge e mais falha. */
+    const ARMAS = {
+        /* nível 1 */
+        'sylver-bite':          { dano: 20, critico: 4,  limiar: 19, dodge: 12, falha: 6,  tipo: 'PERFURACAO' },
+        'bengala':              { dano: 22, critico: 5,  limiar: 21, dodge: 13, falha: 5,  tipo: 'CONTUNDENTE' },
+        'estilete-enferrujado': { dano: 21, critico: 9,  limiar: 19, dodge: 14, falha: 4,  tipo: 'CORTE' },
+        'guarda-gasta':         { dano: 23, critico: 6,  limiar: 22, dodge: 12, falha: 6,  tipo: 'CONTUNDENTE' },
+        'estilhaco':            { dano: 24, critico: 7,  limiar: 23, dodge: 11, falha: 7,  tipo: 'CORTE' },
+        'ferrugem':             { dano: 26, critico: 5,  limiar: 25, dodge: 8,  falha: 10, tipo: 'CONTUNDENTE' },
+        /* nível 2 */
+        'parasol':              { dano: 27, critico: 6,  limiar: 25, dodge: 13, falha: 5,  tipo: 'PERFURACAO' },
+        'ponto-vital':          { dano: 26, critico: 11, limiar: 23, dodge: 14, falha: 4,  tipo: 'PERFURACAO' },
+        'estaca-tres-cabecas':  { dano: 29, critico: 7,  limiar: 28, dodge: 11, falha: 7,  tipo: 'PERFURACAO' },
+        'corte-violeta':        { dano: 30, critico: 7,  limiar: 28, dodge: 10, falha: 8,  tipo: 'CORTE' },
+        'corta-ossos':          { dano: 31, critico: 7,  limiar: 30, dodge: 9,  falha: 9,  tipo: 'CORTE' },
+        'chumbo':               { dano: 32, critico: 10, limiar: 31, dodge: 8,  falha: 10, tipo: 'PERFURACAO' },
+        /* nível 3 */
+        'devocao':              { dano: 33, critico: 8,  limiar: 31, dodge: 11, falha: 7,  tipo: 'PERFURACAO' },
+        'carnificina':          { dano: 34, critico: 9,  limiar: 32, dodge: 10, falha: 8,  tipo: 'CORTE' },
+        'manopla-do-destino':   { dano: 35, critico: 8,  limiar: 33, dodge: 9,  falha: 9,  tipo: null },
+        'punho-de-pedra':       { dano: 37, critico: 8,  limiar: 36, dodge: 7,  falha: 11, tipo: 'CONTUNDENTE' },
+        'martelo-voraz':        { dano: 38, critico: 9,  limiar: 37, dodge: 6,  falha: 12, tipo: 'CONTUNDENTE' },
+        'guilhotina':           { dano: 40, critico: 12, limiar: 39, dodge: 5,  falha: 13, tipo: 'CORTE' },
+        /* nível 4 */
+        'impacto-glacial':      { dano: 41, critico: 10, limiar: 39, dodge: 11, falha: 7,  tipo: 'PERFURACAO' },
+        'incandescente':        { dano: 42, critico: 9,  limiar: 40, dodge: 10, falha: 8,  tipo: 'CORTE' },
+        'equalizador':          { dano: 42, critico: 15, limiar: 40, dodge: 8,  falha: 10, tipo: 'PERFURACAO' },
+        'interminavel':         { dano: 43, critico: 10, limiar: 41, dodge: 9,  falha: 9,  tipo: 'CORTE' },
+        'steampunk':            { dano: 46, critico: 12, limiar: 45, dodge: 6,  falha: 12, tipo: null },
+        'colosso':              { dano: 48, critico: 12, limiar: 47, dodge: 4,  falha: 14, tipo: 'CONTUNDENTE' }
+    };
+
+    return { SUPA, A, IMG, SONS, ASSETS, SINS, SKILLS, DICE, ITEMS_CATALOG, ARMAS, GOLPES, INFLUENCIA, PRECOS, precoDe, LOJAS, CHANCE_CRITICO_ITEM, EFEITOS, GRID, JOGADORES };
 })();

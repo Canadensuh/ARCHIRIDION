@@ -10,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inconsolata:wght@300;400;500;700;900&family=New+Rocker&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="ficha/ficha.css?v=20261220k">
+    <link rel="stylesheet" href="ficha/ficha.css?v=20261228p">
+    <link rel="stylesheet" href="ficha/loja.css?v=20261228c">
     <link rel="stylesheet" href="../assets/css/cursor.css">
     <script type="importmap">
     {
@@ -25,7 +26,7 @@
 <body>
 <div class="janela" id="janela"><div class="palco" id="palco"></div></div>
 
-<script src="ficha/catalogo.js?v=20261220k"></script>
+<script src="ficha/catalogo.js?v=20261228i"></script>
 <script>
 /* ==================================================================
    FICHA — KAIO THAUAN
@@ -74,12 +75,12 @@
         vida: {
             vidaMax: 140,
             sanidadeMax: 80,
-            moedasIniciais: 7,              // moedas da bolsa (0 = X, máximo 9)
+            moedasIniciais: 7,              // moedas da bolsa (máximo 10)
             stagger: [84, 42, 21],          // 60% · 30% · 15% da vida
             resistencias: [
-                { icone: CATALOGO.IMG.DANO.CORTE,       texto: 'NORMAL',   valor: '[X1]',  classe: 'normal' },
-                { icone: CATALOGO.IMG.DANO.PERFURACAO,  texto: 'FATAL',    valor: '[X2]',  classe: 'fatal' },
-                { icone: CATALOGO.IMG.DANO.CONTUNDENTE, texto: 'INEFICAZ', valor: '[0,5]', classe: 'ineficaz' }
+                { icone: CATALOGO.IMG.DANO.CORTE,       texto: 'NORMAL',   valor: '[x1]',  classe: 'normal' },
+                { icone: CATALOGO.IMG.DANO.PERFURACAO,  texto: 'FATAL',    valor: '[x2]',  classe: 'fatal' },
+                { icone: CATALOGO.IMG.DANO.CONTUNDENTE, texto: 'INEFICAZ', valor: '[x0,5]', classe: 'ineficaz' }
             ]
         },
 
@@ -102,11 +103,8 @@
                 imagem: CATALOGO.IMG.ARMAS.CHUTE,     // Kick_Icon (arma 2)
                 damage: 24, critBonus: 6, critThreshold: 23, dodge: 10,
                 effect: '',
-                curse: 'SE O VALOR DO DANO FOR DE 1 A 3 RESULTARÁ EM FALHA',
+                curse: '',
                 typeIcon: null,
-                falha: { min: 1, max: 3,
-                         imagem: A('personagens/kaio-thauan/armas/0.png'),
-                         som: A('audios/efeitos/personagens/kaio-thauan/026-battle-ui-make-ego-error-a-v1.wav') },
                 attackSound: A('audios/efeitos/personagens/kaio-thauan/chute.mp3'),
                 dodgeSound: SOM_DESVIO,
                 shiftSound: SOM_SHIFT,
@@ -163,8 +161,8 @@
 })();
 </script>
 <script src="ficha/mesa-sync.js?v=20261220k"></script>
-<script src="ficha/ficha.js?v=20261228a"></script>
-<script src="ficha/sessao.js?v=20261220k"></script>
-<script src="ficha/dados3d.js?v=20261220k"></script>
+<script src="ficha/ficha.js?v=20261228u"></script>
+<script src="ficha/sessao.js?v=20261228d"></script>
+<script src="ficha/dados3d.js?v=20261228a"></script>
 </body>
 </html>

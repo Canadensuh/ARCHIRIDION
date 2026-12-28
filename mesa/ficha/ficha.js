@@ -21,8 +21,15 @@ Mesa.iniciar(F.slug);
 const janela = document.getElementById('janela');
 const palco = document.getElementById('palco');
 
+/* TAMANHO DA MESA inteira (Grid, casas, ganchos, corrente, SKIP, papel do TURNO, itens, dados e moeda):
+   1 = tamanho original · menor = mesa menor. Ela encolhe em volta do próprio centro. */
+const ESCALA_MESA = 0.93;
+
 const Palco = {
     W: 1920, H: 1080, s: 1, ox: 0, oy: 0, aba: null,
+    mesa: ESCALA_MESA,
+    /** escala de tudo que está DENTRO da mesa (tela real ÷ px da mesa) */
+    get sMesa() { return this.s * this.mesa; },
     ajustar() {
         const s = Math.min(window.innerWidth / this.W, window.innerHeight / this.H);
         this.s = s;
@@ -96,15 +103,66 @@ function podeTrocarArma() {
     return false;
 }
 function recusarNaMesa() { tocar(window.CATALOGO.GRID.SONS.naoPodeMarcar, 0.6); }
-/* TIPO DE DANO de uma arma do inventário (pelo efeito ou pelo texto: "dano cortante"…) */
+/* TIPO DE DANO de uma arma do inventário (CATALOGO.ARMAS) */
 function tipoDoItem(item) {
-    const D = window.CATALOGO.IMG.DANO;
-    const txt = ((item && item.effect) || '') + ' ' + ((item && item.desc) || '');
-    if (/CORTANTE/i.test(txt)) return D.CORTE;
-    if (/PERFURANTE/i.test(txt)) return D.PERFURACAO;
-    if (/CONTUNDENTE/i.test(txt)) return D.CONTUNDENTE;
-    return null;
+    const w = item && window.CATALOGO.ARMAS[item.catalogId];
+    return (w && window.CATALOGO.IMG.DANO[w.tipo]) || null;
 }
+/* PONTOS de um TESTE agora: os da tabela + os bônus dos itens */
+function pontosDe(nome) {
+    const s = window.skillFunctions && window.skillFunctions.getSkills().find(x => x.name === nome);
+    return s ? s.value + s.bonus : 0;
+}
+/* soma dos pontos que aumentam o DANO, pelas perícias que estão no card da arma */
+const pontosDeDano = (skills) => (skills || []).filter(n => C.INFLUENCIA.DANO.includes(n)).reduce((t, n) => t + pontosDe(n), 0);
+const comSinal = (n) => (n < 0 ? '' : '+') + n;
+/* A FAIXA DE NÚMEROS do card: [[rótulo, valor, classe, id], …] */
+function htmlFaixa(celulas) {
+    if (!celulas || !celulas.length) return '';
+    return `<div class="card-numeros" style="grid-template-columns:repeat(${celulas.length},1fr)">` + celulas.map(([rotulo, valor, classe, id]) =>
+        `<div class="cn-cel ${classe || ''}"><span>${rotulo}</span><b${id ? ` id="${id}"` : ''}>${valor}</b></div>`).join('') + '</div>';
+}
+/* ARMA: DANO · CRÍTICO · LIMIAR · DODGE · FALHA */
+const htmlNumeros = (w) => w ? htmlFaixa([['DANO', w.dano], ['CRÍTICO', '+' + w.critico, 'cn-critico'], ['LIMIAR', w.limiar + '-' + w.dano], ['DODGE', w.dodge + '%'], ['FALHA', w.falha + '%']]) : '';
+/* Números de um ITEM do catálogo: arma, ou utilitário que dá dano ('' = não tem) */
+function htmlNumerosItem(id) {
+    if (C.ARMAS[id]) return htmlNumeros(C.ARMAS[id]);
+    const ef = C.EFEITOS[id];
+    if (!ef) return '';
+    const turnos = (n) => n ? [['TURNOS', n]] : [];
+    const dano = ef.dano || ef.porTurno;
+    if (dano) return htmlFaixa([['DANO', dano], ['CRÍTICO', '+' + ef.bonusCritico, 'cn-critico'], ['CHANCE', C.CHANCE_CRITICO_ITEM + '%'], ...turnos(ef.turnos)]);
+    const v = ef.noCard;
+    if (!v) return '';
+    return htmlFaixa([...(v.dano ? [['DANO', v.dano]] : []), ...(v.critico ? [['CRÍTICO', '+' + v.critico, 'cn-critico']] : []), ...turnos(v.turnos)]);
+}
+/* texto comprido no card → letra um pouco menor */
+const classeDesc = (texto) => (texto || '').length > 190 ? ' longo' : '';
+/* POPUP do botão direito: abre um, fecha os outros */
+function abrirPopup(tt) { esconderTooltips(); tt.classList.add('show'); }
+/* O CARD (o mesmo da LOJA, sem o preço e o botão): todos os popups do botão direito e o card pendurado na mesa (sessao.js).
+   c = { name, icon, desc ou html, level, effect ou efeitoIcone, skill } · faixa = HTML dos números (htmlFaixa)
+   pontos = true → mostra os pontos ao lado das perícias que mexem no golpe */
+function htmlCard(c, faixa, pontos) {
+    const AS = C.ASSETS;
+    const efeito = c.efeitoIcone || (c.effect && AS.EFFECT[c.effect]);
+    const mexe = [...C.INFLUENCIA.DANO, C.INFLUENCIA.DODGE];
+    const skills = (Array.isArray(c.skill) ? c.skill : c.skill ? [c.skill] : []).map(n => {
+        const s = C.SKILLS.find(x => x.name === n);
+        const p = pontos && mexe.includes(n) ? pontosDe(n) : 0;
+        return `<div class="skill-badge"><img class="skill-icon" src="${s ? AS.SIN_TABLE_ICON[s.sin] : ''}" alt=""><span class="skill-name">${esc(n)}${p ? ` <i class="skill-pontos ${p < 0 ? 'menos' : ''}">${comSinal(p)}</i>` : ''}</span></div>`;
+    }).join('');
+    return `<div class="inv-detail-card">
+            ${c.level ? `<div class="inv-detail-card-level"><img src="${AS.LEVEL[c.level] || AS.LEVEL[1]}" alt=""></div>` : ''}
+            <div class="inv-detail-card-icon"><img src="${c.icon}" alt=""></div>
+            <div class="inv-detail-card-title${(c.name || '').length > 24 ? ' longo' : ''}">${esc(c.name)}</div>
+            <div class="inv-detail-card-desc${c.html ? '' : classeDesc(c.desc)}">${c.html || esc(c.desc)}</div>
+            ${faixa || ''}
+            <div class="inv-detail-card-effect">${efeito ? `<img src="${efeito}" alt="">` : ''}</div>
+            <div class="inv-detail-card-skill">${skills}</div>
+        </div>`;
+}
+window.htmlCardItem = (c) => htmlCard(c, c.numeros ? htmlNumeros(c.numeros) : htmlNumerosItem(c.id));      // para o sessao.js
 function esconderTooltips() { palco.querySelectorAll('.tooltip-base.show').forEach(t => t.classList.remove('show')); }
 
 /* ==================================================================
@@ -159,7 +217,7 @@ const LADO_DA_CASA = (i) => 'A';                      // todas de aliados
    escalaBaixo = tamanho dos ganchos de baixo (B, C, D) */
 const CORRENTE_PECAS = { escala: 0.65, anel: { escala: 0.52 }, encaixe: 12, escalaBaixo: 0.4 };
 const PLACA_GANCHO = 126 / 359;                      // meio da placa do gancho lateral (fração da altura da imagem)
-/* POSIÇÃO dos ganchos e do Gera/FechaCorrente, em px da TELA (1920×1080),
+/* POSIÇÃO dos ganchos e do Gera/FechaCorrente, em px da TELA (1920×1080, com ESCALA_MESA = 1),
    medida no canto superior esquerdo de cada imagem:
    x maior → direita · x menor → esquerda · y maior → desce · y menor → sobe */
 const POS_CORRENTE = {
@@ -373,7 +431,7 @@ function htmlBarras() {
 function htmlAtaque() {
     const arma = F.armas[0];
     const habs = F.reliquias.map((r, i) => `
-            <div class="hab-dice" id="${r.id}"><img src="${r.imagem}" alt="${esc(r.nome)}" class="dice-image" id="${r.id}Image"><span class="rotulo-id rotulo-reliquia">${i + 1}</span><canvas class="cooldown-canvas" id="cooldown-${r.id}"></canvas><div class="digit-container" id="${r.id}Digits"></div>${r.cargas ? `<div class="charges-container" id="${r.id}Charges"></div>` : ''}</div>`).join('');
+            <div class="hab-dice" id="${r.id}"><img src="${r.imagem}" alt="${esc(r.nome)}" class="dice-image" id="${r.id}Image"><img class="hab-item" id="${r.id}Item" alt="" draggable="false" hidden><span class="rotulo-id rotulo-reliquia">${i + 1}</span><canvas class="cooldown-canvas" id="cooldown-${r.id}"></canvas><div class="digit-container" id="${r.id}Digits"></div>${r.cargas ? `<div class="charges-container" id="${r.id}Charges"></div>` : ''}</div>`).join('');
     return `
 <div class="mod-vida vida-peca" id="vidaAtaque">
     <div class="dice-panel" id="dicePanel">
@@ -386,28 +444,18 @@ function htmlAtaque() {
 
 function htmlTooltipsVida() {
     const V = F.vida;
-    const linhas = [0, 1, 2].map(i => {
-        const st = V.stagger[i];
-        const rs = V.resistencias[i] || {};
-        const fixo = [
-            `<span class="label">VIDA:</span><span class="value value-life" id="lifeVal"></span>`,
-            `<span class="label">SANIDADE:</span><span class="value value-sanity" id="sanityVal"></span>`,
-            `<span class="label">MOEDAS:</span><span class="value value-coins" id="coinsVal"></span>`
-        ][i];
-        return `
-    <div class="profile-row">
-        <div class="profile-col">${fixo}</div>
-        <div class="profile-col">${st != null ? `<img src="${IMG.NIVEL[i + 1]}" class="stagger-icon" alt=""><span class="stagger-text">Stagger:</span><span class="stagger-value">${st}</span>` : ''}</div>
-        <div class="profile-col">${rs.icone ? `<img src="${rs.icone}" class="resist-icon" alt=""><span class="resist-text ${rs.classe}">${esc(rs.texto)}</span><span class="resist-value ${rs.classe}">${esc(rs.valor)}</span>` : ''}</div>
-    </div>`;
-    }).join('');
+    /* três faixas de 3: vida·sanidade·moedas / resistências / staggers */
+    const grade = [
+        [['VIDA', '', 'cn-critico', 'lifeVal'], ['SANIDADE', '', 'cn-sanidade', 'sanityVal'], ['MOEDAS', '', '', 'coinsVal']],
+        V.resistencias.filter(r => r.icone).map(r => [`${esc(r.texto)} <em>${esc(r.valor)}</em>`, `<img src="${r.icone}" alt="">`, 'cn-' + r.classe]),
+        V.stagger.map((st, i) => [`STAGGER: <em>${st}</em>`, `<img src="${IMG.NIVEL[i + 1]}" alt="${i + 1}">`])
+    ].map(htmlFaixa).join('');
+    const perfil = htmlCard({ name: F.nome, icon: F.icone, desc: '' }, `<div class="card-grade">${grade}</div>`);
     return `
 <div class="tt-vida">
-    <div class="tooltip-base" id="profileTooltip">
-        <div class="tooltip-title">${esc(F.nome)}</div>${linhas}
-    </div>
-    <div class="tooltip-base" id="mainTooltip"><div class="tooltip-title" id="mainTooltipTitle"></div><div class="tooltip-row"><span class="tooltip-label">EFEITO:</span><div class="tooltip-value" id="mainTooltipEfeito"></div></div><div class="tooltip-row"><span class="tooltip-label">MALDIÇÃO:</span><div class="tooltip-value" id="mainTooltipMalDicao"></div></div><div class="tooltip-row"><span class="tooltip-label">CRÍTICO:</span><div class="tooltip-value" id="mainTooltipCritico"></div></div><div class="tooltip-row-triple"><div><span class="tooltip-label">DANO:</span><div class="tooltip-value" id="mainTooltipDano"></div></div><div><span class="tooltip-label">TIPO:</span><div class="tooltip-value" id="mainTooltipTipo"></div></div><div><span class="tooltip-label">DODGE:</span><div class="tooltip-value" id="mainTooltipDodge"></div></div></div></div>
-    <div class="tooltip-base" id="habTooltip"><div class="tooltip-title" id="habTooltipTitle"></div><div class="tooltip-row"><span class="tooltip-label">EFEITO:</span><div class="tooltip-value" id="habTooltipEfeito"></div></div><div class="tooltip-row"><span class="tooltip-label">MALDIÇÃO:</span><div class="tooltip-value" id="habTooltipMalDicao"></div></div><div class="tooltip-row"><span class="tooltip-label">MOEDAS:</span><div class="tooltip-value" id="habTooltipMoedas"></div></div><div class="tooltip-row-split"><div><span class="tooltip-label">PECADO:</span><div class="tooltip-value" id="habTooltipPecado"></div></div><div><span class="tooltip-label">RECARGA:</span><div class="tooltip-value" id="habTooltipRecarga"></div></div></div></div>
+    <div class="tooltip-base card-popup card-perfil" id="profileTooltip">${perfil}</div>
+    <div class="tooltip-base card-popup" id="mainTooltip"></div>
+    <div class="tooltip-base card-popup" id="habTooltip"></div>
 </div>`;
 }
 
@@ -428,24 +476,8 @@ function htmlDados() {
     </div>
 </div>`;
 }
-function htmlTooltipDados() {
-    return `
-<div class="tt-dados">
-    <div class="tooltip-base" id="diceTooltip">
-        <div class="tooltip-title">
-            <div class="tooltip-title-left">
-                <img src="" alt="" class="tooltip-title-icon" id="dadosTooltipIcon">
-                <span id="dadosTooltipTitle">DADO D4</span>
-            </div>
-            <img src="" alt="Dificuldade" class="tooltip-title-dificuldade" id="dadosTooltipDif">
-        </div>
-        <div class="tooltip-row">
-            <span class="tooltip-label">CRÍTICO:</span>
-            <div class="tooltip-value" id="dadosTooltipCritico"></div>
-        </div>
-    </div>
-</div>`;
-}
+/* (o conteúdo é montado ao abrir: showDiceTooltip) */
+const htmlTooltipDados = () => '<div class="tt-vida"><div class="tooltip-base card-popup" id="diceTooltip"></div></div>';
 
 function htmlClash() {
     return `
@@ -459,18 +491,7 @@ function htmlClash() {
     </div>
 </div>`;
 }
-function htmlTooltipClash() {
-    return `
-<div class="tt-clash">
-    <div class="tooltip-base" id="statsTooltip">
-        <div class="tooltip-title">
-            <img src="${IMG.CLASH.COROA}" alt="coroa" class="tooltip-title-icon">
-            <span>CLASH</span>
-        </div>
-        <div class="tooltip-stats" id="tooltipStatsContent"></div>
-    </div>
-</div>`;
-}
+const htmlTooltipClash = () => '<div class="tt-vida"><div class="tooltip-base card-popup" id="statsTooltip"></div></div>';
 
 function htmlLunacy() {
     return `
@@ -481,21 +502,9 @@ function htmlLunacy() {
     </div>
 </div>`;
 }
-function htmlTooltipLunacy() {
-    return `
-<div class="tt-lunacy">
-    <div class="tooltip-base" id="lunacyTooltip">
-        <div class="tooltip-title">
-            <img src="${IMG.LUNACY_ICONE}" alt="Lunacy Icon" class="tooltip-title-icon">
-            <span id="lunacyTooltipTitle">LUNACY</span>
-        </div>
-        <div class="tooltip-row">
-            <span class="tooltip-label">SALDO:</span>
-            <div class="tooltip-value"><span class="numero-text saldo-highlight" id="tooltipSaldoValue">0</span></div>
-        </div>
-    </div>
-</div>`;
-}
+const htmlTooltipLunacy = () => `<div class="tt-vida"><div class="tooltip-base card-popup" id="lunacyTooltip">${htmlCard(
+    { name: 'LUNACY', icon: IMG.LUNACY_ICONE, desc: 'As rosas que você juntou até agora. É com elas que se paga no Mercado Negro.' },
+    htmlFaixa([['SALDO', '0', '', 'tooltipSaldoValue']]))}</div></div>`;
 
 function htmlNotas() {
     return `
@@ -559,28 +568,36 @@ function htmlHab() {
             <div class="inv-detail-card-icon" id="invDetailIcon"></div>
             <div class="inv-detail-card-title" id="invDetailTitle"></div>
             <div class="inv-detail-card-desc" id="invDetailDesc"></div>
+            <div id="invDetailNumeros"></div>
             <div class="inv-detail-card-effect" id="invDetailEffect"></div>
             <div class="inv-detail-card-skill" id="invDetailSkill"></div>
         </div>
     </div>
 </div>
 
-<div class="collect-overlay" id="collectOverlay">
-    <div class="collect-modal">
-        <div class="collect-header">
-            <div class="collect-header-left">
-                <img data-asset="COLLECT_HEADER" alt="Icon" class="collect-header-icon">
-                <div>
-                    <div class="collect-title" id="collectTitle">COLETAR ITEM</div>
-                    <div class="collect-subtitle" id="collectSubtitle">ITENS DISPONÍVEIS</div>
-                </div>
+<div class="loja" id="collectOverlay" role="dialog" aria-label="O Relicário">
+    <div class="loja-interior">
+        <nav class="loja-gavetas" id="lojaAbas" aria-label="Seções"></nav>
+        <div class="loja-prateleiras" id="collectGrid"></div>
+        <div class="loja-vitrine vazia" id="lojaVitrine">
+            <div class="redoma"><img class="redoma-item" id="redomaItem" alt=""></div>
+            <div class="vitrine-card" id="vitrineCard"></div>
+            <div class="vitrine-compra">
+                <div class="etiqueta"><span id="vitrinePreco"></span><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></div>
+                <button type="button" class="loja-comprar" id="lojaComprar">COMPRAR</button>
             </div>
         </div>
-        <div class="collect-table-area">
-            <button class="collect-close-btn" id="collectClose"><img data-asset="CLOSE_BTN" alt="Fechar"></button>
-            <div class="collect-search-wrap"><input type="text" class="collect-search" id="collectSearch" placeholder="Pesquisar item..." /></div>
-            <div class="collect-grid" id="collectGrid"></div>
-        </div>
+    </div>
+    <div class="loja-letreiro">
+        <div class="loja-nome">O Relicário</div>
+        <div class="loja-secao" id="collectSubtitle"></div>
+        <button type="button" class="loja-fechar" id="collectClose"><img data-asset="CLOSE_BTN" alt="Sair da loja"></button>
+    </div>
+    <div class="loja-toldo"></div>
+    <div class="loja-balcao">
+        <input type="text" class="collect-search loja-pesquisa" id="collectSearch" placeholder="Pesquisar na loja..." />
+        <div class="loja-espaco"><span>ARMAS<b id="lojaEspArmas"></b></span><span>RELÍQUIAS<b id="lojaEspRel"></b></span></div>
+        <div class="loja-saldo"><span>SUAS MOEDAS</span><b id="lojaSaldo"></b><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></div>
     </div>
 </div>
 
@@ -590,6 +607,13 @@ function htmlHab() {
         <div class="confirm-item-info" id="confirmItemInfo">
             <img class="confirm-item-icon" id="confirmIcon" src="" alt="" />
             <div class="confirm-item-name" id="confirmName"></div>
+        </div>
+        <div class="confirm-qtd" id="confirmQtd" hidden>
+            <button type="button" id="qtdMenos"><img data-asset="BTN_MINUS" alt="Menos um"></button>
+            <b id="qtdValor">1</b>
+            <button type="button" id="qtdMais"><img data-asset="BTN_PLUS" alt="Mais um"></button>
+            <span class="confirm-total">TOTAL <span id="qtdTotal"></span><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></span>
+            <span class="confirm-limite" id="qtdLimite"></span>
         </div>
         <div class="confirm-buttons">
             <button class="confirm-btn" id="confirmYes"><img data-asset="BTN_GENERIC" alt="Sim" /><span>SIM</span></button>
@@ -615,14 +639,16 @@ function htmlHab() {
      SCROLL para baixo → a barra de TESTES desce presa em correntes (Testes + Inventário)
    ================================================================== */
 palco.innerHTML = `
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pintaVermelho" color-interpolation-filters="sRGB"><feColorMatrix values="0.5 0.7 0.2 0 0.12  0.05 0.1 0.03 0 0  0.04 0.08 0.02 0 0  0 0 0 1 0"/></filter></svg>
 <div class="cena" id="cena">
     <div class="cena-efeito"></div>
-    <div class="pos-tabuleiro" style="left:${GRADE.LEFT}px;top:${GRADE.TOP.toFixed(1)}px;width:${GRADE.W}px;height:${GRADE.H.toFixed(1)}px">
+    <div class="pos-tabuleiro" style="left:${GRADE.LEFT}px;top:${GRADE.TOP.toFixed(1)}px;width:${GRADE.W}px;height:${GRADE.H.toFixed(1)}px;transform:scale(${ESCALA_MESA})">
         ${htmlTabuleiro()}
         <div class="fx-mesa" id="fxMesa"></div>
     </div>
     <div class="pos-dados">${htmlDados()}</div>
     <div class="pos-perfil">${htmlPerfil()}</div>
+    <button type="button" class="btn-voltar" id="btnVoltar" aria-label="Voltar"><img src="${CATALOGO.A('tela-inicial/contrato/voltar.webp')}" alt="" draggable="false"></button>
     <div class="pos-barras">${htmlBarras()}</div>
     <button class="moeda-bolsa vazia" id="moedaBolsa" title="Moedas da bolsa" aria-label="Moedas da bolsa">
         <img src="${IMG.CLASH.COROA}" alt=""><span class="mb-num" id="moedaBolsaNum"></span>
@@ -662,8 +688,10 @@ const Estado = { gaveta: false, notas: false, dossie: false, paginaHab: 'habilid
 function atualizarEscopo() {
     Palco.aba = Estado.dossie ? 'apresentacao'
               : Estado.notas  ? 'notas'
+              : document.querySelector('.loja.active') ? 'loja'
               : Estado.gaveta ? Estado.paginaHab
               : 'ficha';
+    document.documentElement.dataset.aba = Palco.aba;   // o Perfil/OPTIONS do site escurecem junto (andar-mesa.js)
 }
 /** Chamado pelo painel de Habilidades ao trocar de página (1 = habilidades, 2 = inventário). */
 function marcarAba(aba) {
@@ -677,6 +705,12 @@ atualizarEscopo();
 const Moedas = { bolsa: null, clash: null };
 /* O inventário avisa quais armas estão equipadas (slots grandes) → o botão de arma muda */
 const ArmaBotao = { atualizar() {} };
+/* os 4 primeiros slots pequenos do inventário → os 4 lugares de RELÍQUIA AMALDIÇOADA ao lado da arma */
+const ReliquiaBotao = { atualizar() {} };
+/* LOJA aberta: o saldo e os preços acompanham as moedas da bolsa */
+const Loja = { atualizar() {} };
+/* Vida, sanidade, escudo e moedas para quem está fora da LIFEBAR (itens do inventário e dos aliados) */
+const Vitais = window.Vitais = {};
 
 /* ==================================================================
    LIFEBAR + RELÍQUIAS (código original adaptado)
@@ -688,9 +722,6 @@ const ArmaBotao = { atualizar() {} };
     const relicsMap = {};
     reliquias.forEach(r => { relicsMap[r.id] = r; });
 
-    const criticalImage = IMG.CRITICO;
-    const xImage = IMG.SEM;
-    const coinImage = IMG.ARC_COIN;
 
     function isCritical(value, weapon) {
         if (!weapon.critThreshold) {
@@ -699,9 +730,8 @@ const ArmaBotao = { atualizar() {} };
         }
         return value >= weapon.critThreshold;
     }
-    function isFalha(value, weapon) {
-        return !!(weapon.falha && value >= weapon.falha.min && value <= weapon.falha.max);
-    }
+    /* FALHA = % de chance de errar o ataque (0 = nunca erra: só o SOCO) */
+    const errou = (weapon) => Math.random() * 100 < weapon.falha;
 
     /* ---------- MOEDAS DA BOLSA ----------
        Uma moeda (igual à do Clash Coin) no canto inferior direito do retrato,
@@ -760,6 +790,7 @@ const ArmaBotao = { atualizar() {} };
     let sanityCurrent = clamp(Mesa.get('sanidade', sanityMax), 0, sanityMax);
     let shieldCurrent = Math.max(0, Number(Mesa.get('escudo', 0)) || 0);
     let armaIdx = clamp(Mesa.get('arma', 0), 0, armas.length - 1);
+    const arma = () => armaEmUso(armaIdx);
     let equipadas = [null, null];      // armas equipadas no inventário (slot grande 1 → arma 1, slot 2 → arma 2)
 
     const barsContainer = document.getElementById('barsContainer'), coinOverlay = document.getElementById('coinOverlay');
@@ -777,13 +808,38 @@ const ArmaBotao = { atualizar() {} };
         const base = !!it || w.imagem === IMG.ARMAS.BASE;
         return { base, tipo: base ? ((it && tipoDoItem(it)) || w.typeIcon || null) : null };
     }
-    const cardDaArma = (it) => it ? { id: it.catalogId || null, name: it.name, icon: it.icon, desc: it.desc || '', skill: it.skill || null, effect: it.effect || null, level: it.level || 1 } : null;
+    /* A ARMA EM USO no lugar i (0 = SOCO · 1 = CHUTE).
+       Arma do inventário no slot → SUBSTITUI o golpe do personagem: números de CATALOGO.ARMAS; os efeitos
+       próprios do golpe (escudo no crítico, recuo…) não valem com ela.
+       FALHA (%): cada arma e cada golpe tem a sua no catálogo; só o SOCO nunca erra. */
+    const SOM_KAIO = 'audios/efeitos/personagens/kaio-thauan/';
+    const ERRO = { imagem: C.A('personagens/kaio-thauan/armas/0.png'), som: C.A(SOM_KAIO + '026-battle-ui-make-ego-error-a-v1.wav') };
+    function armaEmUso(i) {
+        const w = armas[i], it = equipadas[i], n = it && C.ARMAS[it.catalogId];
+        const falha = (n || C.GOLPES[w.name] || {}).falha || 0;
+        const skill = n ? it.skill : (C.GOLPES[w.name] || {}).skill;
+        const pontos = pontosDeDano(skill);                                             // LUTA, ARMAS…: somam no dano e no crítico
+        const dodge = clamp((n ? n.dodge : w.dodge) + pontosDe(C.INFLUENCIA.DODGE), 0, 100);   // REFLEXOS: soma na % de desvio
+        if (!n) return Object.assign({}, w, { falha, pontos, dodge });
+        return {
+            name: it.name, imagem: w.imagem, falha, pontos, dodge,
+            damage: n.dano, critBonus: n.critico, critThreshold: n.limiar,
+            attackSound: C.A(SOM_KAIO + (i === 1 ? 'chute.mp3' : 'soco.mp3')),
+            dodgeSound: w.dodgeSound, shiftSound: w.shiftSound, switchSound: w.switchSound
+        };
+    }
+    /* os números da arma em uso para o card: DANO e LIMIAR já com os pontos dos TESTES (é o que aparece no ataque) */
+    function numerosEmUso() {
+        const w = arma();
+        return { dano: w.damage + w.pontos, critico: w.critBonus || 0, dodge: w.dodge, falha: w.falha, limiar: (w.critThreshold || (w.damage - Math.floor(w.damage * 0.1))) + w.pontos };
+    }
+    const cardDaArma = (it) => it ? { numeros: numerosEmUso(), id: it.catalogId || null, name: it.name, icon: it.icon, desc: it.desc || '', skill: it.skill || null, effect: it.effect || null, level: it.level || 1 } : null;
     function publicar() {
         const e = {
             vida: lifeCurrent, vidaMax: lifeMax, escudo: shieldCurrent,
             sanidade: sanityCurrent, sanidadeMax: sanityMax,
             moedas: currentIndex, moedasMax: MOEDAS_MAX,
-            arma: armaIdx, armaNome: armas[armaIdx].name, armaImagem: armas[armaIdx].imagem,
+            arma: armaIdx, armaNome: arma().name, armaImagem: armas[armaIdx].imagem,
             armaItem: (equipadas[armaIdx] && equipadas[armaIdx].icon) || null,   // arma do inventário equipada (ícone em cima da moldura Arma_Icon)
             armaCard: cardDaArma(equipadas[armaIdx]),
             armaTipo: visualDaArma(armaIdx).tipo,                                 // tipo de dano em cima do Shift_Button (só Arma_Icon)                             // o card dela: pendurado na mesa durante o turno (sessao.js)
@@ -801,9 +857,20 @@ const ArmaBotao = { atualizar() {} };
         setTimeout(() => { pecasVida.forEach(p => p.classList.remove('stagger-flash')); }, 500);
         Mesa.evento('stagger', { nivel, limite: V.stagger[nivel - 1], vida: lifeCurrent, som: SONS.stagger });
     }
+    /* itens que valem por estar no inventário (CATALOGO.EFEITOS → carregado) */
+    const carregados = () => (window.invFunctions ? window.invFunctions.getSlots() : []).map(s => s && C.EFEITOS[s.catalogId]?.carregado).filter(Boolean);
+    let staggerSeguros = Math.max(0, Number(Mesa.get('staggerSeguros', 0)) || 0);   // Colar de Diamante
+    function seguraStagger() {
+        if (carregados().some(c => c.semStagger)) return true;                       // Medalha de Archie
+        if (staggerSeguros <= 0) return false;
+        staggerSeguros--;
+        Mesa.set({ staggerSeguros });
+        tocar(SONS.escudoMenos);
+        return true;
+    }
     function checkStaggerThresholds() {
         V.stagger.forEach((limite, i) => {
-            if (lifeCurrent <= limite && !staggerFlags[i]) { staggerFlags[i] = true; triggerStagger(i + 1); }
+            if (lifeCurrent <= limite && !staggerFlags[i]) { staggerFlags[i] = true; if (!seguraStagger()) triggerStagger(i + 1); }
             else if (lifeCurrent > limite) staggerFlags[i] = false;
         });
     }
@@ -845,6 +912,7 @@ const ArmaBotao = { atualizar() {} };
         publicar();
     }
     function updateCoinsDisplay() {
+        Loja.atualizar();
         document.getElementById('coinsVal').textContent = currentIndex + '/' + MOEDAS_MAX;
         publicar();
     }
@@ -863,10 +931,28 @@ const ArmaBotao = { atualizar() {} };
         document.getElementById('lifeVal').textContent = (lifeCurrent + shieldCurrent) + '/' + lifeMax;
         document.getElementById('sanityVal').textContent = sanityCurrent + '/' + sanityMax;
         document.getElementById('coinsVal').textContent = currentIndex + '/' + MOEDAS_MAX;
-        profileTooltip.classList.add('show');
+        abrirPopup(profileTooltip);
         posicionarAcima(profileTooltip, e);
     }
     function hideProfileTooltip() { profileTooltip.classList.remove('show'); }
+
+    /* ---------- RELÍQUIAS DO INVENTÁRIO nos 4 lugares ----------
+       Slot 1–4 do inventário → lugar 1–4. Enquanto está lá, ela fica no lugar da relíquia do personagem:
+       clique (ou tecla 1–4) = usar, igual ao botão direito no inventário (sem moedas nem recarga). */
+    const postas = {};                 // hab1…hab4 → item do inventário
+    ReliquiaBotao.atualizar = (lista) => {
+        reliquias.forEach((r, i) => {
+            const item = lista[i] || null, el = document.getElementById(r.id);
+            if (postas[r.id] === item || !el) return;
+            postas[r.id] = item;
+            const icone = document.getElementById(r.id + 'Item');
+            document.getElementById(r.id + 'Image').src = item ? IMG.RELIQUIA_SLOT : r.imagem;
+            if (item) icone.src = item.icon; else icone.removeAttribute('src');
+            icone.hidden = !item;
+            el.classList.toggle('com-item', !!item);
+            updateRelicDisabledState(r.id);
+        });
+    };
 
     /* ---------- RELÍQUIAS: cargas e bloqueio ---------- */
     const cargasSalvas = Mesa.get('cargas', {}) || {};
@@ -886,8 +972,13 @@ const ArmaBotao = { atualizar() {} };
         }
         updateRelicDisabledState(habId);
     }
+    /* lugar VAZIO (sem relíquia do inventário e sem relíquia própria do personagem): não faz nada, nem abre popup */
+    const vazia = (habId) => !postas[habId] && !relicsMap[habId]?.effect && !relicsMap[habId]?.curse;
     function updateRelicDisabledState(habId) {
         const relic = document.getElementById(habId); if (!relic) return;
+        relic.classList.toggle('vazia', vazia(habId));
+        if (vazia(habId)) { relic.classList.remove('disabled'); return; }
+        if (postas[habId]) { relic.classList.remove('disabled'); return; }      // relíquia do inventário: não gasta moedas
         const r = relicsMap[habId];
         const cost = r?.coinCost || 0;
         let isDisabled = currentIndex < cost;
@@ -944,6 +1035,7 @@ const ArmaBotao = { atualizar() {} };
     let resetTimeout = null;
     function performReset() {
         lifeCurrent = lifeMax; sanityCurrent = sanityMax; shieldCurrent = 0;
+        staggerSeguros = 0; Mesa.set({ staggerSeguros });
         V.stagger.forEach((_, i) => { staggerFlags[i] = false; });
         currentIndex = V.moedasIniciais; updateNumber();
         reliquias.forEach(r => { if (r.cargas) cargas[r.id] = r.cargas; });
@@ -967,14 +1059,6 @@ const ArmaBotao = { atualizar() {} };
     /* ---------- ARMA PRINCIPAL ---------- */
     const mainImage = document.getElementById('mainImage');
     const mainTooltip = document.getElementById('mainTooltip');
-    const mainTooltipTitle = document.getElementById('mainTooltipTitle');
-    const mainTooltipEfeito = document.getElementById('mainTooltipEfeito');
-    const mainTooltipMalDicao = document.getElementById('mainTooltipMalDicao');
-    const mainTooltipDano = document.getElementById('mainTooltipDano');
-    const mainTooltipTipo = document.getElementById('mainTooltipTipo');
-    const mainTooltipDodge = document.getElementById('mainTooltipDodge');
-    const mainTooltipCritico = document.getElementById('mainTooltipCritico');
-    const arma = () => armas[armaIdx];
     /* ARMA EQUIPADA no inventário (slot grande 1 → arma 1, slot 2 → arma 2):
        o botão vira a moldura Arma_Icon com o ícone da arma por cima */
     const mainArmaItem = document.getElementById('mainArmaItem');
@@ -1000,77 +1084,48 @@ const ArmaBotao = { atualizar() {} };
         mostrarArma();
         publicar();                    // a arma em cima do ícone na mesa muda junto
     };
+    /* efeitos da arma do inventário em uso: Tremor, Queimadura… ({} = nenhum) */
+    const efeitoDaArma = () => (equipadas[armaIdx] && C.EFEITOS[equipadas[armaIdx].catalogId]) || {};
     mostrarArma();
 
-    function createXIcon(alt) { const img = document.createElement('img'); img.src = xImage; img.alt = alt; img.className = 'x-icon'; img.onerror = function () { const fall = document.createElement('span'); fall.textContent = 'X'; fall.style.color = '#ffa600'; this.parentNode.appendChild(fall); }; return img; }
-    function fillTooltipTextOrX(container, text) {
-        container.innerHTML = '';
-        if (text && text.trim() !== '') {
-            const span = document.createElement('span');
-            span.innerHTML = text;
-            container.appendChild(span);
-        } else {
-            const xIcon = createXIcon('vazio');
-            xIcon.classList.add('tooltip-value-colored');
-            container.appendChild(xIcon);
-        }
-    }
+    /* botão direito no botão de ataque: o CARD da arma em uso (do inventário ou o golpe do personagem) */
     function updateMainTooltipContent() {
-        const wep = arma();
-        mainTooltipTitle.textContent = wep.name;
-        fillTooltipTextOrX(mainTooltipEfeito, wep.effect);
-        fillTooltipTextOrX(mainTooltipMalDicao, wep.curse);
-        mainTooltipDano.innerHTML = ''; const dSpan = document.createElement('span'); dSpan.className = 'numero-text'; dSpan.textContent = wep.damage; mainTooltipDano.appendChild(dSpan);
-        mainTooltipTipo.innerHTML = ''; if (wep.typeIcon) { const img = document.createElement('img'); img.src = wep.typeIcon; img.style.height = '34px'; mainTooltipTipo.appendChild(img); } else { mainTooltipTipo.appendChild(createXIcon('tipo')); }
-        mainTooltipDodge.innerHTML = ''; const dodSpan = document.createElement('span'); dodSpan.className = 'numero-text'; dodSpan.textContent = wep.dodge; mainTooltipDodge.appendChild(dodSpan);
-        const critTotal = wep.damage + (wep.critBonus || 0);
-        const threshold = wep.critThreshold ? wep.critThreshold : (wep.damage - Math.floor(wep.damage * 0.1));
-        mainTooltipCritico.innerHTML = '';
-        const rSpan = document.createElement('span'); rSpan.className = 'numero-text'; rSpan.textContent = `(${threshold} - ${wep.damage}) `; mainTooltipCritico.appendChild(rSpan);
-        const cSpan = document.createElement('span'); cSpan.style.color = 'red'; cSpan.className = 'numero-text'; cSpan.textContent = critTotal; mainTooltipCritico.appendChild(cSpan);
-        const cImg = document.createElement('img'); cImg.src = criticalImage; cImg.alt = 'crítico'; cImg.style.height = '34px'; cImg.style.width = 'auto'; cImg.style.marginLeft = '-10px'; cImg.onerror = function () { this.style.display = 'none'; }; mainTooltipCritico.appendChild(cImg);
+        const wep = arma(), it = equipadas[armaIdx];
+        const card = it || Object.assign({ name: wep.name, icon: wep.imagem, level: 1, desc: '' }, C.GOLPES[wep.name]);
+        /* DANO e LIMIAR já com os pontos dos TESTES: é o número que aparece no ataque */
+        mainTooltip.innerHTML = htmlCard(card, htmlNumeros(numerosEmUso()), true) + (wep.falha ? '' : '<div class="card-falha">NUNCA ERRA</div>');      // só o SOCO
     }
     function showMainTooltip(event) {
         tocar(SONS.tooltip);
         updateMainTooltipContent();
-        mainTooltip.classList.add('show');
+        abrirPopup(mainTooltip);
         posicionarAcima(mainTooltip, event);
     }
+    /* fundo do card e desenhos dos golpes já carregados na primeira abertura */
+    [C.ASSETS.CARD_BG, C.ASSETS.SKILL_BADGE_BG, ...armas.map(w => C.GOLPES[w.name] && C.GOLPES[w.name].icon)].filter(Boolean).forEach(u => { new Image().src = u; });
     function hideMainTooltip() { mainTooltip.classList.remove('show'); }
 
     /* ---------- TOOLTIP RELÍQUIAS ---------- */
     const habTooltip = document.getElementById('habTooltip');
-    const habTooltipTitle = document.getElementById('habTooltipTitle');
-    const habTooltipEfeito = document.getElementById('habTooltipEfeito');
-    const habTooltipMalDicao = document.getElementById('habTooltipMalDicao');
-    const habTooltipMoedas = document.getElementById('habTooltipMoedas');
-    const habTooltipPecado = document.getElementById('habTooltipPecado');
-    const habTooltipRecarga = document.getElementById('habTooltipRecarga');
-    function createCoinIcons(qtd) { const frag = document.createDocumentFragment(); for (let i = 0; i < qtd; i++) { const img = document.createElement('img'); img.src = coinImage; img.alt = 'moeda'; img.className = 'coin-icon'; frag.appendChild(img); } return frag; }
     function showHabTooltip(habId, event) {
+        if (vazia(habId)) { esconderTooltips(); return; }
         tocar(SONS.tooltip);
-        const data = relicsMap[habId];
+        const data = relicsMap[habId], item = postas[habId];
         if (!data) return;
-        habTooltipTitle.textContent = data.nome;
-        fillTooltipTextOrX(habTooltipEfeito, data.effect);
-        fillTooltipTextOrX(habTooltipMalDicao, data.curse);
-        habTooltipMoedas.innerHTML = '';
-        if (data.coinCost > 0) habTooltipMoedas.appendChild(createCoinIcons(data.coinCost));
-        else habTooltipMoedas.textContent = '0';
-        habTooltipPecado.innerHTML = '';
-        if (data.pecadoIcon) { const img = document.createElement('img'); img.src = data.pecadoIcon; img.style.height = '34px'; habTooltipPecado.appendChild(img); }
-        else habTooltipPecado.appendChild(createXIcon('pecado'));
-        habTooltipRecarga.innerHTML = '';
-        const rSpan = document.createElement('span'); rSpan.className = 'numero-text'; rSpan.textContent = data.cooldownSec;
-        habTooltipRecarga.appendChild(rSpan);
-        const suffix = document.createElement('span'); suffix.className = 'recarga-suffix'; suffix.textContent = 's'; habTooltipRecarga.appendChild(suffix);
-        habTooltip.classList.add('show');
+        const partes = [data.effect && `<div>${data.effect}</div>`, data.curse && `<div class="cp-maldicao">MALDIÇÃO: ${data.curse}</div>`].filter(Boolean);
+        habTooltip.innerHTML = item ? htmlCard(item, htmlNumerosItem(item.catalogId)) : htmlCard(
+            { name: data.nome, icon: data.imagem, html: partes.join(''), efeitoIcone: data.pecadoIcon },
+            htmlFaixa([['CUSTO', `${data.coinCost}<img src="${IMG.MOEDA_BOLSA}" alt="moedas">`], ['RECARGA', data.cooldownSec + 's'],
+                ...(data.cargas ? [['CARGAS', `${cargas[habId]}/${data.cargas}`]] : [])]));
+        abrirPopup(habTooltip);
         posicionarAcima(habTooltip, event);
     }
     function hideHabTooltip() { habTooltip.classList.remove('show'); }
 
     /* ---------- USAR RELÍQUIA ---------- */
     function useRelic(habId) {
+        if (vazia(habId)) return;
+        if (postas[habId]) { window.invFunctions.usarReliquia(reliquias.findIndex(r => r.id === habId)); return; }
         const data = relicsMap[habId];
         if (!data) return;
         const state = cooldownState[habId];
@@ -1127,12 +1182,18 @@ const ArmaBotao = { atualizar() {} };
        E TAMBÉM sobe em cima da peça do personagem no tabuleiro (sessao.js). */
     const mainDigits = document.getElementById('mainDigits');
     let digitosTimer = null, digitosFade = null;
-    function mostrarNoBotao(valor, imagem) {
+    [...Object.values(IMG.DIGITOS), IMG.CRITICO].forEach(u => { new Image().src = u; });   // já carregados no primeiro ataque
+    const digitosHtml = (valor) => String(valor).split('').map(d => `<img class="digit-img" src="${IMG.DIGITOS[d]}" alt="${d}">`).join('');
+    /* imagem = só o ícone (erro, evade) · critico = ícone do CRÍTICO à esquerda e o dano em VERMELHO à direita */
+    function mostrarNoBotao(valor, imagem, critico) {
         clearTimeout(digitosTimer); clearTimeout(digitosFade);
         mainDigits.classList.remove('show', 'fade-out');
-        mainDigits.innerHTML = imagem
+        mainDigits.classList.toggle('critico', !!critico);
+        mainDigits.innerHTML = critico
+            ? `<img class="critico-icone" src="${IMG.CRITICO}" alt="CRÍTICO"><span class="critico-valor">${digitosHtml(valor)}</span>`
+            : imagem
             ? `<img class="digit-img critical-img" src="${imagem}" alt="">`
-            : String(valor).split('').map(d => `<img class="digit-img" src="${IMG.DIGITOS[d]}" alt="${d}">`).join('');
+            : digitosHtml(valor);
         void mainDigits.offsetWidth;
         mainDigits.classList.add('show');
         mainImage.classList.add('darken');
@@ -1146,23 +1207,29 @@ const ArmaBotao = { atualizar() {} };
     const somDe = (s) => Array.isArray(s) ? s[Math.floor(Math.random() * s.length)] : s;
     function atacar() {
         const wep = arma();
-        const n = randomInt(1, wep.damage);
-        if (isFalha(n, wep)) {
-            mostrarNoBotao(null, wep.falha.imagem || IMG.SEM);
-            tocar(wep.falha.som);
-            Mesa.evento('ataque', { arma: wep.name, valor: n, falha: true, critico: false, som: wep.falha.som || null, falhaImagem: wep.falha.imagem || null });
+        if (errou(wep)) {
+            mostrarNoBotao(null, ERRO.imagem);
+            tocar(ERRO.som);
+            Mesa.evento('ataque', { arma: wep.name, valor: 0, falha: true, critico: false, som: ERRO.som, falhaImagem: ERRO.imagem });
             return;
         }
         if (wep.custoVida) applyDamage(wep.custoVida);          // recuo: perde vida a cada ataque (ex.: PARABELLUM)
+        const n = randomInt(1, wep.damage);
         const crit = isCritical(n, wep);
-        mostrarNoBotao(n, crit ? IMG.CRITICO : null);
+        const ef = efeitoDaArma();
+        const total = Math.max(1, (crit ? wep.damage + (wep.critBonus || 0) : n) + wep.pontos);   // crítico = dano máximo + bônus · os PONTOS somam nos dois
+        mostrarNoBotao(total, null, crit);
         const som = crit ? SONS.critical : somDe(wep.attackSound);
         tocar(som);
         if (crit && wep.aoCritico) {                             // ex.: +5 de escudo · +1 ponto de Wrath
             if (wep.aoCritico.escudo) increaseShield(wep.aoCritico.escudo);
             if (wep.aoCritico.pecado && window.sinFunctions) window.sinFunctions.addValue(wep.aoCritico.pecado, wep.aoCritico.pontos || 1);
         }
-        Mesa.evento('ataque', { arma: wep.name, valor: n, critico: crit, danoCritico: crit ? wep.damage + (wep.critBonus || 0) : null, som: som || null });
+        if (crit && ef.criticoVida && lifeCurrent > 0 && lifeCurrent < lifeMax) increaseLife(ef.criticoVida);
+        Mesa.evento('ataque', { arma: wep.name, valor: total, dado: n, critico: crit, som: som || null });
+        /* efeitos no inimigo (Tremor, Queimadura…): sobem escritos na mesa logo depois do número */
+        const avisos = [ef, ...carregados()].flatMap(x => [x.acerto, crit && x.critico]).filter(Boolean);
+        if (avisos.length) setTimeout(() => Mesa.evento('aviso', { textos: avisos }), 900);
     }
 
     mainContainer.addEventListener('mousedown', (e) => {
@@ -1180,8 +1247,8 @@ const ArmaBotao = { atualizar() {} };
         }
         if (e.shiftKey) {
             const wep = arma();
-            const dodgeVal = randomInt(1, wep.dodge);
-            const isEvade = (dodgeVal === wep.dodge);
+            const isEvade = Math.random() * 100 < wep.dodge;      // DODGE = % de chance do desvio perfeito
+            const dodgeVal = randomInt(1, Math.max(1, wep.dodge));             // não foi perfeito: o valor do desvio
             mostrarNoBotao(dodgeVal, isEvade ? IMG.EVADE : null);
             const som = isEvade ? wep.dodgeSound : wep.shiftSound;
             tocar(som);
@@ -1271,6 +1338,7 @@ const ArmaBotao = { atualizar() {} };
         } else tocar(SONS.coinFail);
     }
     function decreaseSanity(amount) {
+        if (carregados().some(c => c.sanidadePelaMetade)) amount = Math.ceil(amount / 2);   // Companheiro de Pelúcia
         const newVal = Math.max(0, sanityCurrent - amount);
         if (newVal !== sanityCurrent) {
             sanityCurrent = newVal;
@@ -1293,6 +1361,36 @@ const ArmaBotao = { atualizar() {} };
         tocar(SONS.escudoMais);
     }
 
+    /* ---------- ITENS (CATALOGO.EFEITOS) ---------- */
+    Object.assign(Vitais, {
+        morto: () => lifeCurrent === 0,
+        moedas: () => currentIndex,
+        moedasMax: MOEDAS_MAX,
+        /** Compra na LOJA. false = moedas insuficientes. */
+        pagar: (n) => decreaseCoin(n),
+        /** Cupom Violeta: as moedas da compra voltam. */
+        devolver(n) { currentIndex = Math.min(MOEDAS_MAX, currentIndex + n); updateNumber(); updateAllRelicsDisabled(); updateCoinsDisplay(); },
+        publicar,                       // os pontos dos TESTES mudaram: o card na mesa muda junto
+        /** Tem algo a ganhar com esse efeito? (vida cheia e item só de vida = não gasta o item) */
+        aproveita: (ef) => Boolean((ef.vida && lifeCurrent < lifeMax) || (ef.sanidade && sanityCurrent < sanityMax)
+            || ef.escudo || ef.lunacy || (ef.moedas && currentIndex < MOEDAS_MAX)),
+        /** Vida, sanidade, escudo, moedas e Lunacy. Morto não recebe (só o Kit Médico revive). */
+        aplicar(ef) {
+            if (lifeCurrent === 0) return;
+            if (ef.bloqueiaStagger) { staggerSeguros += ef.bloqueiaStagger; Mesa.set({ staggerSeguros }); }
+            if (ef.vida && lifeCurrent < lifeMax) increaseLife(ef.vida);
+            if (ef.sanidade && sanityCurrent < sanityMax) increaseSanity(ef.sanidade);
+            if (ef.escudo) increaseShield(ef.escudo);
+            if (ef.moedas && currentIndex < MOEDAS_MAX) {
+                currentIndex = Math.min(MOEDAS_MAX, currentIndex + ef.moedas);
+                updateNumber(); updateAllRelicsDisabled(); updateCoinsDisplay(); tocar(SONS.coinNormal);
+            }
+            if (ef.lunacy) { window.updateLunacysBalance((Number(Mesa.get('lunacy', 0)) || 0) + ef.lunacy); if (!ef.moedas) tocar(SONS.coinNormal); }
+        },
+        reviver(vida) { if (lifeCurrent === 0) { lifeCurrent = Math.min(lifeMax, vida); updateLife(); tocarUnico(SONS.vidaMais); } },
+        mostrarDano: (valor, critico) => mostrarNoBotao(valor, null, critico)
+    });
+
     /* ---------- INÍCIO ---------- */
     updateNumber();
     updateLife();
@@ -1306,31 +1404,16 @@ const ArmaBotao = { atualizar() {} };
    DADOS D4 · D6 · D12 · D20 (código original adaptado)
    ================================================================== */
 (function iniciarDados() {
-    const criticalImage = IMG.CRITICO;
-    const dificuldadeImagens = { D4: IMG.NIVEL[1], D6: IMG.NIVEL[2], D12: IMG.NIVEL[3], D20: IMG.NIVEL[4] };
+    const NIVEL_DO_DADO = { D4: 1, D6: 2, D12: 3, D20: 4 };
 
     const tooltip = document.getElementById('diceTooltip');
-    const tooltipIcon = document.getElementById('dadosTooltipIcon');
-    const tooltipTitle = document.getElementById('dadosTooltipTitle');
-    const tooltipCritico = document.getElementById('dadosTooltipCritico');
-    const tooltipDificuldadeIcon = document.getElementById('dadosTooltipDif');
 
     function showDiceTooltip(diceName, maxValue, event) {
         tocar(SONS.tooltip);
-        tooltipIcon.src = C.DICE[diceName].botao;
-        tooltipTitle.textContent = `DADO ${diceName}`;
-        tooltipDificuldadeIcon.src = dificuldadeImagens[diceName];
-        tooltipDificuldadeIcon.alt = `Dificuldade ${diceName}`;
-        tooltipCritico.innerHTML = '';
-        const valueSpan = document.createElement('span');
-        valueSpan.className = 'numero-text critical-value';
-        valueSpan.textContent = maxValue;
-        const critImg = document.createElement('img');
-        critImg.src = criticalImage; critImg.alt = 'crítico'; critImg.className = 'critical-icon';
-        critImg.onerror = function () { this.style.display = 'none'; };
-        tooltipCritico.appendChild(valueSpan);
-        tooltipCritico.appendChild(critImg);
-        tooltip.classList.add('show');
+        tooltip.innerHTML = htmlCard(
+            { name: `DADO ${diceName}`, icon: C.DICE[diceName].botao, level: NIVEL_DO_DADO[diceName], desc: `Joga um dado de ${maxValue} lados em cima da mesa. O maior valor é CRÍTICO.` },
+            htmlFaixa([['MENOR', 1], ['MAIOR', maxValue], ['CRÍTICO', maxValue, 'cn-critico']]));
+        abrirPopup(tooltip);
         positionTooltip(event, tooltip);
     }
     function hideTooltip() { tooltip.classList.remove('show'); }
@@ -1451,11 +1534,9 @@ const ArmaBotao = { atualizar() {} };
     const PERCENT_BROKEN = (1 / 21) * 100;
     const formatPercent = (v) => v.toFixed(1) + '%';
     function buildTooltipContent() {
-        document.getElementById('tooltipStatsContent').innerHTML = `
-            <div class="stat-row"><span class="stat-label">CARA:</span><span class="stat-percent">${formatPercent(PERCENT_CARA)}</span></div>
-            <div class="stat-row"><span class="stat-label">COROA:</span><span class="stat-percent">${formatPercent(PERCENT_COROA)}</span></div>
-            <div class="stat-row"><span class="stat-label">GOLDEN:</span><span class="stat-percent">${formatPercent(PERCENT_GOLDEN)}</span></div>
-            <div class="stat-row"><span class="stat-label">BROKEN:</span><span class="stat-percent">${formatPercent(PERCENT_BROKEN)}</span></div>`;
+        tooltipEl.innerHTML = htmlCard(
+            { name: 'CLASH COIN', icon: ICON_COROA, desc: 'A moeda que decide os confrontos. GOLDEN e BROKEN são os resultados raros.' },
+            htmlFaixa([['CARA', formatPercent(PERCENT_CARA)], ['COROA', formatPercent(PERCENT_COROA)], ['GOLDEN', formatPercent(PERCENT_GOLDEN)], ['BROKEN', formatPercent(PERCENT_BROKEN), 'cn-critico']]));
     }
     function positionTooltip(clientX, clientY) {
         const p = Palco.ponto({ clientX, clientY });
@@ -1471,7 +1552,7 @@ const ArmaBotao = { atualizar() {} };
     function showStatsTooltip(clientX, clientY) {
         tocar(SONS.tooltip, 0.5);
         buildTooltipContent();
-        tooltipEl.classList.add('show');
+        abrirPopup(tooltipEl);
         positionTooltip(clientX, clientY);
     }
     function hideTooltip() { tooltipEl.classList.remove('show'); }
@@ -1553,7 +1634,7 @@ const ArmaBotao = { atualizar() {} };
         tocar(SONS.tooltip, 0.6);
         document.getElementById('tooltipSaldoValue').textContent = formatAmount(currentAmount);
         positionTooltip(clientX, clientY);
-        tooltip.classList.add('show');
+        abrirPopup(tooltip);
         if (tooltipTimeout) clearTimeout(tooltipTimeout);
         tooltipTimeout = setTimeout(hideTooltip, 4000);
     }
@@ -1987,18 +2068,18 @@ const Tabuleiro = (function iniciarTabuleiro() {
         const r = slot.getBoundingClientRect(), c = canvas.getBoundingClientRect();
         if (slot.dataset.anel) {                       // Gera/FechaCorrente: a corrente sai/entra pelo centro do anel
             const [fx, fy] = slot.dataset.anel.split(',').map(Number);
-            return { x: (r.left + fx * r.width - c.left) / Palco.s, y: (r.top + fy * r.height - c.top) / Palco.s };
+            return { x: (r.left + fx * r.width - c.left) / Palco.sMesa, y: (r.top + fy * r.height - c.top) / Palco.sMesa };
         }
-        return { x: (r.left + r.width / 2 - c.left) / Palco.s, y: (r.top + r.height / 2 - c.top) / Palco.s };
+        return { x: (r.left + r.width / 2 - c.left) / Palco.sMesa, y: (r.top + r.height / 2 - c.top) / Palco.sMesa };
     }
     function pontoNoCanvas(e) {
         const c = canvas.getBoundingClientRect();
-        return { x: (e.clientX - c.left) / Palco.s, y: (e.clientY - c.top) / Palco.s };
+        return { x: (e.clientX - c.left) / Palco.sMesa, y: (e.clientY - c.top) / Palco.sMesa };
     }
 
     /* ---------- DESENHO DAS LINHAS ---------- */
     function prepararCanvas() {
-        const k = Palco.s * (window.devicePixelRatio || 1);
+        const k = Palco.sMesa * (window.devicePixelRatio || 1);
         canvas.width = Math.max(1, Math.round(canvas.offsetWidth * k));
         canvas.height = Math.max(1, Math.round(canvas.offsetHeight * k));
         ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -2283,7 +2364,7 @@ const Tabuleiro = (function iniciarTabuleiro() {
         const rnd = (a, b) => a + Math.random() * (b - a);
         function medir() {
             W = cv.offsetWidth || 1;
-            const k = Palco.s * (window.devicePixelRatio || 1);
+            const k = Palco.sMesa * (window.devicePixelRatio || 1);
             cv.width = Math.max(1, Math.round(W * k)); cv.height = cv.width;
             g.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
         }
@@ -2733,7 +2814,7 @@ const Tabuleiro = (function iniciarTabuleiro() {
     const ITEM_TAM = 74;
     function pontoNaMesa(clientX, clientY) {
         const r = itensEl.getBoundingClientRect();
-        return { x: (clientX - r.left) / Palco.s, y: (clientY - r.top) / Palco.s };
+        return { x: (clientX - r.left) / Palco.sMesa, y: (clientY - r.top) / Palco.sMesa };
     }
     function lugarLivre() {
         const W = itensEl.offsetWidth, H = itensEl.offsetHeight, cx = W / 2, cy = H / 2;
@@ -2857,14 +2938,12 @@ const Tabuleiro = (function iniciarTabuleiro() {
         skipEl.classList.remove('apertado'); void skipEl.offsetWidth; skipEl.classList.add('apertado');
         vez += 1;
         if (vez >= ordem.length) {
-            /* o último jogou: o TURNO ACABA e a corrente ESTOURA → ROUND DE ESTRATÉGIA
-               (sem corrente: todos jogam dados/moedas, trocam de arma e combinam a
-               próxima jogada). O papel já mostra o próximo turno. */
+            /* o último jogou: começa o PRÓXIMO TURNO com a mesma corrente, de volta no
+               primeiro. Ela só estoura se alguém morrer ou clicar nas pontas → ROUND DE ESTRATÉGIA. */
+            vez = 0;
             rodada += 1;
             turnoTexto.classList.remove('mudou'); void turnoTexto.offsetWidth; turnoTexto.classList.add('mudou');
-            estourarCorrente();
             Mesa.evento('fim-do-turno', { rodada });
-            return;
         }
         playSound(AUDIO_URLS.tapClick);
         renderBoard();
@@ -3034,7 +3113,7 @@ const ChaoMesa = (function () {
         if (!el) return null;
         const r = el.getBoundingClientRect(), b = chao.getBoundingClientRect();
         if (!r.width) return null;
-        return { x: (r.left + r.width / 2 - b.left) / Palco.s, y: (r.top + r.height / 2 - b.top) / Palco.s };
+        return { x: (r.left + r.width / 2 - b.left) / Palco.sMesa, y: (r.top + r.height / 2 - b.top) / Palco.sMesa };
     }
     function digitos(n) {
         return String(n).split('').map(d => `<img src="${IMG.DIGITOS[d]}" alt="${d}">`).join('');
@@ -3197,9 +3276,33 @@ const Hab = (function iniciarHab() {
     const confirmItemInfo = document.getElementById('confirmItemInfo');
     const confirmIcon     = document.getElementById('confirmIcon');
     const confirmName     = document.getElementById('confirmName');
-    let onConfirmCallback = null;
+    const confirmYes      = document.getElementById('confirmYes');
+    const confirmNo       = document.getElementById('confirmNo');
+    const confirmYesTexto = document.querySelector('#confirmYes span');
+    let onConfirmCallback = null, onRecusaCallback = null;
 
-    function askConfirm({ question, item, onYes }) {
+    /* QUANTIDADE (compra na loja): − N + e o total em moedas */
+    const confirmQtd = document.getElementById('confirmQtd');
+    let qtd = 1, qtdRegra = null;                          // { max, preco, limite: o recado de quando chega no máximo }
+    function mudarQtd(n) {
+        qtd = Math.max(1, Math.min(qtdRegra.max, n));
+        document.getElementById('qtdValor').textContent = qtd;
+        document.getElementById('qtdTotal').textContent = qtd * qtdRegra.preco;
+        document.getElementById('qtdMenos').disabled = qtd <= 1;
+        document.getElementById('qtdMais').disabled = qtd >= qtdRegra.max;
+        document.getElementById('qtdLimite').textContent = qtd >= qtdRegra.max ? qtdRegra.limite : '';
+    }
+    document.getElementById('qtdMenos').addEventListener('click', () => { mudarQtd(qtd - 1); playSound('click-sound'); });
+    document.getElementById('qtdMais').addEventListener('click', () => { mudarQtd(qtd + 1); playSound('click-sound'); });
+
+    /* aviso: true → só um recado, com o botão OK · quantidade: { max, preco } → escolhe quantos (vai para o onYes) */
+    function askConfirm({ question, item, onYes, onNo, aviso, quantidade }) {
+        confirmQtd.hidden = !quantidade;
+        qtdRegra = quantidade || null;
+        if (quantidade) mudarQtd(1);
+        confirmNo.style.display = aviso ? 'none' : '';
+        confirmYesTexto.textContent = aviso ? 'OK' : quantidade ? 'COMPRAR' : 'SIM';
+        onRecusaCallback = onNo || null;
         confirmQuestion.textContent = question || 'TEM CERTEZA?';
         if (item && item.name && item.icon) {
             confirmItemInfo.style.display = 'flex';
@@ -3208,15 +3311,31 @@ const Hab = (function iniciarHab() {
         } else confirmItemInfo.style.display = 'none';
         onConfirmCallback = onYes || null;
         confirmOverlay.classList.add('active');
+        confirmYes.focus({ preventScroll: true });              // já marcado: ENTER confirma
         playSound('select-sound');
     }
-    function closeConfirm() { confirmOverlay.classList.remove('active'); onConfirmCallback = null; }
+    function closeConfirm() {
+        confirmOverlay.classList.remove('active'); onConfirmCallback = onRecusaCallback = null;
+        if (confirmOverlay.contains(document.activeElement)) document.activeElement.blur();
+    }
+    /* TECLADO na janela: ENTER = SIM/OK/COMPRAR (ou NÃO, se ele estiver marcado com o Tab) · ESC = fechar.
+       Na captura: enquanto ela está aberta, nenhuma outra tecla chega na ficha. */
+    window.addEventListener('keydown', (e) => {
+        if (!confirmOverlay.classList.contains('active')) return;
+        e.stopImmediatePropagation();
+        if (e.key !== 'Enter' && e.key !== 'Escape') return;
+        e.preventDefault();
+        if (e.repeat) return;
+        if (e.key === 'Escape') closeConfirm();
+        else if (document.activeElement === confirmNo) confirmNo.click();
+        else confirmYes.click();
+    }, true);
     document.getElementById('confirmYes').addEventListener('click', () => {
         const cb = onConfirmCallback;
         closeConfirm();
-        if (typeof cb === 'function') { try { cb(); } catch (e) { console.error(e); } }
+        if (typeof cb === 'function') { try { cb(qtd); } catch (e) { console.error(e); } }
     });
-    document.getElementById('confirmNo').addEventListener('click', () => { playSound('click-sound'); closeConfirm(); });
+    confirmNo.addEventListener('click', () => { const cb = onRecusaCallback; playSound('click-sound'); closeConfirm(); if (cb) cb(); });
     confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) closeConfirm(); });
 
     document.getElementById('btn-recall').addEventListener('click', () => {
@@ -3381,6 +3500,7 @@ const Hab = (function iniciarHab() {
             const v = {}, b = {};
             skills.forEach(s => { v[s.name] = s.value; if (s.bonus) b[s.name] = s.bonus; });
             Mesa.set({ pericias: v, periciasBonus: b });
+            Vitais.publicar();
         }
         function formatValue(val, initialVal) {
             if (val === 0 && initialVal === 0) return { text: '0', className: 'value-zero' };
@@ -3606,7 +3726,6 @@ const Hab = (function iniciarHab() {
         let selectedSlotIndex = -1;
         let pendingSlotIndex = -1;
         let clipboard = null;
-        let currentCategory = null;
 
         const grid        = document.getElementById('invGrid');
         const invSearch   = document.getElementById('invSearchInput');
@@ -3620,8 +3739,6 @@ const Hab = (function iniciarHab() {
         const detailEffect = document.getElementById('invDetailEffect');
         const detailSkill  = document.getElementById('invDetailSkill');
         const collectOverlay  = document.getElementById('collectOverlay');
-        const collectTitle    = document.getElementById('collectTitle');
-        const collectSubtitle = document.getElementById('collectSubtitle');
         const collectClose    = document.getElementById('collectClose');
         const collectSearch   = document.getElementById('collectSearch');
         const collectGrid     = document.getElementById('collectGrid');
@@ -3694,6 +3811,8 @@ const Hab = (function iniciarHab() {
             detailIcon.appendChild(iImg);
             detailTitle.textContent = item.name;
             detailDesc.textContent = item.desc || '';
+            document.getElementById('invDetailNumeros').innerHTML = htmlNumerosItem(item.catalogId);
+            detailDesc.classList.toggle('longo', !!classeDesc(item.desc));
             detailEffect.innerHTML = '';
             if (item.effect && CONFIG.ASSETS.EFFECT[item.effect]) {
                 const eImg = document.createElement('img');
@@ -3721,7 +3840,9 @@ const Hab = (function iniciarHab() {
             syncBonuses();
             syncSinBonuses();
             publicar();
+            Loja.atualizar();
             ArmaBotao.atualizar([slots[LARGE_SLOTS[0]], slots[LARGE_SLOTS[1]]]);   // armas equipadas → botão de arma
+            ReliquiaBotao.atualizar(SMALL_SLOTS.slice(0, 4).map(i => slots[i]));      // 4 primeiros → lugares de relíquia
             if (currentPage !== 'inventory') return;
             const term = normalizeText(invSearch.value.trim());
             grid.innerHTML = '';
@@ -3755,15 +3876,7 @@ const Hab = (function iniciarHab() {
                     slot.addEventListener('click', (e) => { e.stopPropagation(); selectSlot(i); });
                     slot.addEventListener('contextmenu', (e) => {
                         e.preventDefault(); e.stopPropagation();
-                        askConfirm({
-                            question: 'DESEJA USAR ESSE ITEM?',
-                            item: { name: item.name, icon: item.icon },
-                            onYes: () => {
-                                if (armaTravada(i)) return;
-                                Mesa.evento('item-usado', { item: item.name, id: item.catalogId });
-                                removeItemFromSlot(i); playSound('click-sound');
-                            }
-                        });
+                        pedirUso(i);
                     });
                     if (!fixed) card.addEventListener('mousedown', (e) => iniciarArrasto(e, i, card));
                 } else if (fixed) {
@@ -3772,7 +3885,10 @@ const Hab = (function iniciarHab() {
                     slot.appendChild(dot);
                 } else {
                     const plus = document.createElement('span');
-                    plus.className = 'plus-icon'; plus.textContent = '+';
+                    plus.className = 'plus-icon';
+                    const lugar = i - SMALL_SLOTS[0];                    // os 4 primeiros vão para os lugares 1–4 ao lado da arma
+                    if (lugar >= 0 && lugar < 4) plus.classList.add('numero');
+                    plus.textContent = plus.classList.contains('numero') ? lugar + 1 : '+';
                     slot.appendChild(plus);
                     if (term) plus.style.opacity = '0.15';
                     slot.addEventListener('dblclick', (e) => {
@@ -3804,11 +3920,67 @@ const Hab = (function iniciarHab() {
             }
         }
 
+        /* ---------- USAR ITEM (botão direito) ----------
+           O que cada um faz está em CATALOGO.EFEITOS (catalogo.js). */
+        function pedirUso(i) {
+            const item = slots[i];
+            if (!item) return;
+            const info = { name: item.name, icon: item.icon };
+            const recado = (question) => { askConfirm({ question, item: info, aviso: true }); playSound('error-sound'); };
+            const ef = C.EFEITOS[item.catalogId] || {};
+            if (item.isFixed) { recado('ESTE ITEM É PERMANENTE'); return; }              // selo do espectro, relíquia, uniforme
+            /* ARMA: botão direito = JOGAR FORA (some do inventário e NÃO cai na mesa; para deixar na mesa, é arrastar) */
+            if (item.category === 'ARMA') {
+                if (armaTravada(i)) return;                                              // corrente feita: arma só no round de estratégia
+                askConfirm({ question: 'DESEJA JOGAR ESSA ARMA FORA?', item: info, onYes: () => { if (slots[i] === item) removeItemFromSlot(i); } });
+                return;
+            }
+            if (Vitais.morto()) { recado('VOCÊ ESTÁ MORTO'); return; }
+            if (ef.carregado || /enquanto (estiver )?carregad/i.test(item.desc || '')) { recado('JÁ FUNCIONA ENQUANTO ESTIVER COM VOCÊ'); return; }
+            if (ef.dano && !podeAgirNaMesa()) return;                                    // arremesso é ataque: só na sua vez
+            if (ef.reviver) { pedirAliado(i, item, info, ef, window.Sessao.mortos(), recado); return; }
+            const soNoUsuario = !ef.dano && !ef.aviso && !ef.aliados;
+            if (soNoUsuario && Object.keys(ef).length && !Vitais.aproveita(ef)) { recado('NÃO HÁ NADA PARA RECUPERAR'); return; }
+            askConfirm({ question: 'DESEJA USAR ESSA RELÍQUIA?', item: info, onYes: () => gastar(i, item, ef) });
+        }
+        /* KIT MÉDICO: pergunta por um aliado morto de cada vez */
+        function pedirAliado(i, item, info, ef, mortos, recado) {
+            if (!mortos.length) { recado('NENHUM ALIADO MORTO NA MESA'); return; }
+            const [alvo, ...resto] = mortos;
+            askConfirm({
+                question: `REVIVER ${alvo.curto}?`, item: info,
+                onYes: () => gastar(i, item, ef, alvo.slug),
+                onNo: resto.length ? () => pedirAliado(i, item, info, ef, resto, recado) : null
+            });
+        }
+        function gastar(i, item, ef, alvo) {
+            if (slots[i] !== item) return;
+            /* MEDICINA de quem usa: soma na Vida recuperada, dele e do grupo (pontos negativos tiram; no mínimo 1) */
+            const med = pontosDe(C.INFLUENCIA.CURA);
+            const cura = (x) => x && x.vida ? Object.assign({}, x, { vida: Math.max(1, x.vida + med) }) : x;
+            removeItemFromSlot(i);
+            Vitais.aplicar(cura(ef));
+            Mesa.evento('item-usado', { item: item.name, id: item.catalogId, aliados: cura(ef.aliados) || null, reviver: ef.reviver ? Math.max(1, ef.reviver + med) : null, alvo: alvo || null });
+            if (!ef.dano && !ef.aviso) return;
+            const crit = !!ef.bonusCritico && Math.random() * 100 < C.CHANCE_CRITICO_ITEM;
+            const extra = crit ? ef.bonusCritico : 0;
+            const aviso = ef.aviso && (ef.porTurno && crit ? 'CRÍTICO: ' : '') + ef.aviso.replace('{d}', (ef.porTurno || 0) + extra);
+            /* arremesso ou efeito na cena: a barra sobe e o resultado aparece na mesa */
+            fecharGaveta(true);
+            setTimeout(() => {
+                const som = crit ? SONS.critical : null;
+                if (som) tocar(som);
+                if (ef.dano) { Vitais.mostrarDano(ef.dano + extra, crit); Mesa.evento('item-dano', { item: item.name, valor: ef.dano + extra, critico: crit, som }); }
+                if (aviso) setTimeout(() => Mesa.evento('aviso', { textos: [aviso], som: ef.dano ? null : som }), ef.dano ? 900 : 0);
+            }, 700);
+        }
+
         /* ---------- ARRASTAR ITEM (segura com o botão esquerdo) ----------
            O ícone fica AGARRADO no cursor. Soltar num slot → move/troca (mesmas
-           regras de antes). Soltar FORA do inventário (em cima, embaixo, à
-           esquerda ou à direita da barra) → o item CAI NA MESA (só na sua vez
-           com a corrente montada, ou à vontade sem corrente). */
+           regras de antes). Soltar FORA do inventário:
+             para CIMA (ou para os lados) → o item CAI NA MESA (só na sua vez
+               com a corrente montada, ou à vontade sem corrente)
+             para BAIXO da barra → o item é EXCLUÍDO (o ícone fica vermelho antes de soltar) */
         let arrasto = null;
         const mainPanel = raiz.querySelector('.main-container');
         /* a arte da barra (painel-habilidades 2400×1005, "contain" à esquerda) ocupa só uma parte do .main-container */
@@ -3817,6 +3989,11 @@ const Hab = (function iniciarHab() {
             const r = mainPanel.getBoundingClientRect();
             const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
             return fx < ARTE.x0 || fx > ARTE.x1 || fy < ARTE.y0 || fy > ARTE.y1;
+        }
+        /* embaixo da barra = lixo */
+        function abaixoDoInventario(e) {
+            const r = mainPanel.getBoundingClientRect();
+            return (e.clientY - r.top) / r.height > ARTE.y1;
         }
         function slotSob(e) {
             const el = document.elementFromPoint(e.clientX, e.clientY);
@@ -3857,14 +4034,16 @@ const Hab = (function iniciarHab() {
                 const s = grid.querySelector(`[data-slot-index="${alvo}"]`);
                 if (s) s.classList.add(canPlaceItemInSlot(slots[a.i], alvo) ? 'drag-over' : 'drag-invalid');
             }
-            document.body.classList.toggle('item-fora', alvo === null && foraDoInventario(e));   // vai cair na mesa
+            const fora = alvo === null && foraDoInventario(e), lixo = fora && abaixoDoInventario(e) && !slots[a.i].isFixed;
+            document.body.classList.toggle('item-fora', fora && !lixo);      // vai cair na mesa
+            document.body.classList.toggle('item-lixo', lixo);               // vai ser excluído
         }
         function soltarArrasto(e) {
             document.removeEventListener('mousemove', moverArrasto);
             document.removeEventListener('mouseup', soltarArrasto);
             const a = arrasto;
             arrasto = null;
-            document.body.classList.remove('agarrando-item', 'item-fora');
+            document.body.classList.remove('agarrando-item', 'item-fora', 'item-lixo');
             if (!a || !a.ativo) return;                                  // foi só um clique (seleciona o item)
             /* o clique que vem junto com o soltar não pode fechar a barra nem selecionar outro slot */
             const engolir = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
@@ -3880,6 +4059,7 @@ const Hab = (function iniciarHab() {
                 moveItem(a.i, alvo);
                 return;
             }
+            if (foraDoInventario(e) && abaixoDoInventario(e)) { excluirArrastado(a.i, fantasma); return; }
             if (foraDoInventario(e)) { soltarNaMesa(a.i, e.clientX, e.clientY, fantasma); return; }
             voltarFantasma(fantasma, a.i);                              // soltou dentro da barra, fora dos slots
         }
@@ -3893,6 +4073,18 @@ const Hab = (function iniciarHab() {
                 { left: (r.left + r.width / 2) + 'px', top: (r.top + r.height / 2) + 'px' }
             ], { duration: 220, easing: 'ease-out' });
             anim.onfinish = anim.oncancel = () => f.remove();
+        }
+        /* EXCLUIR: solto embaixo da barra → some do inventário (a barra continua aberta) e o ícone cai e apaga */
+        function excluirArrastado(i, fantasma) {
+            const item = slots[i];
+            if (!item || item.isFixed || armaTravada(i)) { voltarFantasma(fantasma, i); return; }   // item fixo / arma travada na corrente
+            removeItemFromSlot(i);
+            fantasma.classList.add('excluido');
+            const anim = fantasma.animate([
+                { transform: 'translate(-50%, -50%)', opacity: 1 },
+                { transform: 'translate(-50%, 90%) rotate(25deg) scale(0.5)', opacity: 0 }
+            ], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+            anim.onfinish = anim.oncancel = () => fantasma.remove();
         }
         /* SOLTAR NA MESA: sai do inventário, a barra sobe e o item cai na mesa */
         function soltarNaMesa(i, x, y, fantasma) {
@@ -4014,92 +4206,110 @@ const Hab = (function iniciarHab() {
             }, { passive: false });
         })();
 
-        function updateCollectScale() {
-            collectGrid.querySelectorAll('.collect-card-cell').forEach(cell => {
-                const card = cell.querySelector('.collect-card');
-                if (!card) return;
-                const w = cell.clientWidth;
-                if (w) card.style.transform = `scale(${w / 560})`;
-            });
-        }
-        function openCollectModal(slotIndex) {
-            const isLarge = isLargeSlot(slotIndex);
-            currentCategory = isLarge ? 'ARMA' : 'UTILITARIO';
-            collectTitle.textContent = isLarge ? 'COLETAR ARMA' : 'COLETAR UTILITÁRIO';
-            collectSubtitle.textContent = isLarge ? 'ARMAS DISPONÍVEIS' : 'UTILITÁRIOS DISPONÍVEIS';
-            pendingSlotIndex = slotIndex;
+        /* ---------- O RELICÁRIO (loja.css) ----------
+           Gavetas = seções (C.LOJAS) · prateleiras = itens · vitrine = o item escolhido.
+           Pesquisar procura na loja inteira. */
+        const lojaAbas = document.getElementById('lojaAbas');
+        const vitrine = document.getElementById('lojaVitrine');
+        let lojaAtual = 1, escolhido = null;                       // 0 = ARMAS
+        C.LOJAS.forEach((l, i) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'loja-gaveta';
+            b.innerHTML = `<span class="gaveta-icone"><img src="${catalogoPorId[l.icone].icon}" alt=""></span><span class="gaveta-placa">${esc(l.nome)}</span>`;
+            b.addEventListener('click', () => { abrirSecao(i); playSound('select-sound'); });
+            lojaAbas.appendChild(b);
+        });
+        function abrirSecao(i) {
+            lojaAtual = i; escolhido = null;
             collectSearch.value = '';
             renderCollectGrid('');
-            collectOverlay.classList.add('active');
-            playSound('click-sound');
-            setTimeout(() => collectSearch.focus(), 200);
-            requestAnimationFrame(() => requestAnimationFrame(updateCollectScale));
+            collectGrid.scrollTop = 0;
         }
-        function closeCollectModal() { collectOverlay.classList.remove('active'); pendingSlotIndex = -1; collectSearch.blur(); }
+        function openCollectModal(slotIndex) {
+            pendingSlotIndex = slotIndex;
+            abrirSecao(isLargeSlot(slotIndex) ? 0 : (lojaAtual || 1));
+            collectOverlay.classList.add('active');
+            atualizarEscopo();                                      // aba 'loja': as teclas da ficha ficam paradas
+            playSound('click-sound');
+        }
+        function closeCollectModal() { collectOverlay.classList.remove('active'); pendingSlotIndex = -1; collectSearch.blur(); atualizarEscopo(); }
+
+        function escolher(item) {
+            escolhido = item;
+            vitrine.classList.toggle('vazia', !item);
+            collectGrid.querySelectorAll('.loja-item').forEach(b => b.classList.toggle('escolhido', !!item && b.dataset.id === item.id));
+            if (!item) return;
+            document.getElementById('redomaItem').src = item.icon;
+            document.getElementById('vitrineCard').innerHTML = htmlCard(item, htmlNumerosItem(item.id));
+            document.getElementById('vitrinePreco').textContent = C.precoDe(item);
+            Loja.atualizar();
+        }
+        document.getElementById('lojaComprar').addEventListener('click', () => { if (escolhido) comprar(escolhido, pendingSlotIndex); });
 
         function renderCollectGrid(term) {
-            collectGrid.innerHTML = '';
-            const t = normalizeText(term);
+            const t = normalizeText(term.trim()), secao = C.LOJAS[lojaAtual];
+            document.getElementById('collectSubtitle').textContent = t ? 'PESQUISA' : secao.nome;
+            [...lojaAbas.children].forEach((b, i) => b.classList.toggle('ativa', !t && i === lojaAtual));
+            const daSecao = (it) => secao.categoria ? it.category === secao.categoria : secao.itens.includes(it.id);
             const list = CONFIG.ITEMS_CATALOG
-                .filter(it => it.category === currentCategory && (!t || normalizeText(it.name).includes(t)))
-                .sort((a, b) => (a.level || 0) - (b.level || 0));
-            if (!list.length) {
-                const empty = document.createElement('div');
-                empty.style.cssText = 'grid-column:1/-1;text-align:center;color:#8e9eb5;padding:60px 20px;font-size:16px;letter-spacing:2px';
-                empty.textContent = 'NENHUM ITEM ENCONTRADO';
-                collectGrid.appendChild(empty);
-                return;
-            }
+                .filter(it => t ? normalizeText(it.name).includes(t) : daSecao(it))
+                .sort((a, b) => (a.level || 0) - (b.level || 0) || C.precoDe(a) - C.precoDe(b));
+            collectGrid.innerHTML = list.length ? '' : '<div class="loja-vazia">NADA COM ESSE NOME NAS PRATELEIRAS</div>';
             list.forEach(item => {
-                const cell = document.createElement('div'); cell.className = 'collect-card-cell';
-                const card = document.createElement('div'); card.className = 'collect-card';
-                const lvl = document.createElement('div'); lvl.className = 'collect-card-level';
-                const lvlImg = document.createElement('img');
-                lvlImg.src = CONFIG.ASSETS.LEVEL[item.level] || CONFIG.ASSETS.LEVEL[1]; lvlImg.alt = `Nível ${item.level}`;
-                lvl.appendChild(lvlImg); card.appendChild(lvl);
-                const ic = document.createElement('div'); ic.className = 'collect-card-icon';
-                const icImg = document.createElement('img'); icImg.src = item.icon; icImg.alt = item.name;
-                ic.appendChild(icImg); card.appendChild(ic);
-                const ttl = document.createElement('div'); ttl.className = 'collect-card-title'; ttl.textContent = item.name; card.appendChild(ttl);
-                const dsc = document.createElement('div'); dsc.className = 'collect-card-desc'; dsc.textContent = item.desc; card.appendChild(dsc);
-                const ef = document.createElement('div'); ef.className = 'collect-card-effect';
-                if (item.effect && CONFIG.ASSETS.EFFECT[item.effect]) {
-                    const eImg = document.createElement('img');
-                    eImg.src = CONFIG.ASSETS.EFFECT[item.effect]; eImg.alt = item.effect; eImg.title = item.effect;
-                    ef.appendChild(eImg);
-                }
-                card.appendChild(ef);
-                const sk = document.createElement('div'); sk.className = 'collect-card-skill'; sk.innerHTML = buildBadgeHTML(item.skill); card.appendChild(sk);
-                const btn = document.createElement('button');
-                btn.className = 'collect-card-btn';
-                btn.innerHTML = `<img src="${CONFIG.ASSETS.BTN_GENERIC}" alt="Coletar" /><span>COLETAR</span>`;
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    askConfirm({
-                        question: 'DESEJA COLETAR ESTE ITEM?',
-                        item: { name: item.name, icon: item.icon },
-                        onYes: () => {
-                            addItemToSlot(item, pendingSlotIndex);
-                            Mesa.evento('item-coletado', { item: item.name, id: item.id, categoria: item.category });
-                            closeCollectModal();
-                            playSound('click-sound');
-                        }
-                    });
-                });
-                card.appendChild(btn);
-                cell.appendChild(card);
-                collectGrid.appendChild(cell);
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'loja-item'; b.dataset.id = item.id; b.dataset.preco = C.precoDe(item);
+                b.innerHTML = `<img class="nivel" src="${CONFIG.ASSETS.LEVEL[item.level] || CONFIG.ASSETS.LEVEL[1]}" alt="Nível ${item.level}">
+                    <img class="produto" src="${item.icon}" alt="" draggable="false">
+                    <span class="etiqueta">${C.precoDe(item)}<img src="${IMG.MOEDA_BOLSA}" alt="moedas"></span>
+                    <span class="nome">${esc(item.name)}</span>`;
+                b.addEventListener('click', () => { escolher(item); playSound('select-sound'); });
+                collectGrid.appendChild(b);
             });
-            requestAnimationFrame(() => requestAnimationFrame(updateCollectScale));
+            escolher(list.includes(escolhido) ? escolhido : list[0] || null);
         }
-        function addItemToSlot(catalogItem, slotIndex) {
-            let target = slotIndex;
-            if (isFixedSlot(target) || target < 0 || target >= TOTAL_SLOTS || slots[target] !== null) {
-                const candidates = catalogItem.category === 'ARMA' ? LARGE_SLOTS : SMALL_SLOTS;
-                target = candidates.find(idx => slots[idx] === null);
-                if (target === undefined) return;
-            }
-            if (armaTravada(target)) return;
+        /* saldo e preços da LOJA (também quando as moedas mudam com ela aberta) */
+        Loja.atualizar = () => {
+            const tem = Vitais.moedas();
+            document.getElementById('lojaSaldo').textContent = `${tem}/${Vitais.moedasMax}`;
+            [['lojaEspArmas', LARGE_SLOTS], ['lojaEspRel', SMALL_SLOTS]].forEach(([id, lista]) => {
+                const b = document.getElementById(id), n = lista.filter(i => slots[i]).length, cheio = n === lista.length;
+                b.textContent = `${n}/${lista.length}${cheio ? ' CHEIO' : ''}`;
+                b.classList.toggle('cheio', cheio);
+            });
+            collectGrid.querySelectorAll('.loja-item').forEach(b => b.classList.toggle('sem-saldo', +b.dataset.preco > tem));
+            vitrine.classList.toggle('sem-saldo', !!escolhido && C.precoDe(escolhido) > tem);
+        };
+        /* COMPRAR: o único jeito de criar um item no inventário (LOJA, botão + e Ctrl+V).
+           lugar = slot escolhido; ocupado ou sem lugar → o primeiro livre. */
+        function comprar(item, lugar) {
+            const info = { name: item.name, icon: item.icon }, preco = C.precoDe(item);
+            const recado = (question) => { askConfirm({ question, item: info, aviso: true }); playSound('error-sound'); };
+            const cabem = () => (item.category === 'ARMA' ? LARGE_SLOTS : SMALL_SLOTS).filter(i => slots[i] === null);
+            const alvo = lugar >= 0 && slots[lugar] === null && canPlaceItemInSlot(item, lugar) ? lugar : slotParaItem(item);
+            if (alvo === undefined) { recado(item.category === 'ARMA' ? `SEM ESPAÇO: O LIMITE É DE ${LARGE_SLOTS.length} ARMAS` : `INVENTÁRIO CHEIO: O LIMITE É DE ${SMALL_SLOTS.length} RELÍQUIAS`); return; }
+            if (armaTravada(alvo)) return;
+            if (Vitais.moedas() < preco) { recado(`MOEDAS INSUFICIENTES: CUSTA ${preco}, VOCÊ TEM ${Vitais.moedas()}`); return; }
+            const espaco = cabem().length, pagam = Math.floor(Vitais.moedas() / preco);
+            askConfirm({
+                question: 'QUANTOS VOCÊ QUER COMPRAR?', item: info,
+                quantidade: {
+                    preco, max: Math.min(espaco, pagam),
+                    limite: espaco <= pagam ? `SÓ ${espaco === 1 ? 'CABE' : 'CABEM'} MAIS ${espaco} NO INVENTÁRIO` : `SUAS MOEDAS SÓ PAGAM ${pagam}`
+                },
+
+                onYes: (n) => {
+                    /* o slot escolhido primeiro, depois os livres em ordem */
+                    const alvos = [alvo, ...cabem().filter(i => i !== alvo)].slice(0, n);
+                    if (alvos.length < n || slots[alvo] !== null || armaTravada(alvo) || !Vitais.pagar(preco * n)) return;
+                    /* CUPOM VIOLETA: UMA unidade sai de graça e ele é gasto (menos em item que já devolve moedas) */
+                    const cupom = (C.EFEITOS[item.id] || {}).moedas ? -1 : slots.findIndex(s => s && C.EFEITOS[s.catalogId]?.carregado?.reembolso);
+                    if (cupom >= 0) { slots[cupom] = null; Vitais.devolver(preco); }
+                    alvos.forEach(i => colocar(item, i));
+                    Mesa.evento('item-comprado', { item: item.name, id: item.id, categoria: item.category, quantidade: n, preco: preco * (cupom >= 0 ? n - 1 : n) });
+                }
+            });
+        }
+        function colocar(catalogItem, target) {
             slots[target] = itemDoCatalogo(catalogItem);
             selectedSlotIndex = target;
             renderInventory();
@@ -4107,13 +4317,14 @@ const Hab = (function iniciarHab() {
             updateDetailCard(slots[selectedSlotIndex] || null);
         }
         collectClose.addEventListener('click', closeCollectModal);
-        collectOverlay.addEventListener('click', (e) => { if (e.target === collectOverlay) closeCollectModal(); });
         collectSearch.addEventListener('input', () => renderCollectGrid(collectSearch.value));
-        document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return;
-            if (confirmOverlay.classList.contains('active')) closeConfirm();
-            else if (collectOverlay.classList.contains('active')) closeCollectModal();
-        });
+        /* ESC fecha só a loja (na captura: a barra e as Configurações não recebem este ESC) */
+        window.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !collectOverlay.classList.contains('active')) return;
+            e.preventDefault(); e.stopImmediatePropagation();
+            if (!e.repeat) closeCollectModal();
+        }, true);
+
 
         function changeSelectedQty(delta) {
             if (selectedSlotIndex < 0 || selectedSlotIndex >= TOTAL_SLOTS) return;
@@ -4121,12 +4332,7 @@ const Hab = (function iniciarHab() {
             const item = slots[selectedSlotIndex];
             if (!item) return;
             if (delta > 0) {
-                const candidates = item.category === 'ARMA' ? LARGE_SLOTS : SMALL_SLOTS;
-                const emptyIdx = candidates.find(idx => slots[idx] === null);
-                if (emptyIdx === undefined || armaTravada(emptyIdx)) return;
-                slots[emptyIdx] = { ...item };
-                playSound('click-sound');
-                renderInventory();
+                comprar(catalogoPorId[item.catalogId], -1);              // mais um igual: também é comprado
             } else {
                 if (armaTravada(selectedSlotIndex)) return;
                 slots[selectedSlotIndex] = null;
@@ -4160,22 +4366,17 @@ const Hab = (function iniciarHab() {
             }
             if (ctrl && (e.key === 'v' || e.key === 'V')) {
                 if (!clipboard) return;
-                const candidates = clipboard.category === 'ARMA' ? LARGE_SLOTS : SMALL_SLOTS;
-                const emptyIdx = candidates.find(idx => slots[idx] === null);
-                if (emptyIdx === undefined || armaTravada(emptyIdx)) return;
-                slots[emptyIdx] = { ...clipboard };
-                selectedSlotIndex = emptyIdx;
-                playSound('click-sound');
-                renderInventory();
-                updateViewer(slots[selectedSlotIndex] || null);
-                updateDetailCard(slots[selectedSlotIndex] || null);
                 e.preventDefault();
+                if (modalHabAberto()) return;
+                comprar(catalogoPorId[clipboard.catalogId], -1);
             }
         });
 
         invSearch.addEventListener('input', renderInventory);
 
         window.invFunctions = {
+            /** Abre a loja sem slot escolhido: a compra vai para o primeiro livre. */
+            abrirLoja: () => openCollectModal(-1),
             render: renderInventory,
             reset: resetInventory,
             changeQty: changeSelectedQty,
@@ -4187,6 +4388,8 @@ const Hab = (function iniciarHab() {
                 grid.querySelectorAll('.selected').forEach(s => s.classList.remove('selected'));
             },
             getSlots: () => slots,
+            /** Clique no lugar 0–3 de relíquia ao lado da arma: usa a do inventário. */
+            usarReliquia: (lugar) => pedirUso(SMALL_SLOTS[lugar]),
             /** Item da mesa (id do catálogo) cabe no inventário? (arma com a corrente feita: travada) */
             cabe(id) {
                 const c = catalogoPorId[id];
@@ -4258,7 +4461,7 @@ const Hab = (function iniciarHab() {
     }
     document.addEventListener('keydown', (e) => {
         if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (document.querySelector('.mod-hab .collect-overlay.active')) return;
+        if (document.querySelector('.mod-hab .loja.active')) return;
         if ((e.key === 'c' || e.key === 'C') && !Palco.digitando()) { e.preventDefault(); toggleLens(); return; }
         if (e.key === 'Escape' && lensActive) { e.preventDefault(); toggleLens(); }
     });
@@ -4293,7 +4496,7 @@ const abasSala    = [document.getElementById('abaDeck'), document.getElementById
    scroll para CIMA → ela sobe de volta.
    (Os nomes "sala"/"gaveta" ficaram da antiga sala de baixo.) */
 const SALA = { DURACAO: 950, LIMIAR: 30 };
-const modalHabAberto = () => !!gaveta.querySelector('.collect-overlay.active, .confirm-overlay.active');
+const modalHabAberto = () => !!gaveta.querySelector('.loja.active, .confirm-overlay.active');
 let salaAndando = false, salaT = null, rodaAcumulada = 0, rodaT = null;
 
 function moverSala(descer, instantaneo) {
@@ -4310,6 +4513,9 @@ function moverSala(descer, instantaneo) {
         tocarUnico(descer ? SONS.dossieEntrada : SONS.dossieFechar, 0.55);
     }
     cena.classList.toggle('subiu', descer);
+    /* subindo: retrato e barras ficam acima da camada escura até ela clarear (ficha.css) */
+    cena.classList.toggle('clareando', !descer && !instantaneo);
+    if (!descer) setTimeout(() => { if (!Estado.gaveta) cena.classList.remove('clareando'); }, 1000);
     sala.classList.toggle('sem-queda', !!instantaneo);       // instantâneo: aparece já parada, sem a queda
     sala.classList.toggle('chegou', descer);
     esconderTooltips();
@@ -4353,6 +4559,13 @@ window.addEventListener('wheel', (e) => {
     if (!paraCima && !Estado.gaveta) abrirGaveta();        // para baixo: a barra desce
     else if (paraCima && Estado.gaveta) fecharGaveta();     // para cima: a barra sobe
 }, { passive: false });
+
+/* botão LOJA das OPTIONS (o site chama de fora): abre a loja por cima da mesa, sem descer a barra */
+window.abrirLoja = () => {
+    if (salaAndando || Estado.gaveta || Estado.notas || Estado.dossie || modalHabAberto()) return false;
+    window.invFunctions.abrirLoja();
+    return true;
+};
 
 /* clique fora da barra (na mesa escurecida) também guarda as habilidades */
 sala.addEventListener('click', (e) => { if (e.target === sala || e.target.id === 'salaBalanco') fecharGaveta(); });
@@ -4581,12 +4794,12 @@ const Dossie = (function () {
         atualizarEscopo();
     }
     document.getElementById('dosEntrar').addEventListener('click', (e) => { e.stopPropagation(); fechar(); });
-    /* o retrato do personagem (canto superior esquerdo) volta para a ESCOLHA DOS
+    /* o botão VOLTAR (embaixo do retrato) volta para a ESCOLHA DOS
        PERSONAGENS — o andar de CONTRATO da tela inicial (../index.html#/contratos).
        O Dossiê só abre pelo link ...html#dossie. */
-    document.getElementById('coinOverlay').addEventListener('click', (e) => {
-        if (e.button !== 0 || e.target.closest('#moedaBolsa')) return;
+    document.getElementById('btnVoltar').addEventListener('click', (e) => {
         e.stopPropagation();
+        // só na ficha aberta sozinha; dentro do site a saída fica nas Configurações (Voltar para o Lobby)
         location.href = '../index.html#/contratos';
     });
 
@@ -4594,6 +4807,16 @@ const Dossie = (function () {
 })();
 
 /* ---------- TECLAS DA CENA ---------- */
+/* ESC sem nada aberto, dentro do site: abre as CONFIGURAÇÕES (home.js ouve "mesa:esc").
+   Decide na captura, antes de a lupa, os balões e as janelas usarem o ESC para se fechar. */
+window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.repeat || Palco.digitando()) return;
+    if (Estado.dossie || Estado.notas || Estado.gaveta || modalHabAberto() || Tabuleiro.tooltipAberto()) return;
+    if (document.getElementById('lens').classList.contains('active')) return;
+    let quadro = null;
+    try { quadro = window.frameElement; } catch (_) {}
+    if (quadro && quadro.dataset.mesa) quadro.dispatchEvent(new CustomEvent('mesa:esc', { bubbles: true }));
+}, true);
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         if (document.getElementById('lens').classList.contains('active')) return;   // a lupa fecha primeiro

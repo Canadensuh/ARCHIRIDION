@@ -25,6 +25,10 @@ import { sfx } from '../core/audio.js';
 import { getSettings, setSetting, reduzMovimento } from '../core/settings.js';
 import { CONFIG } from '../config.js';
 import { currentPath, go } from '../core/router.js';
+import { criarAndarMesa } from '../components/andar-mesa.js';
+import { carregarRecados } from '../components/recados.js';
+import { htmlSala, htmlCheia, ligarSala } from '../components/sala-controle.js';
+import { htmlCofre, ligarCofre } from '../components/cofre-edgar.js';
 
 const MENU = [
   // sem `go` = DESLIGADO (preto e branco, não clica): a tela ainda não foi feita
@@ -35,23 +39,24 @@ const MENU = [
   { label: 'Faça Parte' },
 ];
 
-// Botões da OptionsTable (canto superior direito): nas cores originais, mas AINDA SEM FUNÇÃO.
+// Botões da OptionsTable (canto superior direito). 'acao' = a vista que desce no painel (a Loja abre dentro da ficha, na mesa).
 const ICONES = [
-  { icone: 'monitor', dica: 'Sala de Controle' },
-  { icone: 'vault', dica: 'Cofre de Edgar' },
-  { icone: 'megafone', dica: 'Anúncios' },
-  { icone: 'envelope', dica: 'Mensagens' },
-  { icone: 'box', dica: 'Inventário' },
-  { icone: 'config', dica: 'Configurações', acao: 'config' },   // abre o painel ConfigurationTable
+  { icone: 'monitor', dica: 'Sala de Controle', acao: 'sala' },
+  { icone: 'vault', dica: 'Cofre de Edgar', acao: 'cofre' },
+  { icone: 'megafone', dica: 'Anúncios', acao: 'anuncios' },
+  { icone: 'envelope', dica: 'Mensagens', acao: 'mensagens' },
+  { icone: 'box', dica: 'Loja', acao: 'loja' },
+  { icone: 'config', dica: 'Configurações', acao: 'lista' },   // Configurações
 ];
 
 // Personagem logado (por enquanto fixo: as contas ainda estão desligadas)
-// Opções do painel de CONFIGURAÇÕES (Áudio abre os volumes; Retornar recolhe o painel; as outras ainda não têm tela)
+// Opções do painel de CONFIGURAÇÕES (Áudio abre os volumes; Retornar recolhe o painel)
 const OPCOES_CONFIG = [
   { id: 'audio', icone: 'audio', label: 'Áudio' },
   { id: 'atalhos', icone: 'teclado', label: 'Atalhos do Teclado' },
   { id: 'resgate', icone: 'ticket', label: 'Código de Resgate' },
   { id: 'retornar', icone: 'seta', label: 'Retornar' },
+  { id: 'lobby', icone: 'casa', label: 'Voltar para o Lobby' },   // só aparece na MESA
 ];
 
 // ícones PREENCHIDOS (pretos) das opções de configurações
@@ -60,8 +65,36 @@ const ICONE_CHEIO = {
   teclado: 'M3.5 5h17A1.5 1.5 0 0 1 22 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5v-11A1.5 1.5 0 0 1 3.5 5zM5 8v2h2V8zm3.7 0v2h2V8zm3.6 0v2h2V8zm3.7 0v2h2V8zM5 11.5v2h2v-2zm3.7 0v2h2v-2zm3.6 0v2h2v-2zm3.7 0v2h2v-2zM7 15v1.6h10V15z',
   ticket: 'M4 5.5h16a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v3.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4V6.5a1 1 0 0 1 1-1zM13.9 7v2.2h1.4V7zm0 3.9v2.2h1.4v-2.2zm0 3.9V17h1.4v-2.2z',
   seta: 'M10.5 4.5 2.5 12l8 7.5V15H21.5V9H10.5z',
+  casa: 'M12 3 2.5 11.5H5V21h5.5v-6h3v6H19v-9.5h2.5z',
   audio: 'M2.5 8.5h4.2L12 4v16l-5.3-4.5H2.5zM15 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM17.8 5.4a9 9 0 0 1 0 13.2l-1.4-1.4a7 7 0 0 0 0-10.4z',
 };
+
+// o nome que aparece na placa (OptionsTitle) em cada vista do painel
+const TITULO_CONFIG = {
+  lista: 'Configurações', audio: 'Áudio', atalhos: 'Atalhos', resgate: 'Resgate',
+  mensagens: 'Mensagens', anuncios: 'Anúncios', sala: 'Sala de Controle', cofre: 'O Cofre de Edgar',
+};
+
+// ATALHOS: um item por atalho (ícone + como se faz + o que faz). Para criar outro, é só somar uma linha aqui.
+const ICONE_SCROLL = `<svg class="mm-atalho-ico" viewBox="0 0 48 72" aria-hidden="true">
+  <rect x="9" y="3" width="30" height="46" rx="15" fill="none" stroke="currentColor" stroke-width="5"/>
+  <rect class="roda" x="21" y="12" width="6" height="13" rx="3" fill="currentColor"/>
+  <path d="M13 56h22L24 69z" fill="currentColor"/></svg>`;
+const ICONE_ESC = `<svg class="mm-atalho-ico" viewBox="0 0 48 48" aria-hidden="true">
+  <rect x="3" y="3" width="42" height="42" rx="7" fill="none" stroke="currentColor" stroke-width="4"/>
+  <text x="24" y="31" text-anchor="middle" font-size="20" letter-spacing="1" fill="currentColor">ESC</text></svg>`;
+const ICONE_ENTER = `<svg class="mm-atalho-ico" viewBox="0 0 48 48" aria-hidden="true">
+  <rect x="3" y="3" width="42" height="42" rx="7" fill="none" stroke="currentColor" stroke-width="4"/>
+  <path d="M34 14v12H17v-7L7 28.500l10 9.500v-7h22V14z" fill="currentColor"/></svg>`;
+const ATALHOS = [
+  { icone: ICONE_SCROLL, tecla: 'Scroll do mouse para baixo', faz: 'Na mesa, mostra as Habilidades e os Testes' },
+  { icone: ICONE_ESC, tecla: 'Tecla ESC', faz: 'Na mesa, abre as Configurações' },
+  { icone: ICONE_ENTER, tecla: 'Tecla ENTER', faz: 'Confirma. Depois do ESC, volta ao Lobby' },
+];
+
+// CÓDIGO DE RESGATE: 6 números. Ainda não existe nenhum código, então todos dão "não reconhecido".
+const TAM_CODIGO = 6;
+const resgatarCodigo = (codigo) => false;   // true = código aceito
 
 // volumes da opção ÁUDIO (salvos no navegador; a música do Lobby muda na hora)
 const VOLUMES = [
@@ -86,8 +119,20 @@ const CARTAS = [
   { id: 'jennie', nome: 'JENNIE', sobrenome: 'ASHVEIL', numero: '#57', carta: CARTA_NOVA('jennie'), bloqueado: true },
   { id: 'hyunjin', nome: 'HYUNJIN', sobrenome: 'HYEON', numero: '#24', carta: CARTA_NOVA('hyunjin'), bloqueado: true },
 ];
-const ehContrato = (path = currentPath()) => path === '/contratos';
-let trocarAndar = null;   // ligado no mount
+/* /mesa/<ficha> → a carta do personagem (o andar embaixo do CONTRATO) */
+const cartaDaMesa = (path = currentPath()) => {
+  const slug = path.match(/^\/mesa\/([^/]+)\/?$/)?.[1];
+  return slug ? CARTAS.find((c) => c.ficha === slug) || null : null;
+};
+const ehMesa = (path = currentPath()) => path.startsWith('/mesa/');
+const ehContrato = (path = currentPath()) => path === '/contratos' || ehMesa(path);   // na MESA, o CONTRATO é o andar logo acima
+const tituloDe = (path = currentPath()) => {
+  const c = cartaDaMesa(path);
+  if (c) return `${c.nome} ${c.sobrenome}`;
+  return ehContrato(path) ? 'Contrato' : '';
+};
+let trocarAndar = null;   // ligados no mount
+let trocarMesa = null;
 let configAbertaFn = () => false;
 
 const LOGADO = { nome: 'Sr. Shiranui', foto: () => ASSET.perfil.srShiranui, lunacy: 100 };
@@ -116,6 +161,7 @@ const SEG_SLIDE = 8000;
 const FEMS = [3, 2, 1, 0].map((n) => 266.91 + 130.32 * n);
 
 let noticias = [];
+let recados = { mensagens: '', anuncios: '' };   // HTML das vistas Mensagens e Anúncios
 let suportesJaCairam = false;   // a queda dos suportes só acontece quando o jogo abre
 
 /* QUEDA da corrente de suportes (abertura): o SUPORTE MAC, os 4 SUPORTES FEM e os 5 botões
@@ -163,7 +209,7 @@ function abrirLink(id) {
         Ela marca a página com data-chat-liberado (funciona no Live Server e no site publicado).
      2. PONTE (tools/INICIAR-CHAT.bat → porta 8772): com o site no localhost/127.0.0.1,
         o StreamKit passa por http://<mesmo host>:8772/... .
-   Sem nenhum dos dois a TV fica apagada — nunca a página de erro do navegador. */
+   Sem nenhum dos dois (ou com o Discord fechado) a TV mostra SEM SINAL — nunca a página de erro do navegador. */
 const PONTE_CHAT = 8772;
 const ALLOW_CHAT = 'autoplay; local-network-access; local-network; loopback-network';
 
@@ -183,24 +229,62 @@ async function enderecoDoChat(url) {
   return '';
 }
 
-/** Liga o chat na TV (se der); senão a tela continua apagada.
+/* DISCORD ABERTO? O aplicativo do Discord abre uma porta local (a primeira livre de 6463 a 6472) e é com
+   ela que o StreamKit conversa. Porta que responde = Discord aberto; nenhuma = SEM SINAL. */
+const PORTAS_DISCORD = Array.from({ length: 10 }, (_, k) => 6463 + k);
+let portaDiscord = 0;   // a última que respondeu
+const portaResponde = async (porta) => {
+  await fetch(`http://127.0.0.1:${porta}/`, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(4000) });
+  return porta;
+};
+async function discordAberto() {
+  try {
+    portaDiscord = await Promise.any((portaDiscord ? [portaDiscord] : PORTAS_DISCORD).map(portaResponde));
+    return true;
+  } catch {
+    portaDiscord = 0;
+    return false;
+  }
+}
+
+/** Endereço do chat se ele PODE funcionar agora (internet + extensão/ponte + Discord aberto); senão ''. */
+async function chatDisponivel() {
+  if (!navigator.onLine) return '';
+  const url = await enderecoDoChat(CONFIG.links.chat);
+  if (!url) return '';
+  const usaDiscord = new URL(CONFIG.links.chat).hostname === 'streamkit.discord.com';
+  return !usaDiscord || await discordAberto() ? url : '';
+}
+
+/** Chat na TV: confere de tempos em tempos se o Discord está aberto.
+ *  Aberto = chat; fechado (ou computador sem Discord) = a tela SEM SINAL que já está no painel. Troca sozinho.
  *  O painel CANAL inteiro (chat + moldura TV Overlay + Microfone, nessa ordem de baixo para cima)
  *  passa para uma camada PRÓPRIA por cima do efeito de TV antiga (.fx-overlay, z 90) — o efeito
  *  continua igual no resto da tela. A camada segue posição/escala/opacidade do painel a cada quadro.
  *  Devolve a função que desliga. */
+const CONFERIR_CHAT = 10000;
 function ligarChat(tela) {
+  if (!tela) return () => {};
+  const canal = tela.closest('.mm-canal');
   let vivo = true;
   let camada = null;
   let raf = 0;
-  let canal = null;
-  (async () => {
-    if (!tela) return;
-    const url = await enderecoDoChat(CONFIG.links.chat);
-    if (!vivo || !url || !tela.isConnected) return;
-    canal = tela.closest('.mm-canal');
-    camada = document.createElement('div');
-    camada.className = 'mm-chat-camada';
-    camada.innerHTML = `
+  let timer = 0;
+  let falhas = 0;
+
+  const desligar = () => {
+    cancelAnimationFrame(raf);
+    camada?.remove();
+    camada = null;
+    canal.classList.remove('is-flutuando');
+  };
+
+  const ligar = (url) => {
+    const minha = document.createElement('div');
+    camada = minha;
+    minha.className = 'mm-chat-camada';
+    minha.style.visibility = 'hidden';   // só aparece quando o chat carregar (até lá fica o SEM SINAL)
+    minha.innerHTML = `
       <div class="mm-canal-espelho">
         <div class="mm-canal-tela"></div>
         <img class="mm-canal-tv" src="${ASSET.tvOverlay}" alt="" aria-hidden="true" draggable="false">
@@ -212,52 +296,74 @@ function ligarChat(tela) {
     f.src = url;
     f.setAttribute('allowtransparency', 'true');
     f.allow = ALLOW_CHAT;
-    camada.querySelector('.mm-canal-tela').appendChild(f);
-    const espelho = camada.querySelector('.mm-canal-espelho');
-    (document.getElementById('app') || document.body).appendChild(camada);
-    canal.classList.add('is-flutuando');   // o painel original fica invisível (só guarda o lugar)
+    f.addEventListener('load', () => {
+      if (camada !== minha) return;
+      minha.style.visibility = '';
+      canal.classList.add('is-flutuando');   // o painel original fica invisível (só guarda o lugar)
+    });
+    const espelho = minha.querySelector('.mm-canal-espelho');
+    minha.querySelector('.mm-canal-tela').appendChild(f);
+    (document.getElementById('app') || document.body).appendChild(minha);
     let ultimo = '';
     const seguir = () => {
-      if (!vivo) return;
+      if (camada !== minha) return;
       const r = canal.getBoundingClientRect();
       const w = canal.offsetWidth, hh = canal.offsetHeight;
       const s = w ? r.width / w : 1;   // escala do palco
-      const op = hasModal() ? 0 : getComputedStyle(canal).opacity;
+      const op = hasModal() || document.querySelector('.mm-config.aberto.is-grande') ? 0 : getComputedStyle(canal).opacity;
       const chave = [r.left, r.top, s, w, hh, op].map((v) => Math.round(v * 1000)).join(',');
       if (chave !== ultimo) {
         ultimo = chave;
-        Object.assign(camada.style, { left: r.left + 'px', top: r.top + 'px', opacity: op });
+        Object.assign(minha.style, { left: r.left + 'px', top: r.top + 'px', opacity: op });
         Object.assign(espelho.style, { width: w + 'px', height: hh + 'px', transform: `scale(${s})` });
       }
       raf = requestAnimationFrame(seguir);
     };
     seguir();
-  })();
+  };
+
+  const conferir = async () => {
+    // aba escondida ou na MESA: ninguém está vendo a TV, não precisa conferir
+    if (!document.hidden && !canal.closest('.is-longe')) {
+      const url = await chatDisponivel();
+      if (!vivo) return;
+      if (url) {
+        falhas = 0;
+        if (!camada) ligar(url);
+      } else if (camada && ++falhas >= 2) desligar();   // 2 falhas seguidas: não pisca por um tropeço só
+    }
+    timer = setTimeout(conferir, CONFERIR_CHAT);
+  };
+  conferir();
+
   return () => {
     vivo = false;
-    cancelAnimationFrame(raf);
-    camada?.remove();
-    canal?.classList.remove('is-flutuando');
+    clearTimeout(timer);
+    desligar();
   };
 }
 
 export default {
   id: 'home',
-  title: () => (ehContrato() ? 'Contrato' : ''),
-  /* /home ↔ /contratos: só desce/sobe o andar (o router chama isto em vez de recarregar a tela) */
+  title: () => tituloDe(),
+  /* /home ↔ /contratos ↔ /mesa/<ficha>: só desce/sobe o andar (o router chama isto em vez de recarregar a tela) */
   navegar(path) {
     trocarAndar?.(ehContrato(path));
-    document.title = ehContrato(path) ? 'Contrato · ARCHIRIDION' : 'ARCHIRIDION';
+    trocarMesa?.(path);
+    const titulo = tituloDe(path);
+    document.title = titulo ? `${titulo} · ARCHIRIDION` : 'ARCHIRIDION';
   },
   // ESC no andar de baixo sobe de volta para o Lobby
   onEscape() {
     if (configAbertaFn()) return true;   // o próprio painel trata o ESC
+    if (ehMesa()) return true;           // na MESA o ESC é da ficha
     if (ehContrato()) { sfx('tap'); go('/home'); return true; }
     return false;
   },
 
   async render() {
     precarregar(Object.values(ASSET).flatMap((v) => (typeof v === 'string' ? v : Object.values(v))));
+    recados = await carregarRecados();
     try {
       noticias = (await loadJSON('news')).itens || [];
     } catch (err) {
@@ -278,7 +384,7 @@ export default {
           <section class="mm-contrato" aria-label="Contrato">
             <div class="mm-select">
               <img class="mm-select-painel" src="${ASSET.selectPanel}" alt="" draggable="false">
-              <div class="mm-contrato-titulo">ESCOLHA SEU PERSONAGEM</div>
+              <div class="mm-contrato-titulo">SELECIONE O TRAIDOR</div>
               <div class="mm-cartas">
                 ${CARTAS.map((c) => `
                   <button type="button" class="mm-carta ${c.bloqueado ? 'is-bloqueada' : ''}" data-carta="${c.id}" ${c.bloqueado ? 'aria-disabled="true" data-hover data-sfx="tap bloqueado"' : `data-hover data-sfx="tap" data-ficha="${c.ficha}"`} aria-label="${esc(`${c.nome} ${c.sobrenome}`)}">
@@ -323,7 +429,7 @@ export default {
             ${[0, 1, 2, 3].map(() => `<img class="mm-convite" src="${ASSET.perfil.convite}" alt="" draggable="false">`).join('')}
           </div>
 
-          <!-- OptionsTable segurada por uma Garra que vem da direita; os 4 botões em cima (ainda sem função) -->
+          <!-- OptionsTable segurada por uma Garra que vem da direita; os 6 botões em cima -->
           <div class="mm-opcoes">
             <span class="mm-opcoes-garra" aria-hidden="true"><img src="${ASSET.garra}" alt="" draggable="false"></span>
             <img class="mm-opcoes-placa" src="${ASSET.perfil.opcoes}" alt="" aria-hidden="true" draggable="false">
@@ -356,7 +462,9 @@ export default {
           </section>
 
           <section class="mm-canal" aria-label="Canal">
-            <div class="mm-canal-tela" data-chat></div>
+            <div class="mm-canal-tela" data-chat>
+              <div class="mm-sem-sinal" role="img" aria-label="Sem sinal"><i class="mm-chuvisco"></i><i class="mm-faixa"></i><span>SEM SINAL</span></div>
+            </div>
             <img class="mm-canal-tv" src="${ASSET.tvOverlay}" alt="" aria-hidden="true" draggable="false">
             <img class="mm-canal-mic" src="${ASSET.microfone}" alt="" aria-hidden="true" draggable="false">
           </section>
@@ -370,17 +478,17 @@ export default {
           </div>
 
           <!-- CONFIGURAÇÕES: o ConfigurationTable cai no centro, preso em 2 correntes (as mesmas das HABILIDADES).
-               Clicar fora dele recolhe. (Ainda sem opções.) -->
-          <div class="mm-config" data-config aria-hidden="true">
+               Clicar fora dele recolhe. Todas as OPTIONS usam este painel: cada data-vista é uma tela dele. -->
+          <div class="mm-config" data-config tabindex="-1" aria-hidden="true">
             <div class="mm-config-queda">
               <img class="mm-config-corrente mm-config-corrente-esq" src="${ASSET.correnteVertical}" alt="" draggable="false">
               <img class="mm-config-corrente mm-config-corrente-dir" src="${ASSET.correnteVertical}" alt="" draggable="false">
               <img class="mm-config-painel" data-config-painel src="${ASSET.configTable}" alt="" draggable="false">
               <img class="mm-config-garra" src="${ASSET.garra}" alt="" draggable="false">
-              <div class="mm-config-opcoes" data-config-painel>
-                ${OPCOES_CONFIG.map((o) => `<button class="mm-config-op" data-config-op="${o.id}" ${o.id === 'retornar' || o.id === 'audio' ? 'data-hover data-sfx="tap"' : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'}>${iconeCheio(o.icone)}<span>${esc(o.label)}</span></button>`).join('')}
+              <div class="mm-config-opcoes" data-vista="lista" data-config-painel>
+                ${OPCOES_CONFIG.map((o) => `<button class="mm-config-op" data-config-op="${o.id}" data-hover data-sfx="tap">${iconeCheio(o.icone)}<span>${esc(o.label)}</span></button>`).join('')}
               </div>
-              <div class="mm-config-audio" data-config-painel hidden>
+              <div class="mm-config-audio" data-vista="audio" data-config-painel hidden>
                 ${VOLUMES.map((v) => `
                   <label class="mm-config-vol">
                     <span>${esc(v.label)}</span>
@@ -389,8 +497,37 @@ export default {
                   </label>`).join('')}
                 <button class="mm-config-op" data-config-voltar data-hover data-sfx="tap">${iconeCheio('seta')}<span>Retornar</span></button>
               </div>
+              <div class="mm-config-vista mm-config-atalhos" data-vista="atalhos" data-config-painel hidden>
+                ${ATALHOS.map((a) => `
+                  <div class="mm-atalho">
+                    ${a.icone}
+                    <p><b>${esc(a.tecla)}</b><span>${esc(a.faz)}</span></p>
+                  </div>`).join('')}
+                <button class="mm-config-op" data-config-voltar data-hover data-sfx="tap">${iconeCheio('seta')}<span>Retornar</span></button>
+              </div>
+              <form class="mm-config-vista mm-config-resgate" data-vista="resgate" data-config-painel hidden novalidate autocomplete="off">
+                <p class="mm-resgate-dica">Digite os ${TAM_CODIGO} números do código</p>
+                <!-- um campo só (invisível) por cima das casas: digitar, apagar e colar funcionam normalmente -->
+                <div class="mm-resgate-codigo">
+                  ${'<i></i>'.repeat(TAM_CODIGO)}
+                  <input type="text" inputmode="numeric" name="codigo" autocomplete="off" aria-label="Código de resgate: ${TAM_CODIGO} números">
+                </div>
+                <p class="mm-resgate-aviso" role="status"></p>
+                <div class="mm-resgate-botoes">
+                  <button type="button" class="mm-config-op" data-config-voltar data-hover data-sfx="tap">Cancelar</button>
+                  <button type="submit" class="mm-config-op" data-hover data-sfx="tap">Resgatar</button>
+                </div>
+              </form>
+              ${['mensagens', 'anuncios'].map((v) => `
+                <div class="op-vista op-lista" data-vista="${v}" data-config-painel hidden>
+                  <div class="op-rola" tabindex="0" aria-label="${TITULO_CONFIG[v]}">${recados[v]}</div>
+                  <button type="button" class="mm-config-op" data-config-op="retornar" data-hover data-sfx="tap">${iconeCheio('seta')}<span>Retornar</span></button>
+                </div>`).join('')}
+              <div class="op-vista sc-sala" data-vista="sala" data-config-painel hidden>${htmlSala()}</div>
+              <div class="op-vista cf-cofre" data-vista="cofre" data-config-painel hidden>${htmlCofre()}</div>
               <div class="mm-config-titulo" data-config-painel><img src="${ASSET.optionsTitle}" alt="" draggable="false"><span data-config-titulo>Configurações</span></div>
             </div>
+            ${htmlCheia()}
           </div>
 
         </div>
@@ -411,22 +548,33 @@ export default {
       tAndando = setTimeout(() => mmEl.classList.remove('is-andando'), 550);
       if (descer) sfx('start');   // Start SFX: descendo para o CONTRATO
     };
-    // crachá: clicar já ACENDE (colorido + Card_Brilho) e puxa para a MESA do personagem
+    /* ---- andar da MESA (embaixo do CONTRATO): a ficha do personagem ---- */
+    let naMesa = false;
     let indoPraMesa = false;
+    const mesa = criarAndarMesa(mmEl, (chegou) => { naMesa = chegou; pausarNews(chegou); });
+    trocarMesa = (path, opts) => {
+      if (ehMesa(path)) {
+        const carta = cartaDaMesa(path);
+        if (carta) mesa.abrir(carta.ficha, opts);
+        else location.replace('#/contratos');   // personagem sem ficha
+        return;
+      }
+      mesa.fechar();
+      indoPraMesa = false;
+      mmEl.querySelectorAll('.mm-carta.is-confirmada').forEach((c) => c.classList.remove('is-confirmada'));
+    };
+    // crachá: clicar já ACENDE (colorido + Card_Brilho) e a câmera desce para a MESA do personagem
     root.querySelector('.mm-cartas').addEventListener('click', (e) => {
       const carta = e.target.closest('[data-ficha]');
       if (!carta || indoPraMesa) return;
       indoPraMesa = true;
       carta.classList.add('is-confirmada');
-      setTimeout(() => { location.href = `mesa/${carta.dataset.ficha}.html`; }, reduzMovimento() ? 0 : 450);
+      mesa.preparar(carta.dataset.ficha);   // já vai carregando a ficha enquanto o crachá acende
+      setTimeout(() => {
+        if (currentPath() === '/contratos') go(`/mesa/${carta.dataset.ficha}`);
+        else trocarMesa?.(currentPath());   // saiu do CONTRATO antes de descer: descarta a ficha
+      }, reduzMovimento() ? 0 : 450);
     });
-    // voltou da mesa pelo "voltar" do navegador: os crachás voltam a ficar apagados
-    const aoVoltar = (e) => {
-      if (!e.persisted) return;
-      indoPraMesa = false;
-      mmEl.querySelectorAll('.mm-carta.is-confirmada').forEach((c) => c.classList.remove('is-confirmada'));
-    };
-    addEventListener('pageshow', aoVoltar);
     // abertura: o som "dossie-entrada" toca UMA vez para a queda inteira (quando a corrente começa a cair)
     if (!suportesJaCairam && !ehContrato()) setTimeout(() => sfx('suporte'), reduzMovimento() ? 0 : QUEDA.atraso * 1000);
     suportesJaCairam = true;
@@ -452,6 +600,7 @@ export default {
       stage.style.width = retrato ? '' : `${w / s}px`;
       stage.style.height = retrato ? '' : `${h / s}px`;
       stage.style.setProperty('--alt', retrato ? '100vh' : `${h / s}px`);
+      mesa.ajustar(w, h, retrato);
       news.style.setProperty('--sn', retrato ? Math.min(1, (stage.clientWidth - 32) / 570) : 1);
     };
     ajustar();
@@ -464,23 +613,79 @@ export default {
     let configAndando = false;
     const configAberta = () => config.classList.contains('aberto');
     configAbertaFn = configAberta;
-    const moverConfig = (abrir) => {
-      if (configAndando || abrir === configAberta()) return;
+    let tConfig = 0;
+    const moverConfig = (abrir, jaVai) => {   // jaVai: não espera o painel terminar de descer
+      if ((configAndando && !jaVai) || abrir === configAberta()) return;
       configAndando = true;
-      setTimeout(() => { configAndando = false; }, abrir ? DURACAO_QUEDA : 560);
+      clearTimeout(tConfig);
+      tConfig = setTimeout(() => { configAndando = false; }, abrir ? DURACAO_QUEDA : 560);
       config.classList.toggle('aberto', abrir);
       config.setAttribute('aria-hidden', String(!abrir));
       sfx(abrir ? 'painelDesce' : 'painelSobe');
+      if (abrir) { config.focus({ preventScroll: true }); marcarLobby(); return; }   // o teclado (ESC, setas) passa a ser do painel
+      sala.fechar();
+      mesa.focar();   // na MESA, o teclado volta para a ficha
+      setTimeout(() => { if (!configAberta()) vistas.forEach((v) => { v.hidden = true; }); }, 560);   // recolhido: nada fica rodando escondido
     };
     // o título da placa (OptionsTitle) é o nome do que está aberto: Configurações → Áudio
     const tituloConfig = config.querySelector('[data-config-titulo]');
-    const listaConfig = config.querySelector('.mm-config-opcoes');
+    const vistas = [...config.querySelectorAll('[data-vista]')];
+    const sala = ligarSala(config);
+    const cofre = ligarCofre(config.querySelector('.cf-cofre'));
     const audioConfig = config.querySelector('.mm-config-audio');
+    // na MESA, a lista já abre com o VOLTAR PARA O LOBBY marcado: ESC e ENTER saem da mesa
+    const opLobby = config.querySelector('[data-config-op="lobby"]');
+    const marcarLobby = () => { if (ehMesa() && !opLobby.closest('[data-vista]').hidden) opLobby.focus({ preventScroll: true }); };
     const mostrarVista = (vista) => {
-      listaConfig.hidden = vista !== 'lista';
-      audioConfig.hidden = vista !== 'audio';
-      tituloConfig.textContent = vista === 'audio' ? 'Áudio' : 'Configurações';
+      vistas.forEach((v) => { v.hidden = v.dataset.vista !== vista; });
+      tituloConfig.textContent = TITULO_CONFIG[vista];
+      tituloConfig.parentElement.classList.toggle('is-longo', TITULO_CONFIG[vista].length > 13);
+      config.classList.toggle('is-grande', vista === 'sala');
+      config.classList.toggle('is-mesa', ehMesa());   // mostra o Voltar para o Lobby
+      config.classList.toggle('is-caixa', ['mensagens', 'anuncios', 'sala', 'cofre'].includes(vista));
+      config.querySelectorAll('.op-rola').forEach((r) => { r.scrollTop = 0; });
+      if (configAberta()) marcarLobby();   // voltou do Áudio, Atalhos...
+      if (vista === 'sala') sala.abrir();
+      if (vista === 'cofre') cofre.abrir();
+      if (vista === 'resgate') { limparCodigo(); avisar(''); campoCodigo.focus(); }
     };
+    // CÓDIGO DE RESGATE: o campo guarda os números; as 6 casas só mostram
+    const resgateConfig = config.querySelector('.mm-config-resgate');
+    const campoCodigo = resgateConfig.querySelector('input');
+    const casas = [...resgateConfig.querySelectorAll('.mm-resgate-codigo i')];
+    const avisoCodigo = resgateConfig.querySelector('.mm-resgate-aviso');
+    const pintarCodigo = () => {
+      const v = campoCodigo.value;
+      casas.forEach((c, k) => {
+        c.textContent = v[k] || '';
+        c.classList.toggle('is-vez', k === Math.min(v.length, TAM_CODIGO - 1));
+      });
+    };
+    const limparCodigo = () => { campoCodigo.value = ''; pintarCodigo(); };
+    const avisar = (texto) => {
+      avisoCodigo.textContent = texto;
+      resgateConfig.classList.remove('is-errado');
+      if (!texto) return;
+      void resgateConfig.offsetWidth;   // reinicia o tremor
+      resgateConfig.classList.add('is-errado');
+      sfx('bloqueado');
+    };
+    campoCodigo.addEventListener('input', () => {
+      campoCodigo.value = campoCodigo.value.replace(/\D/g, '').slice(0, TAM_CODIGO);
+      pintarCodigo();
+      if (campoCodigo.value) avisar('');
+    });
+    // o cursor fica sempre no fim (as casas são preenchidas da esquerda para a direita)
+    campoCodigo.addEventListener('select', () => campoCodigo.setSelectionRange(TAM_CODIGO, TAM_CODIGO));
+    campoCodigo.addEventListener('click', () => campoCodigo.setSelectionRange(TAM_CODIGO, TAM_CODIGO));
+    campoCodigo.addEventListener('keydown', (e) => { if (['ArrowLeft', 'ArrowUp', 'Home'].includes(e.key)) e.preventDefault(); });
+    resgateConfig.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const codigo = campoCodigo.value;
+      if (codigo.length < TAM_CODIGO) avisar(`Digite os ${TAM_CODIGO} números`);
+      else if (!resgatarCodigo(codigo)) { limparCodigo(); avisar(`Código ${codigo} não reconhecido`); }
+      campoCodigo.focus();
+    });
     // volumes: lê o que está salvo e grava ao arrastar
     const pintarVolumes = () => {
       const s = getSettings();
@@ -498,20 +703,36 @@ export default {
       pintarVolumes();
     });
     audioConfig.addEventListener('change', (e) => { if (e.target.closest('[data-volume]')) sfx('tap'); });   // soltou: ouve o volume
-    root.querySelector('[data-acao="config"]').addEventListener('click', () => {
-      mostrarVista('lista');
-      moverConfig(true);
+    root.querySelector('.mm-icones').addEventListener('click', (e) => {
+      const acao = e.target.closest('[data-acao]')?.dataset.acao;
+      if (!acao) return;
+      // LOJA: a da ficha (ficha.js, abrirLoja). Só existe na MESA (fora dela não há personagem)
+      if (acao === 'loja') { if (!mesa.loja()) sfx('bloqueado'); return; }
+      abrirVista(acao);
     });
+    const abrirVista = (vista) => {
+      if (configAndando || configAberta()) return;
+      mostrarVista(vista);
+      moverConfig(true);
+    };
+    // ESC na MESA sem nada aberto: a ficha avisa (ficha.js) e as Configurações descem
+    const escDaMesa = () => { if (naMesa) abrirVista('lista'); };
+    document.addEventListener('mesa:esc', escDaMesa);
     config.addEventListener('click', (e) => {
       if (e.target.closest('[data-config-op="retornar"]')) { moverConfig(false); return; }
+      // o painel sobe e, em seguida, a câmera sobe os dois andares até o Lobby
+      if (e.target.closest('[data-config-op="lobby"]')) { if (configAberta()) { moverConfig(false, true); setTimeout(() => go('/home'), reduzMovimento() ? 0 : 450); } return; }
       if (e.target.closest('[data-config-op="audio"]')) { pintarVolumes(); mostrarVista('audio'); return; }
+      const op = e.target.closest('[data-config-op]')?.dataset.configOp;
+      if (op === 'atalhos' || op === 'resgate') { mostrarVista(op); return; }
       if (e.target.closest('[data-config-voltar]')) { mostrarVista('lista'); return; }
       // clicar FORA do painel (em qualquer lugar da tela) recolhe
       if (!e.target.closest('[data-config-painel]')) moverConfig(false);
     });
 
     const onKey = (e) => {
-      if (configAberta()) { if (e.key === 'Escape') moverConfig(false); return; }
+      if (configAberta()) { if (!sala.tecla(e) && e.key === 'Escape') moverConfig(false); return; }
+      if (e.key === 'Escape' && ehMesa()) { if (document.querySelector('.mm-topo.is-atras')) mesa.focar(); else if (!e.repeat) escDaMesa(); return; }
       if (mmEl.classList.contains('no-contrato')) return;
       if (hasModal()) return;
       if (e.target.matches('input, textarea, select')) return;
@@ -570,8 +791,14 @@ export default {
     }
     const agendar = () => {
       clearTimeout(timer);
-      if (!pausado && !reduzMovimento() && slides.length > 1) timer = setTimeout(() => mostrar(atual + 1, 1), (Number(noticias[atual]?.segundos) || SEG_SLIDE / 1000) * 1000);
+      if (!pausado && !naMesa && !reduzMovimento() && slides.length > 1) timer = setTimeout(() => mostrar(atual + 1, 1), (Number(noticias[atual]?.segundos) || SEG_SLIDE / 1000) * 1000);
     };
+    // na MESA o NEWS para (carrossel e vídeo); ao subir, continua no mesmo anúncio
+    function pausarNews(parar) {
+      if (!parar) { pausado = false; mostrar(atual); return; }
+      clearTimeout(timer);
+      slides.forEach((s) => s.querySelector('video')?.pause());
+    }
     news.addEventListener('mouseenter', () => { pausado = true; clearTimeout(timer); });
     news.addEventListener('mouseleave', () => { pausado = false; agendar(); });
     news.addEventListener('focusin', () => { pausado = true; clearTimeout(timer); });
@@ -589,17 +816,21 @@ export default {
       if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirLink(s.dataset.news); }
     });
     mostrar(0);
+    if (ehMesa()) trocarMesa(currentPath(), { animar: false });   // abriu/recarregou direto na MESA: sem descida
 
     return () => {
       desligarChat();
-      removeEventListener('pageshow', aoVoltar);
+      sala.fechar();
+      mesa.destruir();
       trocarAndar = null;
+      trocarMesa = null;
       configAbertaFn = () => false;
       removeEventListener('online', sinal);
       removeEventListener('offline', sinal);
       navigator.connection?.removeEventListener?.('change', sinal);
       removeEventListener('resize', ajustar);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mesa:esc', escDaMesa);
       clearTimeout(timer);
       offState();
     };

@@ -1,0 +1,35 @@
+{
+  "_ajuda": "Patch notes do botão ANÚNCIOS (megafone), a mais nova em cima. 'novo: true' mostra o selo NEW!. ATENÇÃO: os textos abaixo são de EXEMPLO, só para o visual; trocar pelos reais.",
+  "patches": [
+    {
+      "versao": "0.1.0",
+      "data": "28/12/2026",
+      "titulo": "A descida para a mesa",
+      "novo": true,
+      "mudancas": [
+        "Escolher um traidor agora leva a câmera até a mesa dele.",
+        "Na mesa, ESC abre as Configurações, com o Voltar para o Lobby.",
+        "A TV mostra SEM SINAL quando o Discord está fechado."
+      ]
+    },
+    {
+      "versao": "0.0.9",
+      "data": "20/12/2026",
+      "titulo": "Opções abertas",
+      "novo": true,
+      "mudancas": [
+        "Mensagens, Anúncios, Sala de Controle e Cofre ligados.",
+        "Atalhos e Código de Resgate nas Configurações."
+      ]
+    },
+    {
+      "versao": "0.0.8",
+      "data": "10/12/2026",
+      "titulo": "Primeiros contratos",
+      "mudancas": [
+        "Cinco traidores disponíveis para jogar.",
+        "Ajustes de volume da música e dos efeitos."
+      ]
+    }
+  ]
+}

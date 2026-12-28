@@ -92,6 +92,45 @@
 .mm-suportes, .mm-menu, .mm-logo, .mm-maple { transition: translate var(--andar); }
 .mm.no-contrato :is(.mm-suportes, .mm-menu, .mm-logo, .mm-maple) { translate: 0 calc(var(--alt, 1080px) * -1 - 400px); pointer-events: none; }
 
+/* ---------- ANDAR DA MESA (embaixo do CONTRATO) ----------
+   Clicar num crachá = a câmera DESCE de novo: a tela inteira (com Perfil, NEWS e chat) sobe e a ficha do
+   personagem vem de baixo, na mesma velocidade. Quem controla: components/andar-mesa.js. */
+.mm { transition: translate var(--andar); }
+.mm.na-mesa { translate: 0 -100dvh; }
+.mm.is-longe { visibility: hidden; }
+.mm-mesa {
+  --andar: 1s cubic-bezier(0.7, 0, 0.3, 1);
+  position: fixed; inset: 0; z-index: 92;   /* por cima do efeito de TV (90) e do chat (91) */
+  background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tabuleiro/mesa/fundo-mesa.webp") center / cover no-repeat, #0b0705;
+  translate: 0 100dvh; pointer-events: none;
+  transition: translate var(--andar);
+}
+.mm-mesa.is-aberta { translate: 0 0; pointer-events: auto; }
+.mm.is-parado, .mm-mesa.is-parado { transition: none; }
+/* sombra na emenda dos dois andares: só enquanto a câmera anda */
+.mm-mesa::before {
+  content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: -22vh; height: 44vh; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #0b0705 45%, #0b0705 55%, transparent);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.mm-mesa.is-andando::before { opacity: 1; }
+.mm-mesa-quadro { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 0.3s ease; }
+.mm-mesa-quadro.is-pronto { opacity: 1; }
+
+/* PEÇAS FIXAS na mesa: Perfil, convites, OPTIONS e Configurações, por cima da ficha, no mesmo lugar do Lobby.
+   Só os botões recebem o mouse; o resto deixa o clique passar para a mesa. */
+.mm-topo {
+  position: fixed; inset: 0; z-index: 93; overflow: hidden; pointer-events: none;
+  font-family: var(--font-title); letter-spacing: 2px;
+  filter: brightness(0.7); transition: filter 1s ease;   /* sai do escuro do Lobby para a luz da mesa */
+}
+.mm-topo.is-aceso { filter: brightness(1); }
+/* reserva (a cópia do Perfil ainda não carregou): só escurece, igual ao fundo da mesa (.cena.subiu, ficha.css) */
+.mm-topo.is-escuro { filter: brightness(0.25) saturate(0.6) blur(1.5px); transition-duration: 0.95s; }
+.mm-topo.is-atras { visibility: hidden; }   /* a cópia dentro da ficha assume: a barra passa na frente */
+.mm-topo:not(.is-escuro) .mm-ico, .mm-topo .mm-config.aberto { pointer-events: auto; }
+:is(.mm-topo, .mm.ja-entrou) :is(.mm-perfil, .mm-convites, .mm-opcoes) { animation: none; }
+
 /* VOLTAR (canto esquerdo superior, embaixo do BETA): só no andar do Contrato */
 .mm-voltar {
   left: 8px; top: 36px; z-index: 20;
@@ -213,7 +252,7 @@
 .mm-select-painel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* título na aba de cima do painel: mesmas cores e efeitos do NEWS */
 .mm-contrato-titulo {
-  position: absolute; left: 28.1%; top: 1.9%; width: 43.6%; height: 10.6%;
+  position: absolute; left: 30%; top: 2%; width: 43.6%; height: 10.6%;
   display: grid; place-items: center; white-space: nowrap; pointer-events: none;
   font-family: var(--font-title); font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: 4px;
   color: var(--ambar); text-transform: uppercase;
@@ -226,13 +265,13 @@
 .mm-carta:focus-visible { outline: 2px solid #ff9900; outline-offset: 3px; }
 .mm-carta.is-bloqueada { opacity: 0.7; }
 .mm-carta.is-bloqueada:hover { transform: none; }
-/* crachá em SILHUETA escura até ser confirmado */
+/* crachá em SILHUETA escura; ACENDE com o mouse em cima (ou ao ser escolhido). Bloqueado não acende */
 .mm-carta-img { position: relative; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; filter: brightness(0.2) saturate(0) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); transition: filter 0.3s ease; }
 .mm-carta.is-bloqueada .mm-carta-img { filter: brightness(0.1) saturate(0) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); }
-.mm-carta.is-confirmada .mm-carta-img { filter: brightness(1) saturate(1.1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); }
-/* Card_Brilho em volta do crachá: acende ao clicar (junto com as cores) */
+.mm-carta:is(.is-confirmada, :not(.is-bloqueada):is(:hover, :focus-visible)) .mm-carta-img { filter: brightness(1) saturate(1.1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); }
+/* Card_Brilho em volta do crachá: acende junto com as cores */
 .mm-carta-brilho { position: absolute; z-index: 1; left: 50%; top: 50%; width: 118%; height: 118%; transform: translate(-50%, -50%); background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tela-inicial/contrato/card-brilho.webp") center / contain no-repeat; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
-.mm-carta.is-confirmada .mm-carta-brilho { opacity: 1; }
+.mm-carta:is(.is-confirmada, :not(.is-bloqueada):is(:hover, :focus-visible)) .mm-carta-brilho { opacity: 1; }
 .mm-carta.is-confirmada { transform: scale(1.06); }
 /* sombra forte na parte de baixo */
 .mm-carta-sombra { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 50%; border-radius: 0 0 8px 8px; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.4) 80%, transparent 100%); }
@@ -241,7 +280,7 @@
 .mm-carta-nome { display: block; color: #ff9900; letter-spacing: 0.8px; text-shadow: 0 1px 4px #000; }
 .mm-carta-nome b { display: block; font-weight: 400; font-size: 19px; margin-bottom: 2px; }
 .mm-carta-nome i { display: block; font-style: normal; font-size: 15px; color: #ffcc00; }
-.mm-carta.is-confirmada .mm-carta-nome { text-shadow: 0 0 8px rgba(255, 153, 0, 0.6); }
+.mm-carta:is(.is-confirmada, :not(.is-bloqueada):is(:hover, :focus-visible)) .mm-carta-nome { text-shadow: 0 0 8px rgba(255, 153, 0, 0.6); }
 /* cadeado dos bloqueados */
 .mm-carta-cadeado { position: absolute; z-index: 4; left: 50%; top: 50%; width: 40%; height: 40%; transform: translate(-50%, -50%); background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tela-inicial/contrato/cadeado.webp") center / contain no-repeat; pointer-events: none; }
 
@@ -347,7 +386,12 @@
   mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.35) 100%);
 }
 .mm-config-op:hover { background: rgba(236, 204, 178, 0.85); }
+.mm-config-op[data-config-op="lobby"]:focus { background: rgba(247, 219, 190, 0.95); border-color: #a5501c; outline: none; }   /* marcado: o ENTER aperta ele */
 .mm-config-op:active { transform: scale(0.97); }
+/* na MESA há um botão a mais (Voltar para o Lobby): os 5 ficam um pouco mais baixos para caber */
+.mm-config:not(.is-mesa) [data-config-op="lobby"] { display: none; }
+.mm-config.is-mesa .mm-config-opcoes { top: 351px; gap: 12px; }
+.mm-config.is-mesa .mm-config-opcoes .mm-config-op { height: 62px; }
 /* ÁUDIO: volumes (mesmo estilo dos botões) + Retornar */
 .mm-config-audio { position: absolute; left: 660px; top: 352px; width: 600px; z-index: 3; display: grid; gap: 18px; }
 .mm-config-audio[hidden], .mm-config-opcoes[hidden] { display: none; }
@@ -373,6 +417,50 @@
 }
 .mm-config-vol input[type="range"]::-moz-range-thumb { width: 12px; height: 28px; background: #3a2a22; border: 3px solid #4f4f4f; border-radius: 3px; }
 .mm-config-vol input[type="range"]:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+
+/* ATALHOS e CÓDIGO DE RESGATE: a mesma área dos volumes, com o conteúdo centralizado na altura */
+.mm-config-vista {
+  position: absolute; left: 660px; top: 352px; width: 600px; height: 356px; z-index: 3;
+  display: grid; gap: 18px; align-content: center;
+  color: #000; font-family: 'Bebas Neue', var(--font-title); line-height: 1; letter-spacing: 2px;
+}
+.mm-config-vista[hidden] { display: none; }
+.mm-config-vista p { margin: 0; }
+.mm-config-atalhos .mm-config-op { width: 420px; justify-self: center; }
+.mm-atalho {
+  width: 500px; justify-self: center;
+  display: flex; align-items: center; gap: 20px; min-height: 84px; padding: 8px 22px;
+  background: rgba(226, 188, 160, 0.72); border: 4px solid #4f4f4f; border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(60, 30, 20, 0.35);
+}
+.mm-atalho-ico { width: 44px; height: 60px; flex: none; }
+.mm-atalho-ico text { font-family: 'Bebas Neue', var(--font-title); }
+.mm-atalho-ico .roda { animation: atalho-roda 1.4s ease-in-out infinite; }
+@keyframes atalho-roda { 0%, 15% { transform: none; } 60%, 75% { transform: translateY(12px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mm-atalho-ico .roda { animation: none; } }
+.mm-atalho p { display: grid; gap: 6px; }
+.mm-atalho b { font-weight: 400; font-size: 28px; }
+.mm-atalho span { font-size: 21px; letter-spacing: 1px; color: #3a2418; }
+
+.mm-resgate-dica { font-size: 30px; text-align: center; }
+.mm-resgate-codigo { position: relative; justify-self: center; display: grid; grid-template-columns: repeat(6, 76px); gap: 12px; }
+.mm-resgate-codigo i {
+  display: grid; place-items: center; height: 92px;
+  background: rgba(226, 188, 160, 0.72); border: 4px solid #4f4f4f; border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(60, 30, 20, 0.35);
+  font-style: normal; font-size: 62px; letter-spacing: 0; padding-top: 4px;
+}
+.mm-resgate-codigo:focus-within i.is-vez { border-color: #8a1612; background: rgba(240, 212, 188, 0.9); }
+.mm-resgate-codigo input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  opacity: 0; font-size: 16px;
+}
+.mm-resgate-aviso { height: 28px; font-size: 28px; text-align: center; color: #8a1612; }
+.mm-resgate-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.mm-resgate-botoes .mm-config-op { justify-content: center; }
+.mm-config-resgate.is-errado .mm-resgate-codigo { animation: resgate-treme 0.35s linear; }
+@keyframes resgate-treme { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .mm-config-resgate.is-errado .mm-resgate-codigo { animation: none; } }
 
 /* GARRA que segura o título por cima (a base encosta na placa; a haste sobe para fora da tela) */
 .mm-config-garra { position: absolute; left: 899px; top: -65px; width: 122px; height: 220px; z-index: 3; pointer-events: none; filter: drop-shadow(3px 6px 6px rgba(0, 0, 0, 0.7)); }
@@ -475,6 +563,42 @@
    TV Overlay = 1412×609; a janela transparente dela vai de x 92–1350 e y 70–502 (porcentagens abaixo). */
 .mm-canal { right: 18px; bottom: 22px; width: 540px; height: 233px; animation: entra 0.7s 0.15s backwards var(--ease); }
 .mm-canal-tela { position: absolute; left: 6.52%; top: 11.49%; width: 89.1%; height: 70.94%; z-index: 0; overflow: hidden; background: transparent; }   /* igual ao projeto antigo: o chat fica direto por cima do cenário (sem fundo próprio) */
+/* SEM SINAL: TV antiga acinzentada (chuvisco + listras + faixa rolando). Aparece quando o Discord está
+   fechado ou não existe no computador; quem decide é ligarChat (home.js). */
+.mm-sem-sinal {
+  position: absolute; inset: 0; overflow: hidden; container-type: size;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at center, #5e5e5c 0%, #434342 55%, #1f1f1e 100%);
+}
+.mm-chuvisco {
+  position: absolute; inset: -60px; opacity: 0.42; filter: brightness(0.62);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation: chuvisco 0.5s steps(1) infinite;
+}
+@keyframes chuvisco {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-41px, 23px); } 34% { transform: translate(37px, -52px); }
+  51% { transform: translate(-19px, -33px); } 68% { transform: translate(52px, 41px); } 85% { transform: translate(-55px, 8px); }
+}
+/* faixa clara que desce devagar, como imagem fora de sincronia */
+.mm-faixa {
+  position: absolute; left: 0; right: 0; top: 0; height: 34%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.13) 70%, rgba(0, 0, 0, 0.28) 74%, transparent);
+  animation: faixa-tv 5s linear infinite;
+}
+@keyframes faixa-tv { from { transform: translateY(-110%); } to { transform: translateY(400%); } }
+/* listras do tubo + bordas escuras do vidro */
+.mm-sem-sinal::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.75);
+}
+.mm-sem-sinal span {
+  position: relative; font-family: var(--font-title); font-size: 13.5cqw; line-height: 1; letter-spacing: 0.1em; text-indent: 0.1em;
+  color: #a9a9a5; white-space: nowrap;
+  text-shadow: 0 0 3px #000, 0 3px 0 rgba(0, 0, 0, 0.7), 0 0 18px rgba(0, 0, 0, 0.85), -3px 0 rgba(255, 255, 255, 0.12);
+  animation: treme-tv 4s steps(1) infinite;
+}
+@keyframes treme-tv { 0%, 100% { transform: none; } 46% { transform: translateX(3px) skewX(-6deg); } 48% { transform: translateX(-4px); } 50% { transform: none; } 81% { transform: translateY(-2px); } 83% { transform: none; } }
 /* o chat ocupa a tela da TV inteira, com a mesma escala do OBS do projeto antigo (0,867).
    A página do chat tem o tamanho da TV ÷ zoom (e depois é reduzida) → rola com a roda do mouse.
    +40px de largura: se alguma barra de rolagem aparecer, ela fica FORA da tela da TV (cortada).
@@ -550,6 +674,17 @@ body.is-transitioning .mm-chat-camada { opacity: 0 !important; transition: opaci
 .mm.is-retrato .mm-config-opcoes, .mm.is-retrato .mm-config-audio { left: 50%; top: 50%; width: 80vw; transform: translate(-50%, -50%); gap: 2vw; }
 .mm.is-retrato .mm-config-op { height: auto; padding: 2vw 3vw; font-size: 4.4vw; }
 .mm.is-retrato .mm-config-op .ico { width: 5vw; height: 5vw; }
+.mm.is-retrato .mm-config-vista { left: 50%; top: 50%; width: 74vw; height: auto; transform: translate(-50%, -50%); gap: 2vw; }
+.mm.is-retrato .mm-config-atalhos .mm-config-op { width: 100%; }
+.mm.is-retrato .mm-atalho { width: 100%; min-height: 0; gap: 3vw; padding: 2vw 3vw; }
+.mm.is-retrato .mm-atalho-ico { width: 7vw; height: 9vw; }
+.mm.is-retrato .mm-atalho p { gap: 1vw; }
+.mm.is-retrato .mm-atalho b { font-size: 4vw; letter-spacing: 0.2vw; }
+.mm.is-retrato .mm-atalho span { font-size: 3.3vw; letter-spacing: 0; }
+.mm.is-retrato .mm-resgate-dica, .mm.is-retrato .mm-resgate-aviso { height: auto; min-height: 4vw; font-size: 4vw; }
+.mm.is-retrato .mm-resgate-codigo { grid-template-columns: repeat(6, 9.5vw); gap: 1.6vw; }
+.mm.is-retrato .mm-resgate-codigo i { height: 11vw; border-width: 2px; font-size: 7.5vw; }
+.mm.is-retrato .mm-resgate-botoes { gap: 2vw; }
 .mm.is-retrato .mm-config-corrente { display: none; }
 .mm.is-retrato .mm-perfil { order: -2; align-self: center; flex: none; margin-top: 10px; }
 .mm.is-retrato .mm-perfil > * { position: absolute; }

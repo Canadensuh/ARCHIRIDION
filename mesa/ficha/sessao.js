@@ -79,12 +79,16 @@ function digitos(n) {
 function fxNumero(j, classe, valor) {
     soltarFx(j, 'fx-dano ' + classe, `<div class="fxd-num">${digitos(valor)}</div>`, 2800);
 }
-/* só o ícone (crítico, evade, falha) */
+/* só o ícone (evade, falha) */
 function fxImagem(j, classe, img) {
     soltarFx(j, 'fx-dano ' + classe, `<div class="fxd-num"><img class="fxd-img" src="${img}" alt=""></div>`, 2800);
 }
-function fxTexto(j, texto) {
-    soltarFx(j, 'fx-texto', `<div class="fx-rotulo">${texto}</div>`, 2600);
+/* CRÍTICO: o ícone à esquerda e o dano em vermelho à direita */
+function fxCritico(j, valor) {
+    soltarFx(j, 'fx-dano critico', `<div class="fxd-num"><img class="fxd-img" src="${IMG.CRITICO}" alt=""><span class="critico-valor">${digitos(valor)}</span></div>`, 2800);
+}
+function fxTexto(j, texto, classe) {
+    soltarFx(j, 'fx-texto ' + (classe || ''), `<div class="fx-rotulo">${texto}</div>`, 2600);
 }
 /* a relíquia usada: o ícone dela sobe em cima da peça */
 function fxReliquia(j, img) {
@@ -110,6 +114,11 @@ function fxStagger(j, nivel) {
 function mostrarEvento(slug, ev) {
     const j = jog[slug];
     if (!j || !ev) return;
+    /* ITEM de um aliado que vale para mim: cura/escudo do grupo ou o Kit Médico (mesmo fora do tabuleiro) */
+    if (ev.tipo === 'item-usado' && slug !== EU) {
+        if (ev.aliados) Vitais.aplicar(ev.aliados);
+        if (ev.reviver && ev.alvo === EU) Vitais.reviver(ev.reviver);
+    }
     /* VALIDAÇÃO: personagem fora da mesa (o ícone não está em nenhuma casa)
        → nada dele aparece na mesa: ataque, desvio, perícia, relíquia,
        stagger, dados e Clash Coin */
@@ -129,10 +138,17 @@ function mostrarEvento(slug, ev) {
             ChaoMesa.moeda(ev.resultado, meu ? document.getElementById('coinFlipButton') : null, 1);
             break;
         case 'ataque':
-            /* o valor do dano sobe na peça do personagem; no crítico, só o ícone de crítico */
+            /* o valor do dano sobe na peça do personagem; no crítico, o ícone + o valor em vermelho */
             if (ev.falha) fxImagem(j, 'falha', ev.falhaImagem || IMG.SEM);   // o mesmo ícone de ERRO do botão da arma
-            else if (ev.critico) fxImagem(j, 'critico', IMG.CRITICO);
+            else if (ev.critico) fxCritico(j, ev.valor);
             else fxNumero(j, '', ev.valor);
+            break;
+        case 'item-dano':
+            if (ev.critico) fxCritico(j, ev.valor); else fxNumero(j, '', ev.valor);
+            break;
+        case 'aviso':
+            /* efeito que o mestre aplica no inimigo (Tremor, Queimadura…) */
+            ev.textos.forEach((t, i) => setTimeout(() => fxTexto(j, esc(t), 'fx-aviso'), i * 900));
             break;
         case 'desvio':
             if (ev.evadiu) fxImagem(j, 'evade', IMG.EVADE);
@@ -163,6 +179,8 @@ Mesa.ouvir((msg) => { if (msg.tipo === 'evento') mostrarEvento(EU, msg.evento); 
    iniciais dele (CATALOGO.JOGADORES). */
 const estados = {};
 estados[EU] = Mesa.estado();
+/* aliados mortos com a ficha aberta (Kit Médico) */
+window.Sessao = { mortos: () => lista.filter(j => j.slug !== EU && estados[j.slug] && estados[j.slug].vida === 0) };
 const num = (v, padrao) => (typeof v === 'number' && isFinite(v)) ? v : padrao;
 /* quem ainda não abriu a ficha: as moedas iniciais dele (CATALOGO.JOGADORES) */
 function htmlInfo(j) {
@@ -240,25 +258,9 @@ function atualizarArmas() {
    A vez passa → o card sobe e o do próximo desce; a corrente estoura → sobe. */
 const mascara = document.getElementById('cena');   // o card fica preso no TETO DA TELA, acima da mesa
 const cardsArma = {};                        // peça → elemento
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-function htmlCardArma(c) {
-    const AS = C.ASSETS;
-    const nivel = AS.LEVEL[c.level] || AS.LEVEL[1];
-    const efeito = c.effect && AS.EFFECT[c.effect];
-    const skills = (Array.isArray(c.skill) ? c.skill : c.skill ? [c.skill] : []).map(n => {
-        const s = C.SKILLS.find(x => norm(x.name) === norm(n));
-        const ic = s ? AS.SIN_TABLE_ICON[s.sin] : '';
-        return `<div class="skill-badge"><img class="skill-icon" src="${ic}" alt=""><span class="skill-name">${esc(n)}</span></div>`;
-    }).join('');
+function htmlCardPendurado(c) {
     return `<img class="am-gancho" src="${IMG.TURNO.GANCHO_CARD}" alt="" draggable="false">
-        <div class="am-card"><div class="inv-detail-card">
-            <div class="inv-detail-card-level"><img src="${nivel}" alt=""></div>
-            <div class="inv-detail-card-icon"><img src="${c.icon}" alt=""></div>
-            <div class="inv-detail-card-title">${esc(c.name)}</div>
-            <div class="inv-detail-card-desc">${esc(c.desc)}</div>
-            <div class="inv-detail-card-effect">${efeito ? `<img src="${efeito}" alt="">` : ''}</div>
-            <div class="inv-detail-card-skill">${skills}</div>
-        </div></div>`;
+        <div class="am-card">${window.htmlCardItem(c)}</div>`;
 }
 function atualizarCardsArma() {
     if (!mascara) return;
@@ -270,8 +272,8 @@ function atualizarCardsArma() {
         ficam.add(j.peca);
         let el = cardsArma[j.peca];
         if (!el) { el = document.createElement('div'); el.className = 'arma-mesa'; mascara.appendChild(el); cardsArma[j.peca] = el; }
-        const chave = (c.id || '') + '|' + c.name;
-        if (el.dataset.chave !== chave) { el.innerHTML = htmlCardArma(c); el.dataset.chave = chave; }
+        const chave = (c.id || '') + '|' + c.name + '|' + JSON.stringify(c.numeros || 0);
+        if (el.dataset.chave !== chave) { el.innerHTML = htmlCardPendurado(c); el.dataset.chave = chave; }
     }
     Object.keys(cardsArma).forEach(id => {
         if (ficam.has(id)) return;

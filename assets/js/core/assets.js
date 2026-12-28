@@ -50,7 +50,7 @@ export const ASSET = {
     vault: asset('tela-inicial/icones/cofre.webp'),             // O Cofre de Edgar
     megafone: asset('tela-inicial/icones/anuncios.webp'),       // Avisos
     envelope: asset('tela-inicial/icones/mensagens.webp'),      // Mensagens
-    box: asset('tela-inicial/icones/inventario.webp'),          // Inventário
+    box: asset('tela-inicial/icones/inventario.webp'),          // Loja
     config: asset('tela-inicial/icones/configuracoes.webp'),    // Configurações
   },
 };

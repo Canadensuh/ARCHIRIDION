@@ -48,7 +48,8 @@
         D20: [14, 11, 16, 19, 2, 5, 10, 7, 4, 18, 3, 17, 6, 9, 12, 15, 20, 8, 13, 1]
     };
     /* Tamanho de cada dado (px na mesa): parado, fica ~120 px como o ícone */
-    const ESCALA = { D4: 70, D6: 64, D12: 78, D20: 75 };
+    const MESA = (window.Palco && window.Palco.mesa) || 1;   // a mesa encolheu? os dados e a moeda também (ESCALA_MESA, ficha.js)
+    const ESCALA = { D4: 70 * MESA, D6: 64 * MESA, D12: 78 * MESA, D20: 75 * MESA };
 
     const W = 1920, H = 1080;           // o palco
     const FICA_MS = 7000, SOME_MS = 600;
@@ -57,9 +58,9 @@
     const DADO = { fica: 5000, altura: 150, arco: 240, dur: 1500, bate: 560, quiques: [[560, 820, 80], [820, 980, 24]], escala0: 0.86 };
     /* tempos da MOEDA (ms): o giro termina quando acaba o quique; depois bambeia até deitar */
     const MOEDA = { fica: 7000, altura: 120, arco: 320, dur: 1900, bate: 620, quiques: [[620, 820, 46]], giroFim: 820, revela: 820,
-                    tamanho: 227, espessura: 12, camadas: 8, bambo: 0.3, escala0: 0.8 };
-    const HALO = 265;                   // tamanho do halo da golden (px) — colado na moeda
-    const LUZ_CHAO = 225;               // tamanho da luz dourada na mesa, embaixo da golden (px)
+                    tamanho: 227 * MESA, espessura: 12 * MESA, camadas: 8, bambo: 0.3, escala0: 0.8 };
+    const HALO = 265 * MESA;                   // tamanho do halo da golden (px) — colado na moeda
+    const LUZ_CHAO = 225 * MESA;               // tamanho da luz dourada na mesa, embaixo da golden (px)
     const VERSO = { cara: 'coroa', coroa: 'cara', golden: 'cara', broken: 'coroa' };
 
     let THREE = null, renderer, cena, camera, raycaster, materialBase, UP, paiTela;

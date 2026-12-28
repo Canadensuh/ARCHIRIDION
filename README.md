@@ -32,7 +32,9 @@ index.html              → palco único do jogo
 404.html                → redireciona URLs antigas/desconhecidas
 data/                   → CONTEÚDO (edite aqui, sem mexer em código)
   personagens.json        fichas dos 10 contratos + lista de atributos
-  news.json               painel NEWS / patch notes
+  news.json               painel NEWS
+  mensagens.json          botão MENSAGENS
+  patch-notes.json        botão ANÚNCIOS (patch notes)
   fitas.json              fitas do Teatro (texto ou vídeo do YouTube)
   locais.json             locais do Reconhecimento (posição no mapa em %)
   cameras.json            câmeras da Sala de Controle

@@ -21,6 +21,7 @@ import { reduzMovimento } from './settings.js';
 const ROUTES = [
   ['/home', () => import('../screens/home.js')],
   ['/contratos', () => import('../screens/home.js')],   // CONTRATO = o andar de BAIXO da tela inicial
+  ['/mesa/:slug', () => import('../screens/home.js')],  // MESA do personagem = o andar embaixo do CONTRATO
   ['/contratos/:slug', () => import('../screens/contrato.js')],
   ['/configuracoes', () => import('../screens/configuracoes.js')],
   ['/sala-de-controle', () => import('../screens/sala-de-controle.js')],
