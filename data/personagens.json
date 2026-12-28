@@ -1,0 +1,84 @@
+{
+  "_ajuda": "Fichas dos contratos. 'provisorio: true' exibe o carimbo FICHA PROVISÓRIA. Os atributos, vida, sanidade e textos abaixo são VALORES DE EXEMPLO — substitua pelos oficiais. 'imagem' aceita um caminho como assets/img/personagens/kaio-thauan.webp.",
+  "maxAtributo": 5,
+  "atributos": [
+    { "id": "for", "sigla": "FOR", "nome": "Força" },
+    { "id": "agi", "sigla": "AGI", "nome": "Agilidade" },
+    { "id": "int", "sigla": "INT", "nome": "Intelecto" },
+    { "id": "per", "sigla": "PER", "nome": "Percepção" },
+    { "id": "von", "sigla": "VON", "nome": "Vontade" },
+    { "id": "pre", "sigla": "PRE", "nome": "Presença" }
+  ],
+  "personagens": [
+    {
+      "slug": "kaio-thauan", "nome": "Kaio Thauan", "numero": 1, "cor": "#c9a45c", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 3, "agi": 2, "int": 2, "per": 3, "von": 2, "pre": 3 },
+      "vida": 20, "sanidade": 10, "inventario": [], "fitas": ["origins-opening"]
+    },
+    {
+      "slug": "edward-elias", "nome": "Edward Elias", "numero": 2, "cor": "#8ec5de", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 2, "agi": 3, "int": 3, "per": 2, "von": 3, "pre": 2 },
+      "vida": 18, "sanidade": 12, "inventario": [], "fitas": ["origins-opening"]
+    },
+    {
+      "slug": "chiharu-doragon", "nome": "Chiharu Doragon", "numero": 3, "cor": "#d8404f", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 2, "agi": 4, "int": 2, "per": 3, "von": 2, "pre": 2 },
+      "vida": 18, "sanidade": 10, "inventario": [], "fitas": ["origins-opening"]
+    },
+    {
+      "slug": "edgar-vane", "nome": "Edgar Vane", "numero": 4, "cor": "#b08a3e", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir. Dizem que ele guarda um cofre que ninguém conseguiu abrir.",
+      "atributos": { "for": 2, "agi": 2, "int": 4, "per": 3, "von": 3, "pre": 2 },
+      "vida": 16, "sanidade": 14, "inventario": [], "fitas": ["origins-opening"]
+    },
+    {
+      "slug": "kallias-kristallos", "nome": "Kallias Kristallos", "numero": 5, "cor": "#b7e3f0", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 3, "agi": 2, "int": 3, "per": 2, "von": 3, "pre": 3 },
+      "vida": 20, "sanidade": 12, "inventario": [], "fitas": ["origins-opening"]
+    },
+    {
+      "slug": "phillipe-mosby", "nome": "Phillipe Mosby", "numero": 6, "cor": "#9d7bd8", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 2, "agi": 3, "int": 3, "per": 3, "von": 2, "pre": 3 },
+      "vida": 18, "sanidade": 11, "inventario": [], "fitas": []
+    },
+    {
+      "slug": "draken-kryph", "nome": "Draken Kryph", "numero": 7, "cor": "#5f8fb0", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 4, "agi": 2, "int": 2, "per": 2, "von": 3, "pre": 2 },
+      "vida": 24, "sanidade": 9, "inventario": [], "fitas": []
+    },
+    {
+      "slug": "joey-lopes", "nome": "Joey Lopes", "numero": 8, "cor": "#e0894a", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 3, "agi": 3, "int": 2, "per": 2, "von": 2, "pre": 3 },
+      "vida": 20, "sanidade": 10, "inventario": [], "fitas": []
+    },
+    {
+      "slug": "jennie-ashveil", "nome": "Jennie Ashveil", "numero": 9, "cor": "#8fd16a", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 2, "agi": 3, "int": 3, "per": 4, "von": 2, "pre": 2 },
+      "vida": 17, "sanidade": 12, "inventario": [], "fitas": []
+    },
+    {
+      "slug": "hyu-hyeon", "nome": "Hyu Hyeon", "numero": 10, "cor": "#e3c8f5", "imagem": null, "provisorio": true,
+      "titulo": "A definir", "origem": "A definir", "faccao": "A definir", "status": "Ativo", "jogador": "A definir",
+      "descricao": "Descrição do personagem a definir.",
+      "atributos": { "for": 2, "agi": 2, "int": 3, "per": 3, "von": 4, "pre": 2 },
+      "vida": 16, "sanidade": 15, "inventario": [], "fitas": []
+    }
+  ]
+}

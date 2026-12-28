@@ -1,0 +1,11 @@
+{
+  "_ajuda": "Câmeras da Sala de Controle. sinal: ok | fraco | perdido. 'imagem' (opcional) = foto/arte exibida em preto e branco sob o ruído.",
+  "cameras": [
+    { "id": "cam01", "nome": "KADRAX — HESSARA", "setor": "Distrito central", "sinal": "ok", "imagem": null, "seed": 3 },
+    { "id": "cam02", "nome": "DISTRITO 8 — MURO DE TUNGSTÊNIO", "setor": "Portão leste", "sinal": "ok", "imagem": null, "seed": 7 },
+    { "id": "cam03", "nome": "WOLFRAM — MERCADO", "setor": "Nível inferior", "sinal": "ok", "imagem": null, "seed": 11 },
+    { "id": "cam04", "nome": "KRYPHOS — CITADEL", "setor": "Muralha norte", "sinal": "fraco", "imagem": null, "seed": 19 },
+    { "id": "cam05", "nome": "SYLVERIS — SINNOVALE", "setor": "Ruínas", "sinal": "fraco", "imagem": null, "seed": 23 },
+    { "id": "cam06", "nome": "ZATHRA — OBEL", "setor": "O Abismo", "sinal": "perdido", "imagem": null, "seed": 29 }
+  ]
+}

@@ -1,0 +1,312 @@
+/* =========================================================
+   ARCHIRIDION — BASE
+   Tokens, reset, tipografia e efeitos de tela (CRT/grão/vinheta)
+   ========================================================= */
+
+:root {
+  /* Identidade do MAIN MENU do ARCHIRIDION: industrial, sombrio, cobre e vermelho */
+  --preto: #070403;
+  --placa: #160d08;
+  --placa-2: #1f130b;
+  --cobre: #b87333;
+  --cobre-esc: #5a3518;
+  --cobre-luz: #e0a060;
+  --ambar: #ffffa1;
+  --laranja: #ff9900;
+  --vermelho: #8b2627;
+  --vermelho-vivo: #c8302c;
+
+  /* superfícies */
+  --bg: var(--preto);
+  --bg-2: #0e0806;
+  --panel: rgba(22, 13, 8, 0.9);
+  --panel-solid: var(--placa);
+  --line: #3a2414;
+  --line-strong: var(--cobre-esc);
+
+  /* texto */
+  --text: #f2e6d8;
+  --text-dim: rgba(242, 230, 216, 0.62);
+  --text-faint: rgba(242, 230, 216, 0.38);
+
+  /* acentos (nomes antigos mantidos para as telas) */
+  --gold: var(--laranja);
+  --gold-2: var(--ambar);
+  --crimson: var(--vermelho);
+  --crimson-2: var(--vermelho-vivo);
+  --ice: #8ec5de;
+  --toxic: #7ad67a;
+  --crt: #9dffb0;
+  --glow: 0 0 4px var(--laranja), 0 0 18px rgba(255, 153, 0, 0.35);
+
+  /* raridades */
+  --r-comum: #a39cab;
+  --r-incomum: #8fd16a;
+  --r-raro: #6fb2e8;
+  --r-epico: #b98cf0;
+  --r-lendario: #f0b44c;
+  --r-amaldicoado: #e0505f;
+
+  /* tipografia */
+  --font-title: 'Bebas Neue', 'Bebas Kai', Impact, sans-serif;
+  --font-ui: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'VT323', 'Consolas', monospace;
+  --font-type: 'Special Elite', 'Courier New', monospace;
+
+  --radius: 3px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(16px, 3vw, 36px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.15; }
+p { margin: 0 0 0.8em; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: var(--cursor-on, pointer); background: none; border: 0; padding: 0; }
+button:disabled { cursor: var(--cursor-off, default); }
+a { color: var(--gold-2); text-decoration: none; }
+img { max-width: 100%; display: block; }
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+  color: var(--text-dim);
+  line-height: 1.2;
+}
+::selection { background: var(--crimson); color: #fff; }
+
+/* É um JOGO, não um site: nada de selecionar texto nem arrastar imagens/links com o mouse.
+   Só os campos de digitar continuam selecionáveis. */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img, a { -webkit-user-drag: none; }
+input, textarea, select, [contenteditable]:not([contenteditable="false"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+
+/* utilitários */
+.dim { color: var(--text-dim); }
+.small { font-size: 13px; }
+.gold { color: var(--gold-2); }
+.cap { text-transform: capitalize; }
+.glyph { color: var(--gold); font-family: var(--font-ui); }
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+.hint { color: var(--text-faint); font-size: 13px; letter-spacing: 0.08em; text-align: center; margin: 0; }
+.hint kbd { margin: 0 2px; }
+.row-gap { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* =========================================================
+   CAMADAS DE FUNDO
+   ========================================================= */
+#app { position: relative; min-height: 100vh; min-height: 100dvh; }
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 0%, rgba(139, 38, 39, 0.2), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(88, 0, 54, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 60% 40%, rgba(184, 115, 51, 0.05), transparent 70%),
+    linear-gradient(180deg, #0e0806 0%, #050302 100%);
+}
+.bg-fog {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.035), transparent 35%),
+    radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.03), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(163, 34, 47, 0.05), transparent 40%);
+  animation: fog 48s ease-in-out infinite alternate;
+}
+@keyframes fog { to { transform: translate3d(7%, -5%, 0) scale(1.12); } }
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: opacity 0.26s var(--ease), filter 0.26s var(--ease), transform 0.26s var(--ease);
+}
+body.is-transitioning .stage {
+  opacity: 0;
+  filter: blur(3px) brightness(1.8);
+  transform: scale(1.012);
+}
+
+/* Efeitos de tela */
+.fx-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+.fx-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(-2%, 6%); }
+}
+.fx-scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+  transition: opacity 0.3s;
+}
+body.fx-crt .fx-scanlines { opacity: 0.45; }
+body.fx-crt .fx-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.02), transparent 3px);
+  background-size: 100% 6px;
+  animation: flicker 6s infinite;
+  opacity: 0.6;
+}
+@keyframes flicker { 0%, 97%, 100% { opacity: 0.6; } 98% { opacity: 0.2; } }
+.fx-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+/* Glitch de texto (usa data-text) */
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch::before { color: var(--crimson-2); animation: glitch-a 7s infinite; }
+.glitch::after { color: var(--ice); animation: glitch-b 7s infinite; }
+@keyframes glitch-a {
+  0%, 92%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  93% { opacity: 0.8; transform: translate(-3px, 1px); clip-path: inset(10% 0 60% 0); }
+  95% { opacity: 0.8; transform: translate(3px, -1px); clip-path: inset(55% 0 15% 0); }
+}
+@keyframes glitch-b {
+  0%, 92%, 100% { opacity: 0; transform: none; }
+  94% { opacity: 0.7; transform: translate(3px, 0); clip-path: inset(30% 0 40% 0); }
+  96% { opacity: 0.7; transform: translate(-2px, 1px); clip-path: inset(70% 0 5% 0); }
+}
+
+/* "Chiado" de TV na troca de tela (conceito do MAIN MENU) */
+.chiado {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: #000;
+  animation: chiado 0.7s ease-out forwards;
+}
+.chiado::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  opacity: 0.5;
+  animation: grain 0.12s steps(3) infinite;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.chiado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: var(--ambar);
+  box-shadow: 0 0 22px var(--laranja);
+  animation: chiado-linha 0.5s ease-out forwards;
+}
+@keyframes chiado { 0% { opacity: 1; } 55% { opacity: 0.55; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes chiado-linha { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(0); opacity: 0; } }
+
+/* Ponto vermelho de gravação */
+.rec-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson-2);
+  box-shadow: 0 0 8px var(--crimson-2);
+  animation: blink 1.2s steps(2) infinite;
+  vertical-align: middle;
+}
+@keyframes blink { 50% { opacity: 0.15; } }
+
+/* Troca suave de conteúdo */
+.is-swap { animation: swap 0.35s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Movimento reduzido */
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  z-index: 999;
+  padding: 24px;
+  text-align: center;
+}

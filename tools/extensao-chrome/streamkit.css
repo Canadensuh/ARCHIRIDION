@@ -1,0 +1,8 @@
+/* ARCHIRIDION — mesmo CSS que o chat tinha no OBS (sem fundo, sem barras de rolagem) */
+body { background-color: rgba(0, 0, 0, 0) !important; margin: 0px auto !important; overflow: hidden !important; }
+* { scrollbar-width: none !important; }
+::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+/* o chat ocupa a TV inteira e a lista de mensagens ROLA com a roda do mouse (sem barra visível) */
+/* a barra de rolagem da lista é empurrada 40px para FORA do chat (cortada) — funciona em qualquer navegador */
+[class*="Chat_chatContainer__"] { width: 100vw !important; height: 100vh !important; display: flex !important; flex-direction: column !important; border-radius: 0 !important; overflow: hidden !important; }
+[class*="Chat_messages__"] { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; margin-right: -40px !important; padding-right: 60px !important; }

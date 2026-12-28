@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+    <link rel="stylesheet" href="/assets/css/cursor.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARCHIRIDION</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #07070a; color: #a39cab; font: 16px/1.4 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+  </style>
+  <script>
+    // Redireciona caminhos antigos do Google Sites (e qualquer URL desconhecida)
+    // para a rota correspondente do novo site (rotas por hash).
+    (function () {
+      var ANTIGOS = {
+        'home-page': '/home',
+        'news': '/home',
+        'contracts': '/contratos',
+        'sala-de-controle': '/sala-de-controle',
+        'recognition': '/home',
+        'recognition_1': '/home',
+        'o-cofre-de-edgar': '/cofre',
+        'theater': '/home',
+        'mercado-negro': '/home',
+        'be-part': '/home'
+      };
+      var segs = location.pathname.split('/').filter(Boolean);
+      var base = '/';
+      // Antes do domínio próprio, o site fica em usuario.github.io/ARCHIRIDION/
+      if (/\.github\.io$/.test(location.hostname) && segs.length) {
+        base = '/' + segs.shift() + '/';
+      }
+      // contracts/<personagem> → a ficha (mesa) dele, para quem já tem ficha
+      var FICHAS = ['kaio-thauan', 'edward-elias', 'chiharu-doragon', 'edgar-vane', 'kallias-kristallos'];
+      if (segs[0] === 'contracts' && FICHAS.indexOf(segs[1]) >= 0) {
+        location.replace(base + 'mesa/' + segs[1] + '.html');
+        return;
+      }
+      var destino = '/home';
+      if (segs[0] === 'contracts' && segs[1]) destino = '/contratos';   // sem ficha ainda: a tela das cartas
+      else if (ANTIGOS[segs[0]]) destino = ANTIGOS[segs[0]];
+      location.replace(base + '#' + destino);
+    })();
+  </script>
+</head>
+<body>Redirecionando…</body>
+</html>

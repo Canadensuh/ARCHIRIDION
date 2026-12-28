@@ -1,0 +1,260 @@
+/* =========================================================
+   EASTER EGGS: SALA DE CONTROLE + O COFRE DE EDGAR
+   ========================================================= */
+
+/* ---------- Sala de Controle ---------- */
+.screen-sala-de-controle .screen-title { color: var(--crt); text-shadow: 0 0 12px rgba(157, 255, 176, 0.5); }
+.cams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  background: #050605;
+  border: 1px solid #1e241e;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+}
+.cam {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #1f2a1f;
+  background: #000;
+  font-family: var(--font-mono);
+  color: #e8f5e8;
+  transition: opacity 0.3s, filter 0.3s;
+}
+.cam canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; filter: contrast(1.1) brightness(1.05) sepia(0.15) hue-rotate(60deg) saturate(0.6); }
+.cam-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(0.8); mix-blend-mode: screen; opacity: 0.7; }
+.cam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+.cam-osd { position: absolute; z-index: 1; font-size: clamp(12px, 1.2vw, 17px); text-shadow: 0 0 4px #000, 0 0 1px #000; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+.cam-osd-tl { top: 6px; left: 8px; right: 70px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cam-osd-tr { top: 6px; right: 8px; color: #ff8a8a; }
+.cam-osd-bl { bottom: 6px; left: 8px; opacity: 0.7; }
+.cam-osd-br { bottom: 6px; right: 8px; }
+.cam-lost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(18px, 2.4vw, 32px);
+  letter-spacing: 0.2em;
+  color: #fff;
+  animation: pulse 1.6s steps(2) infinite;
+}
+.cam:hover { filter: brightness(1.2); }
+.cams.is-zoom .cam:not(.is-zoom) { opacity: 0.25; }
+.cams.is-zoom .cam.is-zoom { grid-column: 1 / -1; grid-row: 1; order: -1; }
+.cams.is-zoom .cam.is-zoom .cam-osd { font-size: clamp(16px, 2vw, 26px); }
+
+@media (max-width: 860px) { .cams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cams { grid-template-columns: 1fr; } }
+
+/* ---------- O Cofre de Edgar ---------- */
+.vault-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  justify-items: center;
+  flex: 1;
+  padding: 20px 0;
+  background: radial-gradient(ellipse 50% 60% at 40% 50%, rgba(255, 153, 0, 0.06), transparent 70%);
+}
+.vault {
+  --size: min(460px, 78vw);
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  perspective: 1400px;
+}
+.vault-inside {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #3a2c14, #0b0806 70%);
+  box-shadow: inset 0 0 80px #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.vault-shelf { position: absolute; left: 15%; right: 15%; top: 62%; height: 6px; background: #5a4424; box-shadow: 0 6px 12px #000; }
+.vault-doc {
+  width: 64%;
+  padding: 16px;
+  background: #e6d8b4;
+  color: #2a1f10;
+  font-family: var(--font-type);
+  font-size: 14px;
+  line-height: 1.5;
+  transform: rotate(-3deg) translateY(-8%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 60px rgba(255, 210, 120, 0.25);
+  opacity: 0;
+}
+.vault-doc .gold { color: #8a6516; font-weight: 700; }
+.vault.is-open .vault-doc { animation: doc-in 0.8s 0.8s both var(--ease); }
+@keyframes doc-in {
+  from { opacity: 0; transform: rotate(-3deg) translateY(4%); }
+  to { opacity: 1; transform: rotate(-3deg) translateY(-8%); }
+}
+.vault-door {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #5d5a55, #2b2926 55%, #161514 100%);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 0 10px #1c1b19, inset 0 0 0 14px #3c3a36, inset 0 -20px 40px rgba(0, 0, 0, 0.6);
+  transform-origin: 0% 50%;
+  transition: transform 1.8s cubic-bezier(0.6, 0, 0.2, 1);
+  display: grid;
+  place-items: center;
+}
+.vault.is-open .vault-door { transform: rotateY(-105deg); }
+.vault-ring { position: absolute; inset: 9%; border-radius: 50%; border: 2px solid #4b4843; }
+.bolt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9a958c, #3a3834);
+  transform: rotate(var(--a)) translateY(calc(var(--size) * -0.39));
+}
+.vault-wheel {
+  position: relative;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 6px solid #6a665e;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #2a2825;
+  transition: transform 0.7s var(--ease);
+}
+.vault-wheel i {
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: 10px;
+  height: 112%;
+  margin-left: -5px;
+  background: linear-gradient(90deg, #4a4741, #8a857b, #4a4741);
+  border-radius: 5px;
+}
+.vault-wheel i:nth-child(2) { transform: rotate(60deg); }
+.vault-wheel i:nth-child(3) { transform: rotate(120deg); }
+.vault-hub {
+  position: absolute;
+  inset: 30%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d8b56a, #6d5428);
+  color: #2a1f10;
+  font-size: clamp(14px, 3vw, 24px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+.vault-plate {
+  position: absolute;
+  bottom: 14%;
+  font-family: var(--font-title);
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  color: #a9a296;
+  padding: 2px 10px;
+  border: 1px solid #5a5650;
+  background: #22211f;
+}
+.vault-hinge {
+  position: absolute;
+  left: -3%;
+  top: 30%;
+  bottom: 30%;
+  width: 6%;
+  background: linear-gradient(90deg, #1a1917, #4a4741, #1a1917);
+  border-radius: 4px;
+}
+
+/* senha certa, mas o cofre recusa quem tenta abrir */
+.vault.is-trava .vault-wheel { animation: trava 0.5s ease 2; }
+.vault.is-trava .vault-door { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 0 10px #1c1b19, inset 0 0 0 14px #3c3a36, inset 0 0 80px rgba(200, 48, 44, 0.55); }
+@keyframes trava { 0%, 100% { translate: 0 0; } 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+.vault-recusa {
+  position: absolute;
+  inset: -6%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(60, 0, 0, 0.78) 30%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.vault-recusa.ver { opacity: 1; transform: none; }
+.vault-recusa-txt {
+  max-width: 80%;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: clamp(34px, 5.2vw, 64px);
+  line-height: 0.95;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ff5a4f;
+  text-shadow: 0 0 6px #c8302c, 0 0 26px rgba(200, 48, 44, 0.8), 0 4px 12px #000;
+}
+.vault-recusa.ver .vault-recusa-txt { animation: recusa-pisca 0.12s steps(2) 6; }
+@keyframes recusa-pisca { 50% { opacity: 0.25; } }
+
+.keypad { padding: 20px; display: grid; gap: 14px; width: 100%; }
+.kp-display {
+  font-family: var(--font-mono);
+  font-size: 52px;
+  letter-spacing: 0.4em;
+  text-align: center;
+  padding: 6px 0 6px 0.4em;
+  color: #ff4f4f;
+  text-shadow: 0 0 14px rgba(255, 79, 79, 0.7);
+  background: #0a0303;
+  border: 1px solid #3a1414;
+  box-shadow: inset 0 0 20px #000;
+}
+.kp-status { margin: 0; text-align: center; font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; color: var(--text-dim); }
+.kp-status.is-err { color: var(--crimson-2); }
+.kp-status.is-ok { color: var(--toxic); text-shadow: 0 0 10px var(--toxic); }
+.kp-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kp-key {
+  aspect-ratio: 1.4;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--text);
+  background: linear-gradient(180deg, #2a2830, #18171c);
+  border: 1px solid #3a3840;
+  border-bottom: 3px solid #0c0b0e;
+  transition: transform 0.08s, background 0.2s;
+}
+.kp-key:hover { background: linear-gradient(180deg, #34323b, #1e1d23); }
+.kp-key:active { transform: translateY(2px); border-bottom-width: 1px; }
+.kp-key.is-ok { color: var(--toxic); }
+.kp-key.is-clear { color: var(--crimson-2); }
+.kp-tries { margin: 0; text-align: center; font-size: 13px; color: var(--text-faint); letter-spacing: 0.1em; min-height: 1.2em; }
+.keypad.is-locked .kp-keys { opacity: 0.35; pointer-events: none; }
+.keypad.is-shake { animation: shake 0.45s; }
+@keyframes shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+@media (max-width: 860px) {
+  .vault-room { grid-template-columns: 1fr; }
+  .keypad { max-width: 360px; }
+}

@@ -1,0 +1,20 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências / builds (caso sejam adicionados no futuro)
+node_modules/
+dist/
+
+# Segredos — NUNCA versionar a service_role key do Supabase
+.env
+.env.*
+!.env.example
+*.local
+supabase/.temp/

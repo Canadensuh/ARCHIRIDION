@@ -1,0 +1,13 @@
+{
+  "_ajuda": "Catálogo usado no MODO OFFLINE (vitrine). Com o Supabase ativo, o catálogo vem da tabela itens_loja — mantenha os mesmos IDs. Itens de EXEMPLO. categoria: armas | reliquias | proibidos | consumiveis | documentos | diversos. raridade: comum | incomum | raro | epico | lendario | amaldicoado.",
+  "itens": [
+    { "id": "revolver-enferrujado", "nome": "Revólver Enferrujado", "categoria": "armas", "raridade": "comum", "preco": 120, "estoque": null, "descricao": "Seis câmaras, cinco funcionam. Não pergunte qual." },
+    { "id": "lamina-tungstenio", "nome": "Lâmina de Tungstênio", "categoria": "armas", "raridade": "incomum", "preco": 250, "estoque": null, "descricao": "Forjada com sobras do Muro. Pesada, fria e quase indestrutível." },
+    { "id": "kit-medico", "nome": "Kit Médico Clandestino", "categoria": "consumiveis", "raridade": "comum", "preco": 60, "estoque": null, "descricao": "Agulha, linha e algo que parece antisséptico." },
+    { "id": "ficha-hessara", "nome": "Ficha de Cassino de Hessara", "categoria": "diversos", "raridade": "incomum", "preco": 90, "estoque": null, "descricao": "Os cassinos caíram, mas algumas mesas ainda aceitam estas fichas." },
+    { "id": "frasco-sylveris", "nome": "Frasco de Água de Sylveris", "categoria": "proibidos", "raridade": "raro", "preco": 350, "estoque": null, "descricao": "Líquido corrosivo coletado dos rios de Sinnovale. O frasco já está ficando fino." },
+    { "id": "mapa-rotas-geladas", "nome": "Mapa das Rotas Geladas", "categoria": "documentos", "raridade": "raro", "preco": 400, "estoque": null, "descricao": "Uma cópia — supostamente fiel — das rotas comerciais secretas de Kryphos." },
+    { "id": "fragmento-abismo", "nome": "Fragmento do Abismo", "categoria": "reliquias", "raridade": "amaldicoado", "preco": 900, "estoque": 1, "descricao": "Pedra escura trazida de Zathra. Quem a segura por muito tempo começa a ouvir coisas." },
+    { "id": "passe-wolfram", "nome": "Passe de Acesso — Wolfram", "categoria": "proibidos", "raridade": "epico", "preco": 1200, "estoque": 3, "descricao": "Um contato interno autorizado. Abre o portão do Distrito 8 — uma vez." }
+  ]
+}

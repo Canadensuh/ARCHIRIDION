@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ARCHIRIDION // Edward Elias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inconsolata:wght@300;400;500;700;900&family=New+Rocker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="ficha/ficha.css?v=20261220k">
+    <link rel="stylesheet" href="../assets/css/cursor.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<!-- para a mesa vazia de teste (sem peças): <body class="mesa-teste"> -->
+<body>
+<div class="janela" id="janela"><div class="palco" id="palco"></div></div>
+
+<script src="ficha/catalogo.js?v=20261220k"></script>
+<script>
+/* ==================================================================
+   FICHA — EDWARD ELIAS
+   Só os dados DESTE personagem (vindos da LifeBar e das Habilidades de
+   Edward Elias). O motor é o mesmo de todas as fichas (ficha/ficha.js).
+   ================================================================== */
+(function () {
+    const A = CATALOGO.A;     // A('pasta/arquivo') → URL no Supabase Storage
+    /* sons iguais aos do Kaio (soco, chute, desvio, shift, troca de arma, falha) */
+    const K = (n) => A('audios/efeitos/personagens/kaio-thauan/' + n);
+    const SOM_DESVIO = K('som-desvio.wav'), SOM_SHIFT = K('som-shift.wav');
+    const SOM_TROCA_1 = K('ui-timekill-popup-hover.wav'), SOM_TROCA_2 = K('ui-timekill-popup-click.wav');
+    const FALHA = { min: 1, max: 3, imagem: A('personagens/kaio-thauan/armas/0.png'), som: K('026-battle-ui-make-ego-error-a-v1.wav') };
+    /* ícones dentro dos textos de efeito/maldição */
+    const ICONE = (url) => `<img src="${url}" class="tooltip-icon" alt="">`;
+    const VERDE = (t) => `<span style="color:green;">${t}</span>`, VERMELHO = (t) => `<span style="color:red;">${t}</span>`;
+    const SANIDADE = ICONE(A('interface/icones/sanidade.png')) + ' <span style="color:#4000ff;">SANIDADE</span>';
+    const RELIQUIA_VAZIA = (n, custo, recarga, extra) => Object.assign({ id: 'hab' + n, nome: 'RELÍQUIA AMALDIÇOADA ' + n, imagem: CATALOGO.IMG.RELIQUIA_SLOT, effect: '', curse: '', coinCost: custo, cooldownSec: recarga, pecadoIcon: null, audioUse: CATALOGO.SONS.reliquia }, extra || {});
+
+    window.FICHA = {
+        slug: 'edward-elias',
+        numero: 2,
+        nome: 'EDWARD ELIAS',
+        icone: A('personagens/edward-elias/edward-square.png'),
+
+        /* ---------- LIFEBAR ---------- */
+        vida: {
+            vidaMax: 110,
+            sanidadeMax: 120,
+            moedasIniciais: 6,
+            stagger: [72, 36, 17],
+            resistencias: [
+                { icone: CATALOGO.IMG.DANO.CORTE,       texto: 'INEFICAZ', valor: '[x0,5]', classe: 'ineficaz' },
+                { icone: CATALOGO.IMG.DANO.PERFURACAO,  texto: 'NORMAL',   valor: '[x1]',   classe: 'normal' },
+                { icone: CATALOGO.IMG.DANO.CONTUNDENTE, texto: 'FATAL',    valor: '[x2]',   classe: 'fatal' }
+            ]
+        },
+
+        /* ---------- ARMAS (CTRL+clique alterna) ---------- */
+        armas: [
+            {
+                name: 'SOCO SIMPLES',
+                imagem: CATALOGO.IMG.ARMAS.SOCO,      // Punch_Icon (arma 1)
+                damage: 20, critBonus: 5, critThreshold: 19, dodge: 10,
+                effect: '',
+                curse: '',
+                typeIcon: null,
+                attackSound: K('soco.mp3'),
+                dodgeSound: SOM_DESVIO,
+                shiftSound: SOM_SHIFT,
+                switchSound: SOM_TROCA_1
+            },
+            {
+                name: 'CHUTE BASICO',
+                imagem: CATALOGO.IMG.ARMAS.CHUTE,     // Kick_Icon (arma 2)
+                damage: 24, critBonus: 6, critThreshold: 23, dodge: 10,
+                effect: '',
+                curse: 'SE O VALOR DO DANO FOR DE 1 A 3 RESULTARÁ EM FALHA',
+                typeIcon: null,
+                falha: FALHA,
+                attackSound: K('chute.mp3'),
+                dodgeSound: SOM_DESVIO,
+                shiftSound: SOM_SHIFT,
+                switchSound: SOM_TROCA_2
+            }
+        ],
+
+        /* ---------- RELÍQUIAS AMALDIÇOADAS (teclas 1–4) ---------- */
+        reliquias: [
+            RELIQUIA_VAZIA(1, 1, 10),
+            RELIQUIA_VAZIA(2, 2, 20),
+            {
+                id: 'hab3', nome: 'RELÍQUIA DO NÓ COMPULSIVO',
+                imagem: A('personagens/edward-elias/reliquias/no-compulsivo.png'),
+                effect: 'AO ENROLAR O NÓ NO BRAÇO CONCEDA ' + VERDE('+3 PONTOS') + ' DE QUALQUER ELEMENTO',
+                curse: 'PERCA 10 DE ' + SANIDADE + ' AO USAR A RELÍQUIA',
+                coinCost: 3, cooldownSec: 120,
+                pecadoIcon: A('pecados/tabela/gloom.png'),
+                audioUse: A('audios/efeitos/personagens/edward-elias/no-compulsivo.wav')
+            },
+            RELIQUIA_VAZIA(4, 1, 10, { cargas: 3 })
+        ],
+
+        /* ---------- LUNACY (saldo inicial) ---------- */
+        lunacy: 100,
+
+        /* ---------- PERÍCIAS (só as que não começam em 0) ---------- */
+        pericias: {
+            'Armas Cortantes': 2,
+            'Medicina': -2,
+            'Sobrevivência': 1,
+            'Atuação': -1,
+            'Investigação': 5,
+            'Aprendizado': 1
+        },
+
+        /* ---------- ITENS FIXOS DO INVENTÁRIO (até 5) ---------- */
+        itensFixos: [
+            {
+                catalogId: 'astaroth', name: 'ASTAROTH',
+                icon: A('personagens/edward-elias/itens/29-astaroth-seal.png'),
+                level: 4, effect: 'ESPECTRO',
+                desc: 'Um espectro interior que manifesta uma presença demoníaca dentro do usuário.',
+                skill: ['Religião do ARCHIRIDION', 'Intimidação'], bonus: []
+            },
+            {
+                catalogId: 'reliquia-do-grimmord', name: 'RELÍQUIA DO GRIMMORD',
+                icon: A('personagens/kaio-thauan/itens/reliquia-do-grimmord.png'),
+                level: 4, effect: 'ESPECTRO',
+                desc: 'Uma relíquia amaldiçoada criada por Grimmord que bloqueia o poder do Espectro, impedindo que ele evolua dentro do corpo e evitando que o usuário se transforme involuntariamente.',
+                skill: ['Ocultismo', 'Ciências'], bonus: []
+            },
+            {
+                catalogId: 'uniforme-dos-traidores', name: 'UNIFORME DOS TRAIDORES',
+                icon: A('personagens/kaio-thauan/itens/uniforme-dos-traidores.png'),
+                level: 4, effect: 'UNIFORME',
+                desc: 'O uniforme concedido aos que trabalham para Grimmord, carregando a autoridade e a influência daqueles que tem o mesmo destino.',
+                skill: ['Profissão', 'Liderança'], bonus: []
+            }
+        ]
+    };
+})();
+</script>
+<script src="ficha/mesa-sync.js?v=20261220k"></script>
+<script src="ficha/ficha.js?v=20261220k"></script>
+<script src="ficha/sessao.js?v=20261220k"></script>
+<script src="ficha/dados3d.js?v=20261220k"></script>
+</body>
+</html>

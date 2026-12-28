@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ARCHIRIDION // DOSSIÊ K-001 · Kaio Thauan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inconsolata:wght@300;400;500;700;900&family=New+Rocker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="ficha/ficha.css?v=20261220k">
+    <link rel="stylesheet" href="../assets/css/cursor.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<!-- para a mesa vazia de teste (sem peças): <body class="mesa-teste"> -->
+<body>
+<div class="janela" id="janela"><div class="palco" id="palco"></div></div>
+
+<script src="ficha/catalogo.js?v=20261220k"></script>
+<script>
+/* ==================================================================
+   FICHA — KAIO THAUAN
+   Só os dados DESTE personagem. Para criar a ficha de outro jogador,
+   copie este arquivo e troque o que está aqui embaixo.
+   ================================================================== */
+(function () {
+    const A = CATALOGO.A;     // A('pasta/arquivo') → URL no Supabase Storage
+    const SOM_DESVIO  = A('audios/efeitos/personagens/kaio-thauan/som-desvio.wav');
+    const SOM_SHIFT   = A('audios/efeitos/personagens/kaio-thauan/som-shift.wav');
+
+    window.FICHA = {
+        slug: 'kaio-thauan',
+        numero: 1,
+        nome: 'KAIO THAUAN',
+        icone: A('personagens/kaio-thauan/kaio-square.png'),
+
+        /* ---------- DOSSIÊ (Landing Page) ---------- */
+        dossie: {
+            classe: 'Traitor',
+            selo: { imagem: A('personagens/kaio-thauan/dossie/68-belial-seal.png'), texto: 'BELIAL 68' },
+            nome: 'Kaio',                       // a 1ª letra fica vermelha
+            voz: 'Kaio Caetano',
+            origem: 'Hessara, Kadrax',
+            destaque: 'Nascido em Hessara, Capital de Kadrax, durante a Segunda Guerra',
+            historia: 'Kaio foi lançado ao mar ainda bebê, envolto em silêncio e desespero. Não se sabe ao certo o motivo, mas tudo indica que sua mãe acreditava que, longe das chamas da guerra, ele teria a chance de sobreviver e talvez prosperar.',
+            verMais: 'https://www.archiridion.com.br/theater',
+            specs: [
+                ['Cozinhar e Caçar Animais', 'Virtudes'],
+                ['Bobo e ingênuo', 'Defeitos'],
+                ['1,75m', 'Altura'],
+                ['72 kg', 'Peso'],
+                ['20 Anos', 'Idade (Temporada 1)']
+            ],
+            fundo: A('personagens/kaio-thauan/dossie/kaio-tst.png'),
+            identidades: [
+                { imagem: A('personagens/kaio-thauan/identidades/kaio-bar.png'), nome: 'KAIO THAUAN TRAITOR (PADRÃO)' },
+                { imagem: A('personagens/kaio-thauan/identidades/unnamed.png'), nome: '???' },
+                { imagem: A('personagens/kaio-thauan/identidades/unnamed.png'), nome: '???' },
+                { imagem: A('personagens/kaio-thauan/identidades/unnamed.png'), nome: '???' },
+                { imagem: A('personagens/kaio-thauan/identidades/unnamed.png'), nome: '???' }
+            ]
+        },
+
+        /* ---------- LIFEBAR ---------- */
+        vida: {
+            vidaMax: 140,
+            sanidadeMax: 80,
+            moedasIniciais: 7,              // moedas da bolsa (0 = X, máximo 9)
+            stagger: [84, 42, 21],          // 60% · 30% · 15% da vida
+            resistencias: [
+                { icone: CATALOGO.IMG.DANO.CORTE,       texto: 'NORMAL',   valor: '[X1]',  classe: 'normal' },
+                { icone: CATALOGO.IMG.DANO.PERFURACAO,  texto: 'FATAL',    valor: '[X2]',  classe: 'fatal' },
+                { icone: CATALOGO.IMG.DANO.CONTUNDENTE, texto: 'INEFICAZ', valor: '[0,5]', classe: 'ineficaz' }
+            ]
+        },
+
+        /* ---------- ARMAS (CTRL+clique alterna) ---------- */
+        armas: [
+            {
+                name: 'SOCO ÁGIL',
+                imagem: CATALOGO.IMG.ARMAS.SOCO,      // Punch_Icon (arma 1)
+                damage: 20, critBonus: 5, critThreshold: 19, dodge: 10,
+                effect: 'O CONTRA ATAQUE DO SOCO DE KAIO DA +5 DE DANO EXTRA',
+                curse: '',
+                typeIcon: null,
+                attackSound: A('audios/efeitos/personagens/kaio-thauan/soco.mp3'),
+                dodgeSound: SOM_DESVIO,
+                shiftSound: SOM_SHIFT,
+                switchSound: A('audios/efeitos/personagens/kaio-thauan/ui-timekill-popup-hover.wav')
+            },
+            {
+                name: 'CHUTE BASICO',
+                imagem: CATALOGO.IMG.ARMAS.CHUTE,     // Kick_Icon (arma 2)
+                damage: 24, critBonus: 6, critThreshold: 23, dodge: 10,
+                effect: '',
+                curse: 'SE O VALOR DO DANO FOR DE 1 A 3 RESULTARÁ EM FALHA',
+                typeIcon: null,
+                falha: { min: 1, max: 3,
+                         imagem: A('personagens/kaio-thauan/armas/0.png'),
+                         som: A('audios/efeitos/personagens/kaio-thauan/026-battle-ui-make-ego-error-a-v1.wav') },
+                attackSound: A('audios/efeitos/personagens/kaio-thauan/chute.mp3'),
+                dodgeSound: SOM_DESVIO,
+                shiftSound: SOM_SHIFT,
+                switchSound: A('audios/efeitos/personagens/kaio-thauan/ui-timekill-popup-click.wav')
+            }
+        ],
+
+        /* ---------- RELÍQUIAS AMALDIÇOADAS (teclas 1–4) ---------- */
+        reliquias: [
+            { id: 'hab1', nome: 'RELÍQUIA AMALDIÇOADA 1', imagem: CATALOGO.IMG.RELIQUIA_SLOT, effect: '', curse: '', coinCost: 1, cooldownSec: 10, pecadoIcon: null, audioUse: CATALOGO.SONS.reliquia },
+            { id: 'hab2', nome: 'RELÍQUIA AMALDIÇOADA 2', imagem: CATALOGO.IMG.RELIQUIA_SLOT, effect: '', curse: '', coinCost: 2, cooldownSec: 20, pecadoIcon: null, audioUse: CATALOGO.SONS.reliquia },
+            { id: 'hab3', nome: 'RELÍQUIA AMALDIÇOADA 3', imagem: CATALOGO.IMG.RELIQUIA_SLOT, effect: '', curse: '', coinCost: 3, cooldownSec: 30, pecadoIcon: null, audioUse: CATALOGO.SONS.reliquia },
+            { id: 'hab4', nome: 'RELÍQUIA AMALDIÇOADA 4', imagem: CATALOGO.IMG.RELIQUIA_SLOT, effect: '', curse: '', coinCost: 1, cooldownSec: 10, pecadoIcon: null, audioUse: CATALOGO.SONS.reliquia, cargas: 3 }
+        ],
+
+        /* ---------- LUNACY (saldo inicial) ---------- */
+        lunacy: 100,
+
+        /* ---------- PERÍCIAS (só as que não começam em 0) ---------- */
+        pericias: {
+            'Intimidação': -2,
+            'Sobrevivência': 1,
+            'Fortitude': 1,
+            'Liderança': 2,
+            'Atualidades': -1,
+            'Atletismo': 5
+        },
+
+        /* ---------- ITENS FIXOS DO INVENTÁRIO (até 5) ---------- */
+        itensFixos: [
+            {
+                catalogId: 'belial', name: 'BELIAL',
+                icon: A('personagens/kaio-thauan/dossie/68-belial-seal.png'),
+                level: 4, effect: 'ESPECTRO',
+                desc: 'Um espectro interior que manifesta uma presença demoníaca dentro do usuário.',
+                skill: ['Religião do ARCHIRIDION', 'Intimidação'], bonus: []
+            },
+            {
+                catalogId: 'reliquia-do-grimmord', name: 'RELÍQUIA DO GRIMMORD',
+                icon: A('personagens/kaio-thauan/itens/reliquia-do-grimmord.png'),
+                level: 4, effect: 'ESPECTRO',
+                desc: 'Uma relíquia amaldiçoada criada por Grimmord que bloqueia o poder do Espectro, impedindo que ele evolua dentro do corpo e evitando que o usuário se transforme involuntariamente.',
+                skill: ['Ocultismo', 'Ciências'], bonus: []
+            },
+            {
+                catalogId: 'uniforme-dos-traidores', name: 'UNIFORME DOS TRAIDORES',
+                icon: A('personagens/kaio-thauan/itens/uniforme-dos-traidores.png'),
+                level: 4, effect: 'UNIFORME',
+                desc: 'O uniforme concedido aos que trabalham para Grimmord, carregando a autoridade e a influência daqueles que tem o mesmo destino.',
+                skill: ['Profissão', 'Liderança'], bonus: []
+            }
+        ]
+    };
+})();
+</script>
+<script src="ficha/mesa-sync.js?v=20261220k"></script>
+<script src="ficha/ficha.js?v=20261220k"></script>
+<script src="ficha/sessao.js?v=20261220k"></script>
+<script src="ficha/dados3d.js?v=20261220k"></script>
+</body>
+</html>

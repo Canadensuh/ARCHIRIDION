@@ -1,0 +1,7 @@
+/* =========================================================
+   CONFIGURAÇÕES
+   ========================================================= */
+
+.cfg { padding: 8px 22px 22px; }
+.cfg-pane { padding-top: 6px; min-height: 260px; }
+.cfg-pane > p, .cfg-pane > .btn, .cfg-pane > .dl, .cfg-pane > .row-gap { margin-top: 18px; }

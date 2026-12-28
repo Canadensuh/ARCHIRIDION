@@ -1,0 +1,24 @@
+EXTENSÃO DO NAVEGADOR — CHAT DO DISCORD NA TELA INICIAL
+=========================================================
+(trazida do projeto "ARCHIRIDION O RPG", tools/extensao-chrome)
+
+PARA QUE SERVE
+  O chat do Discord (StreamKit) não deixa outras páginas mostrarem ele.
+  Esta extensão libera SÓ o streamkit.discord.com para aparecer dentro da
+  TV da tela inicial. Ela não mexe em nenhum outro site.
+
+COMO INSTALAR (uma vez só) — Chrome, Edge ou Opera GX
+  1. Abra a página de extensões:
+       Chrome: chrome://extensions   ·  Edge: edge://extensions   ·  Opera GX: opera://extensions
+  2. Ligue o "Modo do desenvolvedor".
+  3. Clique em "Carregar sem compactação" (ou "Carregar descompactada").
+  4. Escolha ESTA pasta (tools/extensao-chrome).
+  5. Recarregue a tela inicial (F5).
+
+  Com o Discord ABERTO no PC, o chat aparece. Na 1ª vez o Discord pede
+  autorização: aceite no aplicativo do Discord. Se o navegador perguntar se
+  pode "acessar outros apps e serviços neste dispositivo", clique em PERMITIR.
+
+DEPOIS DE ATUALIZAR A PASTA: na página de extensões, clique no ↻ (recarregar) desta extensão.
+
+OUTRO JEITO (sem extensão): tools/INICIAR-CHAT.bat (ponte local) + Live Server.

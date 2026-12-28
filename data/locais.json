@@ -1,0 +1,40 @@
+{
+  "_ajuda": "Locais do Reconhecimento. 'x'/'y' = posição no mapa em % (0–100). 'mapa.imagem' (opcional) substitui o mapa desenhado por uma imagem real, ex.: assets/img/mapa.webp. Descrições resumidas do site antigo — completar com o texto oficial.",
+  "mapa": { "imagem": null },
+  "regioes": [
+    { "id": "norte", "nome": "Northern Lands" },
+    { "id": "sul", "nome": "Southern Lands" }
+  ],
+  "locais": [
+    {
+      "id": "kryphos", "nome": "Kryphos", "tipo": "Reino Glacial", "regiao": "norte",
+      "capital": "Citadel", "status": "", "bandeira": "O Grífo Gélido", "desde": "660",
+      "x": 30, "y": 18, "cor": "#b7e3f0",
+      "descricao": "Reino antigo governado por uma linhagem real. Sua riqueza vem dos recursos escondidos sob o gelo e de rotas comerciais secretas. Seus habitantes têm pele e cabelos muito claros, o que permite aos soldados se camuflarem na neve."
+    },
+    {
+      "id": "zathra", "nome": "Zathra", "tipo": "Capital Sagrada", "regiao": "norte",
+      "capital": "Obel", "status": "", "bandeira": "A Teia do Conhecimento", "desde": "280",
+      "x": 74, "y": 22, "cor": "#9d7bd8",
+      "descricao": "Fundada após expedições que partiram de Chirral, nascida de previsões e do medo do futuro. Conta-se que uma entidade caiu dos céus e abriu um abismo; as águas adoeceram e os reinos passaram a evitar aquela terra. As versões são incompletas — talvez seja apenas lenda."
+    },
+    {
+      "id": "sylveris", "nome": "Sylveris", "tipo": "Capital Abandonada", "regiao": "norte",
+      "capital": "Sinnovale", "status": "Recursos Escassos", "bandeira": "A Harmonia da Natureza Viva", "desde": "527",
+      "x": 52, "y": 40, "cor": "#8fd16a",
+      "descricao": "Antiga capital tomada por ruínas, florestas e rios de um líquido corrosivo. Foi campo estratégico nas grandes guerras entre Kadrax e Kryphos — palco de uma traição que jamais foi esquecida."
+    },
+    {
+      "id": "kadrax", "nome": "Kadrax", "tipo": "Metrópole", "regiao": "sul",
+      "capital": "Hessara", "status": "", "bandeira": "A Grande Besta Kadrath", "desde": "521",
+      "x": 34, "y": 70, "cor": "#d8404f",
+      "descricao": "Grande metrópole decadente. Já foi rica, movida por cassinos, apostas ilegais, gangues e facções. Hoje está parcialmente destruída pelas guerras."
+    },
+    {
+      "id": "distrito-8", "nome": "Distrito 8", "tipo": "Base do Distrito 8", "regiao": "sul",
+      "capital": "Wolfram", "status": "Acesso Restrito", "bandeira": "", "desde": "1125",
+      "x": 70, "y": 78, "cor": "#c9a45c",
+      "descricao": "Base colonial protegida pelo Muro de Tungstênio, erguido em 1125. Dentro dele fica Wolfram, sede do maior mercado negro conhecido: armas, relíquias amaldiçoadas e itens proibidos. Só entra quem tem contatos internos autorizados."
+    }
+  ]
+}

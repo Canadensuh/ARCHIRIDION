@@ -1,0 +1,2758 @@
+{
+  "_ajuda": "Lista de assets que vão para o Supabase Storage. 'caminho' = caminho dentro do bucket (igual à pasta aqui). URL pública: <SUPABASE_URL>/storage/v1/object/public/<bucket>/<caminho>",
+  "bucket": "assets",
+  "assets": [
+    {
+      "id": "arc",
+      "caminho": "marca/arc.ico",
+      "nome_original": "ARC.ico",
+      "tipo": "icone",
+      "descricao": "Logo quadrada do ARCHIRIDION. Ícone do site (favicon).",
+      "uso": [
+        "favicon do site"
+      ]
+    },
+    {
+      "id": "logo-archiridion",
+      "caminho": "marca/archiridion-o-rpg-logo.png",
+      "nome_original": "ARCHIRIDION O RPG Logo.png",
+      "tipo": "grafico",
+      "dimensoes": "1200x675",
+      "descricao": "Logo grande do ARCHIRIDION — O RPG.",
+      "uso": [
+        "tela-inicial: centro, no topo",
+        "abertura (Pressione qualquer tecla)"
+      ]
+    },
+    {
+      "id": "logo-maple",
+      "caminho": "marca/mapleprojectseries-logo.png",
+      "nome_original": "MapleProjectSeries Logo.png",
+      "tipo": "grafico",
+      "dimensoes": "1024x1024",
+      "descricao": "Logo da Maple Project Series, criadora do RPG.",
+      "uso": [
+        "tela-inicial: canto inferior esquerdo, pendurada no gancho"
+      ]
+    },
+    {
+      "id": "botao-main-menu",
+      "caminho": "tela-inicial/botoes/botao-main-menu.png",
+      "nome_original": "Button Main Menu.png",
+      "tipo": "botao",
+      "dimensoes": "518x201",
+      "descricao": "Fundo dos botões clicáveis do menu. O texto (JOGAR, CONTRATOS, MERCADO NEGRO…) fica por cima, escrito pelo site.",
+      "uso": [
+        "tela-inicial: botões JOGAR, CONTRATOS, MERCADO NEGRO, TEATRO, FAÇA PARTE"
+      ]
+    },
+    {
+      "id": "news-botao-esquerda",
+      "caminho": "tela-inicial/botoes/news-botao-esquerda.png",
+      "nome_original": "Left_Button.png",
+      "tipo": "botao",
+      "dimensoes": "294x289",
+      "descricao": "Seta que volta para o anúncio anterior do NEWS.",
+      "uso": [
+        "tela-inicial: NEWS, abaixo da borda"
+      ]
+    },
+    {
+      "id": "news-botao-direita",
+      "caminho": "tela-inicial/botoes/news-botao-direita.png",
+      "nome_original": "Right_Button.png",
+      "tipo": "botao",
+      "dimensoes": "294x289",
+      "descricao": "Seta que avança para o próximo anúncio do NEWS.",
+      "uso": [
+        "tela-inicial: NEWS, abaixo da borda"
+      ]
+    },
+    {
+      "id": "news-borda-anuncios",
+      "caminho": "tela-inicial/graficos/news-borda-anuncios.png",
+      "nome_original": "Adverts_Border.png",
+      "tipo": "grafico",
+      "dimensoes": "988x566",
+      "descricao": "Borda onde os anúncios do NEWS ficam dentro (buraco de 20,20 até 968,544).",
+      "uso": [
+        "tela-inicial: NEWS"
+      ]
+    },
+    {
+      "id": "news-selo-novo",
+      "caminho": "tela-inicial/graficos/news-selo-novo.png",
+      "nome_original": "New_Info.png",
+      "tipo": "grafico",
+      "dimensoes": "134x106",
+      "descricao": "Balãozinho NEW! que aparece quando o anúncio é novo.",
+      "uso": [
+        "tela-inicial: NEWS, em cima da borda"
+      ]
+    },
+    {
+      "id": "gancho",
+      "caminho": "tela-inicial/graficos/gancho.png",
+      "nome_original": "Gancho.png",
+      "tipo": "grafico",
+      "dimensoes": "279x359",
+      "descricao": "Gancho que segura a borda do NEWS e a logo da Maple Project Series.",
+      "uso": [
+        "tela-inicial: NEWS (2 ganchos na lateral)",
+        "tela-inicial: logo MapleProjectSeries"
+      ]
+    },
+    {
+      "id": "suporte-mac",
+      "caminho": "tela-inicial/graficos/suporte-mac.png",
+      "nome_original": "SUPORTE MAC.png",
+      "tipo": "grafico",
+      "dimensoes": "354x742",
+      "descricao": "Suporte grande que segura o primeiro SUPORTE FEM da corrente dos botões.",
+      "uso": [
+        "tela-inicial: topo do trilho do menu"
+      ]
+    },
+    {
+      "id": "suporte-fem",
+      "caminho": "tela-inicial/graficos/suporte-fem.png",
+      "nome_original": "SUPORTE FEM.png",
+      "tipo": "grafico",
+      "dimensoes": "133x416",
+      "descricao": "Suporte menor. São 5, um segurando o outro, cada um conectado a um botão do menu.",
+      "uso": [
+        "tela-inicial: um por botão (JOGAR, CONTRATOS, MERCADO NEGRO, TEATRO, FAÇA PARTE)"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-032-battle-ui-coin-front1-a-v1",
+      "caminho": "audios/efeitos/clash-coin/032-battle-ui-coin-front1-a-v1.wav",
+      "nome_original": "032_BattleUI_Coin_Front1_a_v1_nmgsrn.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1779124891/032_BattleUI_Coin_Front1_a_v1_nmgsrn.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-033-battle-ui-coin-front2-a-v1",
+      "caminho": "audios/efeitos/clash-coin/033-battle-ui-coin-front2-a-v1.wav",
+      "nome_original": "033_BattleUI_Coin_Front2_a_v1_lnmasy.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1778900313/033_BattleUI_Coin_Front2_a_v1_lnmasy.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-034-battle-ui-coin-front3-a-v1",
+      "caminho": "audios/efeitos/clash-coin/034-battle-ui-coin-front3-a-v1.wav",
+      "nome_original": "034_BattleUI_Coin_Front3_a_v1_y25b4o.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1778900312/034_BattleUI_Coin_Front3_a_v1_y25b4o.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-clash-broken",
+      "caminho": "audios/efeitos/clash-coin/clash-broken.wav",
+      "nome_original": "052_BattleUI_CutScene_EGO2_a_v1_urevr7.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1779125409/052_BattleUI_CutScene_EGO2_a_v1_urevr7.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-clash-consumo",
+      "caminho": "audios/efeitos/clash-coin/clash-consumo.wav",
+      "nome_original": "035_BattleUI_Coin_Back1_a_v1_tz5lzq.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1786260926/035_BattleUI_Coin_Back1_a_v1_tz5lzq.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-clash-golden",
+      "caminho": "audios/efeitos/clash-coin/clash-golden.wav",
+      "nome_original": "UI_TimekillTitleExp_4_nraymc.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1779125032/UI_TimekillTitleExp_4_nraymc.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-coin-fail",
+      "caminho": "audios/efeitos/clash-coin/coin-fail.wav",
+      "nome_original": "Coin_Fail_5_jxdnib.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771191366/Coin_Fail_5_jxdnib.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-clash-coin-coin-normal",
+      "caminho": "audios/efeitos/clash-coin/coin-normal.wav",
+      "nome_original": "034_BattleUI_Coin_Front3_a_v1_r7hdjw.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771191356/034_BattleUI_Coin_Front3_a_v1_r7hdjw.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-dados-dado",
+      "caminho": "audios/efeitos/dados/dado.mp3",
+      "nome_original": "dice_dkqszb.mp3",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771285602/dice_dkqszb.mp3",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-dossie-dossie-abrir",
+      "caminho": "audios/efeitos/dossie/dossie-abrir.wav",
+      "nome_original": "PartUi_Over_xtxnry.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1775256630/PartUi_Over_xtxnry.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-dossie-dossie-entrada",
+      "caminho": "audios/efeitos/dossie/dossie-entrada.wav",
+      "nome_original": "009_MainUI_DownPanel_a_v1_hoxygr.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1791756685/009_MainUI_DownPanel_a_v1_hoxygr.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-dossie-dossie-fechar",
+      "caminho": "audios/efeitos/dossie/dossie-fechar.wav",
+      "nome_original": "PortClick_tgitov.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1775256626/PortClick_tgitov.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-interface-carta-hover",
+      "caminho": "audios/efeitos/interface/carta-hover.wav",
+      "nome_original": "UI_LORCardOver_ntdcdd.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1775240889/UI_LORCardOver_ntdcdd.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-interface-click",
+      "caminho": "audios/efeitos/interface/click.wav",
+      "nome_original": "UI_Login_ipzcly.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1785204263/UI_Login_ipzcly.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-interface-select",
+      "caminho": "audios/efeitos/interface/select.wav",
+      "nome_original": "UI_MRR5SelectHover_opjt1v.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771112282/UI_MRR5SelectHover_opjt1v.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-interface-tooltip",
+      "caminho": "audios/efeitos/interface/tooltip.wav",
+      "nome_original": "UI_ShineCount_hadzjs.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1773893440/UI_ShineCount_hadzjs.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-critical",
+      "caminho": "audios/efeitos/lifebar/critical.wav",
+      "nome_original": "UI_AbilityAccept_xdimb3.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771199063/UI_AbilityAccept_xdimb3.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-escudo-mais",
+      "caminho": "audios/efeitos/lifebar/escudo-mais.wav",
+      "nome_original": "008_BattleUI_AttackCommand_GearOver_a_v1_kl2qdo.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1785653001/008_BattleUI_AttackCommand_GearOver_a_v1_kl2qdo.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-escudo-menos",
+      "caminho": "audios/efeitos/lifebar/escudo-menos.wav",
+      "nome_original": "016_BattleUI_CharacterUi_Click_a_v1_rboojp.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1785653103/016_BattleUI_CharacterUi_Click_a_v1_rboojp.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-reliquia",
+      "caminho": "audios/efeitos/lifebar/reliquia.wav",
+      "nome_original": "SFX_Bet_Hit_nguqgb.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771200937/SFX_Bet_Hit_nguqgb.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-reset",
+      "caminho": "audios/efeitos/lifebar/reset.wav",
+      "nome_original": "UI_WPMissionClick_u7gwju.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1774231075/UI_WPMissionClick_u7gwju.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-sanidade-menos",
+      "caminho": "audios/efeitos/lifebar/sanidade-menos.wav",
+      "nome_original": "firesin_before_atk_bcyrop.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771721815/firesin_before_atk_bcyrop.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-stagger",
+      "caminho": "audios/efeitos/lifebar/stagger.mp3",
+      "nome_original": "Stagger_opagql.mp3",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1786838661/Stagger_opagql.mp3",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-vida-mais-um",
+      "caminho": "audios/efeitos/lifebar/vida-mais-um.wav",
+      "nome_original": "UI_MirrorRewardOn_gjzzap.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771721378/UI_MirrorRewardOn_gjzzap.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-vida-mais",
+      "caminho": "audios/efeitos/lifebar/vida-mais.wav",
+      "nome_original": "UI_Mirror5CardFocus_ywzhhd.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771191872/UI_Mirror5CardFocus_ywzhhd.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-lifebar-vida-menos",
+      "caminho": "audios/efeitos/lifebar/vida-menos.wav",
+      "nome_original": "Hit_k6bjth.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771192297/Hit_k6bjth.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-026-battle-ui-make-ego-error-a-v1",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/026-battle-ui-make-ego-error-a-v1.wav",
+      "nome_original": "026_BattleUI_MakeEgo_Error_a_v1_ytpp7h.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1772588101/026_BattleUI_MakeEgo_Error_a_v1_ytpp7h.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-chute",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/chute.mp3",
+      "nome_original": "CHUTE_weqvpx.mp3",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1777430452/CHUTE_weqvpx.mp3",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-soco",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/soco.mp3",
+      "nome_original": "SOCO_fojpb8.mp3",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1777430439/SOCO_fojpb8.mp3",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-som-desvio",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/som-desvio.wav",
+      "nome_original": "UI_MirrorGiftLevelUp_vbaq2s.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1774209672/UI_MirrorGiftLevelUp_vbaq2s.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-som-shift",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/som-shift.wav",
+      "nome_original": "035_ë_ê_ì_ì_œ_íš_ë_ì_ì_œ_í_í_ë_ìœ_ë_œ_ì_í_ë_ë_Œ_1_a_v1_xo89s8.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1771195791/035_%C3%AB_%C3%AA_%C3%AC_%C3%AC_%C5%93_%C3%AD%C5%A1_%C3%AB_%C3%AC_%C3%AC_%C5%93_%C3%AD_%C3%AD_%C3%AB_%C3%AC%C5%93_%C3%AB_%C5%93_%C3%AC_%C3%AD_%C3%AB_%C3%AB_%C5%92_1_a_v1_xo89s8.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-ui-timekill-popup-click",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/ui-timekill-popup-click.wav",
+      "nome_original": "UI_TimekillPopupClick_l7ts3e.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1773808387/UI_TimekillPopupClick_l7ts3e.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-personagens-kaio-thauan-ui-timekill-popup-hover",
+      "caminho": "audios/efeitos/personagens/kaio-thauan/ui-timekill-popup-hover.wav",
+      "nome_original": "UI_TimekillPopupHover_dwxshn.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1773807991/UI_TimekillPopupHover_dwxshn.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-boss-form",
+      "caminho": "audios/efeitos/tabuleiro/boss-form.wav",
+      "nome_original": "038_ë_ê_ì_ì_œ_íš_ë_ì_ì_œ_í_í_ë_ìœ_ë_œ_ì_í_ë_ë_Œ_4_a_v1_kbzqvg.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1788623813/038_%C3%AB_%C3%AA_%C3%AC_%C3%AC_%C5%93_%C3%AD%C5%A1_%C3%AB_%C3%AC_%C3%AC_%C5%93_%C3%AD_%C3%AD_%C3%AB_%C3%AC%C5%93_%C3%AB_%C5%93_%C3%AC_%C3%AD_%C3%AB_%C3%AB_%C5%92_4_a_v1_kbzqvg.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-esticar",
+      "caminho": "audios/efeitos/tabuleiro/esticar.wav",
+      "nome_original": "006_MainUI_Cancle_a_v1_m2qsit.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787433143/006_MainUI_Cancle_a_v1_m2qsit.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-marcar-inimigo",
+      "caminho": "audios/efeitos/tabuleiro/marcar-inimigo.wav",
+      "nome_original": "056_BattleUI_SelectUi_ResultSuccess_a_v1_eogymo.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1788623889/056_BattleUI_SelectUi_ResultSuccess_a_v1_eogymo.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-nao-pode-marcar",
+      "caminho": "audios/efeitos/tabuleiro/nao-pode-marcar.wav",
+      "nome_original": "UI_Reward_Click_b6pqxu.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1788625870/UI_Reward_Click_b6pqxu.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-new-chain-2",
+      "caminho": "audios/efeitos/tabuleiro/new-chain-2.wav",
+      "nome_original": "newChain_2_uqrefq.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787433738/newChain_2_uqrefq.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-new-chain-3",
+      "caminho": "audios/efeitos/tabuleiro/new-chain-3.wav",
+      "nome_original": "newChain_3_hymphs.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787433738/newChain_3_hymphs.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-new-chain-4",
+      "caminho": "audios/efeitos/tabuleiro/new-chain-4.wav",
+      "nome_original": "newChain_4_sfu4nc.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787433739/newChain_4_sfu4nc.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-new-chain-5",
+      "caminho": "audios/efeitos/tabuleiro/new-chain-5.wav",
+      "nome_original": "newChain_5_ngus2u.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787434109/newChain_5_ngus2u.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-quebra-linha",
+      "caminho": "audios/efeitos/tabuleiro/quebra-linha.wav",
+      "nome_original": "gatcha_makePortal_tzl66c.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1788623970/gatcha_makePortal_tzl66c.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "audios-efeitos-tabuleiro-tap-click",
+      "caminho": "audios/efeitos/tabuleiro/tap-click.wav",
+      "nome_original": "TapClick_qxdaqs.wav",
+      "tipo": "audio",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/video/upload/v1787433605/TapClick_qxdaqs.wav",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-broken",
+      "caminho": "combate/clash-coin/broken.png",
+      "nome_original": "BROKEN_COIN_m61gdw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779126406/BROKEN_COIN_m61gdw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-cara",
+      "caminho": "combate/clash-coin/cara.png",
+      "nome_original": "CAT_COIN_yeahqv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779126406/CAT_COIN_yeahqv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-contador-i",
+      "caminho": "combate/clash-coin/contador/i.png",
+      "nome_original": "I_f2kcms.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779129683/I_f2kcms.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-contador-ii",
+      "caminho": "combate/clash-coin/contador/ii.png",
+      "nome_original": "II_oafkn4.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779129683/II_oafkn4.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-contador-iii",
+      "caminho": "combate/clash-coin/contador/iii.png",
+      "nome_original": "III_ts6axr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779129684/III_ts6axr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-contador-iv",
+      "caminho": "combate/clash-coin/contador/iv.png",
+      "nome_original": "IV_gkmkfa.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779129683/IV_gkmkfa.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-contador-v",
+      "caminho": "combate/clash-coin/contador/v.png",
+      "nome_original": "V_mvv42g.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779129684/V_mvv42g.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-coroa",
+      "caminho": "combate/clash-coin/coroa.png",
+      "nome_original": "CROWN_COIN_yms4i2.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779126406/CROWN_COIN_yms4i2.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-clash-coin-golden",
+      "caminho": "combate/clash-coin/golden.png",
+      "nome_original": "GOLDEN_COIN_wnrkol.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779126407/GOLDEN_COIN_wnrkol.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-dados-d12",
+      "caminho": "combate/dados/d12.png",
+      "nome_original": "D12_yxwhxd.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771713313/D12_yxwhxd.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-dados-d20",
+      "caminho": "combate/dados/d20.png",
+      "nome_original": "D20_tc5x2b.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771713313/D20_tc5x2b.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-dados-d4",
+      "caminho": "combate/dados/d4.png",
+      "nome_original": "D4_e1duxv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771713314/D4_e1duxv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-dados-d6",
+      "caminho": "combate/dados/d6.png",
+      "nome_original": "D6_b2tinm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771713313/D6_b2tinm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-dados-dados-fundo",
+      "caminho": "combate/dados/dados-fundo.png",
+      "nome_original": "GO_blpyfg_kzatcw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785627060/GO_blpyfg_kzatcw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-afundado",
+      "caminho": "combate/efeitos/afundado.png",
+      "nome_original": "AFUNDADO_ftdy5k.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394321/AFUNDADO_ftdy5k.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-cura-grupo",
+      "caminho": "combate/efeitos/aumento-cura-grupo.png",
+      "nome_original": "AUMENTOCURAGRUPO_sebmsd.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/AUMENTOCURAGRUPO_sebmsd.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-dano-contundente",
+      "caminho": "combate/efeitos/aumento-de-dano-contundente.png",
+      "nome_original": "AUMENTODANOCONTUNDENTE_dge3wr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659081/AUMENTODANOCONTUNDENTE_dge3wr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-dano-cortante",
+      "caminho": "combate/efeitos/aumento-de-dano-cortante.png",
+      "nome_original": "AUMENTODANOCORTANTE_jh42dj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659081/AUMENTODANOCORTANTE_jh42dj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-dano-perfurante",
+      "caminho": "combate/efeitos/aumento-de-dano-perfurante.png",
+      "nome_original": "AUMENTODANOPERFURANTE_wrlcif.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659082/AUMENTODANOPERFURANTE_wrlcif.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-dano",
+      "caminho": "combate/efeitos/aumento-de-dano.png",
+      "nome_original": "AUMENTODEDANO_e2wh4c.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/AUMENTODEDANO_e2wh4c.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-moeda",
+      "caminho": "combate/efeitos/aumento-de-moeda.png",
+      "nome_original": "AUMENTODEMOEDA_brxips.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/AUMENTODEMOEDA_brxips.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-de-vida",
+      "caminho": "combate/efeitos/aumento-de-vida.png",
+      "nome_original": "AUMENTO_DE_VIDA_ibvdu5.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790395511/AUMENTO_DE_VIDA_ibvdu5.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-aumento-escudo-grupo",
+      "caminho": "combate/efeitos/aumento-escudo-grupo.png",
+      "nome_original": "AUMENTOESCUDOGRUPO_fsimme.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659082/AUMENTOESCUDOGRUPO_fsimme.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-buff",
+      "caminho": "combate/efeitos/buff.png",
+      "nome_original": "BUFF_oov4li.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/BUFF_oov4li.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-cobranca",
+      "caminho": "combate/efeitos/cobranca.png",
+      "nome_original": "COBRANÇA_alwjva.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/COBRAN%C3%87A_alwjva.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-congelamento",
+      "caminho": "combate/efeitos/congelamento.png",
+      "nome_original": "CONGELAMENTO_m5ohco.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659082/CONGELAMENTO_m5ohco.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-envenenamento",
+      "caminho": "combate/efeitos/envenenamento.png",
+      "nome_original": "ENVENENAMENTO_hywoai.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659081/ENVENENAMENTO_hywoai.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-escudo",
+      "caminho": "combate/efeitos/escudo.png",
+      "nome_original": "ESCUDO_eyehlf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/ESCUDO_eyehlf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-espectro",
+      "caminho": "combate/efeitos/espectro.png",
+      "nome_original": "ESPECTRO_jl8sk7.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791414625/ESPECTRO_jl8sk7.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-inconsciente",
+      "caminho": "combate/efeitos/inconsciente.png",
+      "nome_original": "INCONSCIENTE_px9pv3.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791659082/INCONSCIENTE_px9pv3.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-movimentacao",
+      "caminho": "combate/efeitos/movimentacao.png",
+      "nome_original": "MOVIMENTAÇÃO_bz38um.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791670194/MOVIMENTA%C3%87%C3%83O_bz38um.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-nerf",
+      "caminho": "combate/efeitos/nerf.png",
+      "nome_original": "NERF_dkfklf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/NERF_dkfklf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-perca-de-moeda",
+      "caminho": "combate/efeitos/perca-de-moeda.png",
+      "nome_original": "PERCADEMOEDA_wzvpe1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047508/PERCADEMOEDA_wzvpe1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-poise",
+      "caminho": "combate/efeitos/poise.png",
+      "nome_original": "POISE_lwlgcg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/POISE_lwlgcg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-potencializar",
+      "caminho": "combate/efeitos/potencializar.png",
+      "nome_original": "POTENCIALIZAR_mx4my8.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047509/POTENCIALIZAR_mx4my8.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-queimadura",
+      "caminho": "combate/efeitos/queimadura.png",
+      "nome_original": "QUEIMADURA_uajhcg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/QUEIMADURA_uajhcg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-reforco-elementos",
+      "caminho": "combate/efeitos/reforco-elementos.png",
+      "nome_original": "REFORÇOELEMENTOS_ourupj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791047509/REFOR%C3%87OELEMENTOS_ourupj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-ruptura",
+      "caminho": "combate/efeitos/ruptura.png",
+      "nome_original": "RUPTURA_l50ezi.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/RUPTURA_l50ezi.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-sangramento",
+      "caminho": "combate/efeitos/sangramento.png",
+      "nome_original": "SANGRAMENTO_cd072k.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/SANGRAMENTO_cd072k.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-sanidade",
+      "caminho": "combate/efeitos/sanidade.png",
+      "nome_original": "SANIDADE_kbtpsd.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394802/SANIDADE_kbtpsd.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-tremor",
+      "caminho": "combate/efeitos/tremor.png",
+      "nome_original": "TREMOR_bcxeyv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790394322/TREMOR_bcxeyv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-uniforme",
+      "caminho": "combate/efeitos/uniforme.png",
+      "nome_original": "UNIFORME_spad6v.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791414626/UNIFORME_spad6v.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-efeitos-utilitario",
+      "caminho": "combate/efeitos/utilitario.png",
+      "nome_original": "UTILITARIO_sfesny.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791670194/UTILITARIO_sfesny.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-moedas-arc-coin",
+      "caminho": "combate/moedas/arc-coin.png",
+      "nome_original": "ARC_COIN_aaie1n.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771283533/ARC_COIN_aaie1n.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-moedas-coin-preset",
+      "caminho": "combate/moedas/coin-preset.png",
+      "nome_original": "COIN_PRESET_lflfdg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771187681/COIN_PRESET_lflfdg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-resultados-critico",
+      "caminho": "combate/resultados/critico.png",
+      "nome_original": "critical_rkgalq.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771198556/critical_rkgalq.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-resultados-evade",
+      "caminho": "combate/resultados/evade.png",
+      "nome_original": "EVADE_cyer2y.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777434728/EVADE_cyer2y.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-resultados-sem",
+      "caminho": "combate/resultados/sem.png",
+      "nome_original": "Sem_Habilidades_rvcdtf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771284409/Sem_Habilidades_rvcdtf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-tipos-de-dano-contundente",
+      "caminho": "combate/tipos-de-dano/contundente.png",
+      "nome_original": "CONTUNDENTE_dap4e9.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771283995/CONTUNDENTE_dap4e9.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-tipos-de-dano-corte",
+      "caminho": "combate/tipos-de-dano/corte.png",
+      "nome_original": "CORTE_y4pef3.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771283995/CORTE_y4pef3.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-tipos-de-dano-perfuracao",
+      "caminho": "combate/tipos-de-dano/perfuracao.png",
+      "nome_original": "PERFURAÇÃO_fhboaf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771283995/PERFURA%C3%87%C3%83O_fhboaf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "combate-tipos-de-dano-shield-icon",
+      "caminho": "combate/tipos-de-dano/shield-icon.png",
+      "nome_original": "DEFESA_ifbhhf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771283995/DEFESA_ifbhhf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-anotacoes-papel",
+      "caminho": "interface/anotacoes/papel.png",
+      "nome_original": "paper_onxvf1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771723294/paper_onxvf1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-btn-generic",
+      "caminho": "interface/botoes/btn-generic.png",
+      "nome_original": "button_h8mmil.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785627876/button_h8mmil.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-btn-minus",
+      "caminho": "interface/botoes/btn-minus.png",
+      "nome_original": "-_aakstm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785203915/-_aakstm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-btn-plus",
+      "caminho": "interface/botoes/btn-plus.png",
+      "nome_original": "ic43yobdxkllxmvtwydm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785203915/ic43yobdxkllxmvtwydm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-btn-recall",
+      "caminho": "interface/botoes/btn-recall.png",
+      "nome_original": "RECALL_fyykbt.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785627672/RECALL_fyykbt.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-fechar",
+      "caminho": "interface/botoes/fechar.png",
+      "nome_original": "FECHAR_SQUARE_l1ohes.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790192030/FECHAR_SQUARE_l1ohes.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-header-icon",
+      "caminho": "interface/botoes/header-icon.webp",
+      "nome_original": "120px-Skill_Reuse_v3hris.webp",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1788567625/120px-Skill_Reuse_v3hris.webp",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-page-btn-1",
+      "caminho": "interface/botoes/page-btn-1.png",
+      "nome_original": "1_SQUARE_lfmpej.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790192163/1_SQUARE_lfmpej.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-page-btn-2",
+      "caminho": "interface/botoes/page-btn-2.png",
+      "nome_original": "2_SQUARE_cfcwqo.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790192164/2_SQUARE_cfcwqo.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-botoes-search-icon",
+      "caminho": "interface/botoes/search-icon.png",
+      "nome_original": "LUPA_ewwar9.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785616795/LUPA_ewwar9.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-0",
+      "caminho": "interface/digitos/0.png",
+      "nome_original": "0_vogiqz.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771196582/0_vogiqz.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-1",
+      "caminho": "interface/digitos/1.png",
+      "nome_original": "1_iiclkl.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324457/1_iiclkl.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-2",
+      "caminho": "interface/digitos/2.png",
+      "nome_original": "2_u3o2hx.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324457/2_u3o2hx.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-3",
+      "caminho": "interface/digitos/3.png",
+      "nome_original": "3_auhlmj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324457/3_auhlmj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-4",
+      "caminho": "interface/digitos/4.png",
+      "nome_original": "4_ybgit2.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/4_ybgit2.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-5",
+      "caminho": "interface/digitos/5.png",
+      "nome_original": "5_bywz8n.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/5_bywz8n.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-6",
+      "caminho": "interface/digitos/6.png",
+      "nome_original": "6_zj6dx8.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/6_zj6dx8.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-7",
+      "caminho": "interface/digitos/7.png",
+      "nome_original": "7_mvrc0k.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/7_mvrc0k.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-8",
+      "caminho": "interface/digitos/8.png",
+      "nome_original": "8_f1o3ty.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/8_f1o3ty.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-9",
+      "caminho": "interface/digitos/9.png",
+      "nome_original": "9_iegiyz.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324458/9_iegiyz.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-digitos-x",
+      "caminho": "interface/digitos/x.png",
+      "nome_original": "X_ep6rp9.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1769324457/X_ep6rp9.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-ganchos-gancho-direita",
+      "caminho": "interface/ganchos/gancho-direita.png",
+      "nome_original": "RIGHT_gmxwsf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791753540/RIGHT_gmxwsf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-ganchos-gancho-esquerda",
+      "caminho": "interface/ganchos/gancho-esquerda.png",
+      "nome_original": "LEFT_hvakst.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791753534/LEFT_hvakst.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-lifebar-barras",
+      "caminho": "interface/lifebar/barras.png",
+      "nome_original": "barras_v1u6n3.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1771182670/barras_v1u6n3.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-lunacy-lunacy-icone",
+      "caminho": "interface/lunacy/lunacy-icone.png",
+      "nome_original": "Lunacy_qoydc4.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777952200/Lunacy_qoydc4.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-lunacy-lunacy-painel",
+      "caminho": "interface/lunacy/lunacy-painel.png",
+      "nome_original": "spl_qqfjfo.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777951805/spl_qqfjfo.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-niveis-i",
+      "caminho": "interface/niveis/i.png",
+      "nome_original": "I_qaxr89.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1786837269/I_qaxr89.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-niveis-ii",
+      "caminho": "interface/niveis/ii.png",
+      "nome_original": "II_r5o7k5.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1786837269/II_r5o7k5.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-niveis-iii",
+      "caminho": "interface/niveis/iii.png",
+      "nome_original": "III_eayt3n.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1786837269/III_eayt3n.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-niveis-iv",
+      "caminho": "interface/niveis/iv.png",
+      "nome_original": "IV_nyd2cj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1786837269/IV_nyd2cj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-paineis-card-bg",
+      "caminho": "interface/paineis/card-bg.png",
+      "nome_original": "Card_xqhab2.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791046168/Card_xqhab2.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-paineis-confirm-dialog-bg",
+      "caminho": "interface/paineis/confirm-dialog-bg.png",
+      "nome_original": "table_zbumkx.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791048166/table_zbumkx.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-paineis-main-bg",
+      "caminho": "interface/paineis/main-bg.png",
+      "nome_original": "MainUI_Glossary_2_ka7est_vwrkgq_jrxi4w_u10ks8.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791749484/MainUI_Glossary_2_ka7est_vwrkgq_jrxi4w_u10ks8.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-paineis-skill-badge-bg",
+      "caminho": "interface/paineis/skill-badge-bg.png",
+      "nome_original": "habcard_ieltvl.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791068175/habcard_ieltvl.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "interface-paineis-tv-bg",
+      "caminho": "interface/paineis/tv-bg.png",
+      "nome_original": "Background_TV_mode_mnblbs.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1773891563/Background_TV_mode_mnblbs.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-arrested-hymn",
+      "caminho": "itens/arrested-hymn.png",
+      "nome_original": "Arrested_Hymn_zwzdww.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203564/Arrested_Hymn_zwzdww.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-black-ledger",
+      "caminho": "itens/black-ledger.png",
+      "nome_original": "Black_Ledger_yz9fac.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203566/Black_Ledger_yz9fac.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-bloodflame-sword",
+      "caminho": "itens/bloodflame-sword.png",
+      "nome_original": "Bloodflame_Sword_xkap8d.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203566/Bloodflame_Sword_xkap8d.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-bloodsevering-blade",
+      "caminho": "itens/bloodsevering-blade.png",
+      "nome_original": "Bloodsevering_Blade_ovmunf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203567/Bloodsevering_Blade_ovmunf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-blue-zippo-lighter",
+      "caminho": "itens/blue-zippo-lighter.png",
+      "nome_original": "Blue_Zippo_Lighter_smnlpp.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203567/Blue_Zippo_Lighter_smnlpp.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-bone-stake",
+      "caminho": "itens/bone-stake.png",
+      "nome_original": "Bone_Stake_l9hbol.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203567/Bone_Stake_l9hbol.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-broken-compass",
+      "caminho": "itens/broken-compass.png",
+      "nome_original": "Broken_Compass_vahzik.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203568/Broken_Compass_vahzik.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-broken-greatsword",
+      "caminho": "itens/broken-greatsword.png",
+      "nome_original": "Broken_Greatsword_wrxter.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203569/Broken_Greatsword_wrxter.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-broken-revolver",
+      "caminho": "itens/broken-revolver.png",
+      "nome_original": "Broken_Revolver_xthjgm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203569/Broken_Revolver_xthjgm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-butler-style-binding-arts",
+      "caminho": "itens/butler-style-binding-arts.png",
+      "nome_original": "Butler_Style_Binding_Arts_qciq4m.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203569/Butler_Style_Binding_Arts_qciq4m.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-charge-type-gloves",
+      "caminho": "itens/charge-type-gloves.png",
+      "nome_original": "Charge-type_Gloves_r3jfiz.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203571/Charge-type_Gloves_r3jfiz.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-clasped-sculpture",
+      "caminho": "itens/clasped-sculpture.png",
+      "nome_original": "Clasped_Sculpture_wsceor.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203572/Clasped_Sculpture_wsceor.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-classical-design-letter-opener",
+      "caminho": "itens/classical-design-letter-opener.png",
+      "nome_original": "Classical-design_Letter_Opener_m9dplg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203572/Classical-design_Letter_Opener_m9dplg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-coin",
+      "caminho": "itens/coin.png",
+      "nome_original": "Coin_r7txlb.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203573/Coin_r7txlb.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-combustion-gloves",
+      "caminho": "itens/combustion-gloves.png",
+      "nome_original": "Combustion_Gloves_qhloea.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203573/Combustion_Gloves_qhloea.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-coupled-oscillation",
+      "caminho": "itens/coupled-oscillation.png",
+      "nome_original": "Coupled_Oscillation_jajtb3.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203574/Coupled_Oscillation_jajtb3.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-cqc-manual",
+      "caminho": "itens/cqc-manual.png",
+      "nome_original": "CQC_Manual_o4idpn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203574/CQC_Manual_o4idpn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-devotion",
+      "caminho": "itens/devotion.png",
+      "nome_original": "Devotion_m3nsdh.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203577/Devotion_m3nsdh.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-devouring-cube",
+      "caminho": "itens/devouring-cube.png",
+      "nome_original": "Devouring_Cube_ibkvcg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203578/Devouring_Cube_ibkvcg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-dueling-manual-book-3",
+      "caminho": "itens/dueling-manual-book-3.png",
+      "nome_original": "Dueling_Manual_Book_3_jkl7sw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203579/Dueling_Manual_Book_3_jkl7sw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-employee-card",
+      "caminho": "itens/employee-card.png",
+      "nome_original": "Employee_Card_wgwvi5.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203581/Employee_Card_wgwvi5.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-endless-hunger",
+      "caminho": "itens/endless-hunger.png",
+      "nome_original": "Endless_Hunger_eolhgg.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203581/Endless_Hunger_eolhgg.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-endorphin-kit",
+      "caminho": "itens/endorphin-kit.png",
+      "nome_original": "Endorphin_Kit_slud7w.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203581/Endorphin_Kit_slud7w.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-enhancer-mk-4",
+      "caminho": "itens/enhancer-mk-4.png",
+      "nome_original": "Enhancer_Mk.4_xfw00l.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203581/Enhancer_Mk.4_xfw00l.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-enrapturing-trance",
+      "caminho": "itens/enrapturing-trance.png",
+      "nome_original": "Enrapturing_Trance_lkfbx3.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203581/Enrapturing_Trance_lkfbx3.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-entanglement-override-sequencer",
+      "caminho": "itens/entanglement-override-sequencer.png",
+      "nome_original": "Entanglement_Override_Sequencer_ecor2g.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203582/Entanglement_Override_Sequencer_ecor2g.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-equalizer",
+      "caminho": "itens/equalizer.png",
+      "nome_original": "Equalizer_fklwvn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203582/Equalizer_fklwvn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-filial-love",
+      "caminho": "itens/filial-love.png",
+      "nome_original": "Filial_Love_oxtiut.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203584/Filial_Love_oxtiut.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-first-aid-kit",
+      "caminho": "itens/first-aid-kit.png",
+      "nome_original": "First-aid_Kit_xvcpmo.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203585/First-aid_Kit_xvcpmo.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-for-the-capo",
+      "caminho": "itens/for-the-capo.png",
+      "nome_original": "For_the_Capo_lntfl1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203586/For_the_Capo_lntfl1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-fractured-blade",
+      "caminho": "itens/fractured-blade.png",
+      "nome_original": "Fractured_Blade_tutyst.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203586/Fractured_Blade_tutyst.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-gathering-skulls",
+      "caminho": "itens/gathering-skulls.png",
+      "nome_original": "Gathering_Skulls_nd8aug.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203588/Gathering_Skulls_nd8aug.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-glyph-of-glass-shards",
+      "caminho": "itens/glyph-of-glass-shards.png",
+      "nome_original": "Glyph_of_Glass_Shards_fkjaeh.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203589/Glyph_of_Glass_Shards_fkjaeh.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-golden-urn",
+      "caminho": "itens/golden-urn.png",
+      "nome_original": "Golden_Urn_ulnpmr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203589/Golden_Urn_ulnpmr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-hardwood-liquor-cup",
+      "caminho": "itens/hardwood-liquor-cup.png",
+      "nome_original": "Hardwood_Liquor_Cup_sls50a.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203591/Hardwood_Liquor_Cup_sls50a.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-hot-n-juicy-drumstick",
+      "caminho": "itens/hot-n-juicy-drumstick.png",
+      "nome_original": "Hot_n_Juicy_Drumstick_kdgjrs.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203594/Hot_n_Juicy_Drumstick_kdgjrs.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-imposed-weight",
+      "caminho": "itens/imposed-weight.png",
+      "nome_original": "Imposed_Weight_yuxe7f.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203596/Imposed_Weight_yuxe7f.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-kkomi-s-mini-gift",
+      "caminho": "itens/kkomi-s-mini-gift.png",
+      "nome_original": "Kkomi_s_Mini-Gift_k09e3q.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203597/Kkomi_s_Mini-Gift_k09e3q.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-layered-bandages",
+      "caminho": "itens/layered-bandages.png",
+      "nome_original": "Layered_Bandages_vtmfmu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203598/Layered_Bandages_vtmfmu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-lightening-axe",
+      "caminho": "itens/lightening-axe.png",
+      "nome_original": "Lightening_Axe_m7ka88.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203598/Lightening_Axe_m7ka88.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-lowest-star",
+      "caminho": "itens/lowest-star.png",
+      "nome_original": "Lowest_Star_f1jxh7.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203599/Lowest_Star_f1jxh7.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-mental-corruption-boosting-gas",
+      "caminho": "itens/mental-corruption-boosting-gas.png",
+      "nome_original": "Mental_Corruption_Boosting_Gas_vi0nj1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203601/Mental_Corruption_Boosting_Gas_vi0nj1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-nagel",
+      "caminho": "itens/nagel.png",
+      "nome_original": "Nagel_jy8mg0.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203604/Nagel_jy8mg0.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-nightvision-goggles",
+      "caminho": "itens/nightvision-goggles.png",
+      "nome_original": "Nightvision_Goggles_chnai9.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203605/Nightvision_Goggles_chnai9.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-oil-gunked-spanner",
+      "caminho": "itens/oil-gunked-spanner.png",
+      "nome_original": "Oil-gunked_Spanner_kvrrfz.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203606/Oil-gunked_Spanner_kvrrfz.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-old-warehouse-s-key",
+      "caminho": "itens/old-warehouse-s-key.png",
+      "nome_original": "Old_Warehouse_s_Key_jie90m.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203606/Old_Warehouse_s_Key_jie90m.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-painkiller",
+      "caminho": "itens/painkiller.png",
+      "nome_original": "Painkiller_ds0lxu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203608/Painkiller_ds0lxu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-patrolling-flashlight",
+      "caminho": "itens/patrolling-flashlight.png",
+      "nome_original": "Patrolling_Flashlight_kegafv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203608/Patrolling_Flashlight_kegafv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-phlebotomy-pack",
+      "caminho": "itens/phlebotomy-pack.png",
+      "nome_original": "Phlebotomy_Pack_a42x9i.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203609/Phlebotomy_Pack_a42x9i.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-pinpoint-logic-circuit",
+      "caminho": "itens/pinpoint-logic-circuit.png",
+      "nome_original": "Pinpoint_Logic_Circuit_ckdwa1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203611/Pinpoint_Logic_Circuit_ckdwa1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-portable-battery-socket",
+      "caminho": "itens/portable-battery-socket.png",
+      "nome_original": "Portable_Battery_Socket_whchf8.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203613/Portable_Battery_Socket_whchf8.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-pre-order-discount",
+      "caminho": "itens/pre-order-discount.png",
+      "nome_original": "Pre-order_Discount_haixrc.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203613/Pre-order_Discount_haixrc.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-prestige-card",
+      "caminho": "itens/prestige-card.png",
+      "nome_original": "Prestige_Card_vc10xq.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203614/Prestige_Card_vc10xq.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-ragged-umbrella",
+      "caminho": "itens/ragged-umbrella.png",
+      "nome_original": "Ragged_Umbrella_dajdgn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203615/Ragged_Umbrella_dajdgn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-re-ignition-plug",
+      "caminho": "itens/re-ignition-plug.png",
+      "nome_original": "Re-ignition_Plug_w66nyn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203617/Re-ignition_Plug_w66nyn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-red-order",
+      "caminho": "itens/red-order.png",
+      "nome_original": "Red_Order_tfflft.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203616/Red_Order_tfflft.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-regular-operational-gear",
+      "caminho": "itens/regular-operational-gear.png",
+      "nome_original": "Regular_Operational_Gear_comes1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203617/Regular_Operational_Gear_comes1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-reverberation",
+      "caminho": "itens/reverberation.png",
+      "nome_original": "Reverberation_ushewj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203618/Reverberation_ushewj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-rusted-cutting-knife",
+      "caminho": "itens/rusted-cutting-knife.png",
+      "nome_original": "Rusted_Cutting_Knife_ndh2gp.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203620/Rusted_Cutting_Knife_ndh2gp.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-rusted-muzzle",
+      "caminho": "itens/rusted-muzzle.png",
+      "nome_original": "Rusted_Muzzle_duqrtr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203620/Rusted_Muzzle_duqrtr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-sad-plushie",
+      "caminho": "itens/sad-plushie.png",
+      "nome_original": "Sad_Plushie_ihiazi.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203621/Sad_Plushie_ihiazi.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-sea-terror-notes",
+      "caminho": "itens/sea-terror-notes.png",
+      "nome_original": "Sea_Terror_Notes_vqtnou.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203621/Sea_Terror_Notes_vqtnou.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-severed-snake-head",
+      "caminho": "itens/severed-snake-head.png",
+      "nome_original": "Severed_Snake_Head_elgzgc.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203622/Severed_Snake_Head_elgzgc.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-short-cane-sword",
+      "caminho": "itens/short-cane-sword.png",
+      "nome_original": "Short_Cane_Sword_tt0lsk.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203624/Short_Cane_Sword_tt0lsk.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-snuffed-candlestick",
+      "caminho": "itens/snuffed-candlestick.png",
+      "nome_original": "Snuffed_Candlestick_gecwsu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203625/Snuffed_Candlestick_gecwsu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-snuffed-lantern",
+      "caminho": "itens/snuffed-lantern.png",
+      "nome_original": "Snuffed_Lantern_ntdz0z.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203626/Snuffed_Lantern_ntdz0z.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-spiked-combat-boots",
+      "caminho": "itens/spiked-combat-boots.png",
+      "nome_original": "Spiked_Combat_Boots_zd9fky.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203627/Spiked_Combat_Boots_zd9fky.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-sticky-resin",
+      "caminho": "itens/sticky-resin.png",
+      "nome_original": "Sticky_Resin_ssurlt.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203628/Sticky_Resin_ssurlt.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-stone-tomb",
+      "caminho": "itens/stone-tomb.png",
+      "nome_original": "Stone_Tomb_mjynmy.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203628/Stone_Tomb_mjynmy.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-swishing-fuel-tank",
+      "caminho": "itens/swishing-fuel-tank.png",
+      "nome_original": "Swishing_Fuel_Tank_wgtzgh.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203630/Swishing_Fuel_Tank_wgtzgh.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-tailor-s-scissors",
+      "caminho": "itens/tailor-s-scissors.png",
+      "nome_original": "Tailor_s_Scissors_hdhyot.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203631/Tailor_s_Scissors_hdhyot.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-token-of-victory",
+      "caminho": "itens/token-of-victory.png",
+      "nome_original": "Token_of_Victory_l0gnzm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203634/Token_of_Victory_l0gnzm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-tomorrow-s-fortune",
+      "caminho": "itens/tomorrow-s-fortune.png",
+      "nome_original": "Tomorrow_s_Fortune_grv1bm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203635/Tomorrow_s_Fortune_grv1bm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-topfhelm",
+      "caminho": "itens/topfhelm.png",
+      "nome_original": "Topfhelm_lkdw59.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203635/Topfhelm_lkdw59.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-town-protecting-harpoon",
+      "caminho": "itens/town-protecting-harpoon.png",
+      "nome_original": "Town-protecting_Harpoon_jxom98.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203635/Town-protecting_Harpoon_jxom98.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-twinkling-scrap",
+      "caminho": "itens/twinkling-scrap.png",
+      "nome_original": "Twinkling_Scrap_p0hggl.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203637/Twinkling_Scrap_p0hggl.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-unbending",
+      "caminho": "itens/unbending.png",
+      "nome_original": "Unbending_rglak0.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203638/Unbending_rglak0.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-unbreakable-knot",
+      "caminho": "itens/unbreakable-knot.png",
+      "nome_original": "Unbreakable_Knot_josnso.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203638/Unbreakable_Knot_josnso.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-venomous-skin",
+      "caminho": "itens/venomous-skin.png",
+      "nome_original": "Venomous_Skin_vwbkvv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203639/Venomous_Skin_vwbkvv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-virtue-kadrax",
+      "caminho": "itens/virtue-kadrax.png",
+      "nome_original": "Virtue_-_Kadrax_fuhc7f.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203639/Virtue_-_Kadrax_fuhc7f.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-virtue-kryphos",
+      "caminho": "itens/virtue-kryphos.png",
+      "nome_original": "Virtue_-_Kryphos_fhvrgp.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203639/Virtue_-_Kryphos_fhvrgp.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-virtue-sylveris",
+      "caminho": "itens/virtue-sylveris.png",
+      "nome_original": "Virtue_-_Sylveris_pi8opj.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203639/Virtue_-_Sylveris_pi8opj.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-voodoo-doll",
+      "caminho": "itens/voodoo-doll.png",
+      "nome_original": "Voodoo_Doll_jqbpjv.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203639/Voodoo_Doll_jqbpjv.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-voracious-hammer",
+      "caminho": "itens/voracious-hammer.png",
+      "nome_original": "Voracious_Hammer_o0kmvw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203640/Voracious_Hammer_o0kmvw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-watchful-eye",
+      "caminho": "itens/watchful-eye.png",
+      "nome_original": "Watchful_Eye_xnzq0i.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203640/Watchful_Eye_xnzq0i.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wb-flask",
+      "caminho": "itens/wb-flask.png",
+      "nome_original": "WB_Flask_ccsqde.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203641/WB_Flask_ccsqde.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wealth",
+      "caminho": "itens/wealth.png",
+      "nome_original": "Wealth_xecdak.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203641/Wealth_xecdak.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wholeness",
+      "caminho": "itens/wholeness.png",
+      "nome_original": "Wholeness_cy2tga.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203641/Wholeness_cy2tga.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wobbling-keg",
+      "caminho": "itens/wobbling-keg.png",
+      "nome_original": "Wobbling_Keg_kapftw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203641/Wobbling_Keg_kapftw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-worn-hilt",
+      "caminho": "itens/worn-hilt.png",
+      "nome_original": "Worn_Hilt_wbtazu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203642/Worn_Hilt_wbtazu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wound-clerid",
+      "caminho": "itens/wound-clerid.png",
+      "nome_original": "Wound_Clerid_kb5fa1.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203642/Wound_Clerid_kb5fa1.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "itens-wrist-guards",
+      "caminho": "itens/wrist-guards.png",
+      "nome_original": "Wrist_Guards_bgdu6s.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1790203642/Wrist_Guards_bgdu6s.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-envy",
+      "caminho": "pecados/painel/envy.png",
+      "nome_original": "ENVY_zxnhln.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1775342178/ENVY_zxnhln.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-gloom",
+      "caminho": "pecados/painel/gloom.png",
+      "nome_original": "GLOOM_qeapbr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1775342159/GLOOM_qeapbr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-gluttony",
+      "caminho": "pecados/painel/gluttony.png",
+      "nome_original": "SLOTH_ifspym.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779144173/SLOTH_ifspym.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-lust",
+      "caminho": "pecados/painel/lust.png",
+      "nome_original": "LUST_aove43.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1775342159/LUST_aove43.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-pride",
+      "caminho": "pecados/painel/pride.png",
+      "nome_original": "PRIDE_eozveb.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1775342159/PRIDE_eozveb.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-sloth",
+      "caminho": "pecados/painel/sloth.png",
+      "nome_original": "GLUTTONY_swglta.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1779144174/GLUTTONY_swglta.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-painel-wrath",
+      "caminho": "pecados/painel/wrath.png",
+      "nome_original": "WRATH_slowtn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1775342160/WRATH_slowtn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-envy",
+      "caminho": "pecados/tabela/envy.png",
+      "nome_original": "Envy_-_Inveja_jsflfu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139526/Envy_-_Inveja_jsflfu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-gloom",
+      "caminho": "pecados/tabela/gloom.png",
+      "nome_original": "Gloom_-_Melancolia_ej0fsx.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139526/Gloom_-_Melancolia_ej0fsx.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-gluttony",
+      "caminho": "pecados/tabela/gluttony.png",
+      "nome_original": "Sloth_-_Preguiça_am0rbe.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139527/Sloth_-_Pregui%C3%A7a_am0rbe.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-lust",
+      "caminho": "pecados/tabela/lust.png",
+      "nome_original": "Lust_-_Luxúria_pqntub.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139526/Lust_-_Lux%C3%BAria_pqntub.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-pride",
+      "caminho": "pecados/tabela/pride.png",
+      "nome_original": "Pride_-_Orgulho_d0lxjf.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139526/Pride_-_Orgulho_d0lxjf.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-sloth",
+      "caminho": "pecados/tabela/sloth.png",
+      "nome_original": "Gluttony_-_Gula_s9fivx.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139527/Gluttony_-_Gula_s9fivx.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "pecados-tabela-wrath",
+      "caminho": "pecados/tabela/wrath.png",
+      "nome_original": "Wrath_-_Fúria_g0ijnz.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1767139526/Wrath_-_F%C3%BAria_g0ijnz.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-armas-0",
+      "caminho": "personagens/kaio-thauan/armas/0.png",
+      "nome_original": "0_cgy7vh.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777433597/0_cgy7vh.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-armas-lmb1",
+      "caminho": "personagens/kaio-thauan/armas/lmb1.png",
+      "nome_original": "LMB1_g9us9n.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777424983/LMB1_g9us9n.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-armas-lmb2",
+      "caminho": "personagens/kaio-thauan/armas/lmb2.png",
+      "nome_original": "LMB2_aacvzm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1777424983/LMB2_aacvzm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-dossie-68-belial-seal",
+      "caminho": "personagens/kaio-thauan/dossie/68-belial-seal.png",
+      "nome_original": "68-Belial_seal_e9g4sq.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791413582/68-Belial_seal_e9g4sq.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-dossie-kaio-tst",
+      "caminho": "personagens/kaio-thauan/dossie/kaio-tst.png",
+      "nome_original": "KAIO_TST_xrkkzr.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791755353/KAIO_TST_xrkkzr.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-identidades-kaio-bar",
+      "caminho": "personagens/kaio-thauan/identidades/kaio-bar.png",
+      "nome_original": "KAIO_BAR_fr8hto.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791755775/KAIO_BAR_fr8hto.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-identidades-unnamed",
+      "caminho": "personagens/kaio-thauan/identidades/unnamed.png",
+      "nome_original": "unnamed_eoqtdp.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1793234681/unnamed_eoqtdp.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-itens-reliquia-do-grimmord",
+      "caminho": "personagens/kaio-thauan/itens/reliquia-do-grimmord.png",
+      "nome_original": "Relíquia_do_Grimmord_x2etid.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791684632/Rel%C3%ADquia_do_Grimmord_x2etid.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-itens-uniforme-dos-traidores",
+      "caminho": "personagens/kaio-thauan/itens/uniforme-dos-traidores.png",
+      "nome_original": "UNIFORME_DOS_TRAIDORES_nimaoo.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1791414827/UNIFORME_DOS_TRAIDORES_nimaoo.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-kaio-square",
+      "caminho": "personagens/kaio-thauan/kaio-square.png",
+      "nome_original": "KAIO_SQUARE_pipwvt.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1785646756/KAIO_SQUARE_pipwvt.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-reliquias-1",
+      "caminho": "personagens/kaio-thauan/reliquias/1.png",
+      "nome_original": "1_m1sgot.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1788036387/1_m1sgot.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-reliquias-2",
+      "caminho": "personagens/kaio-thauan/reliquias/2.png",
+      "nome_original": "2_vzuuwx.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1788036387/2_vzuuwx.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-reliquias-3",
+      "caminho": "personagens/kaio-thauan/reliquias/3.png",
+      "nome_original": "3_hn1ckn.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1788036387/3_hn1ckn.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "personagens-kaio-thauan-reliquias-4",
+      "caminho": "personagens/kaio-thauan/reliquias/4.png",
+      "nome_original": "4_cpcwtw.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1788036387/4_cpcwtw.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-aliados-chiharu-not-speaking",
+      "caminho": "tabuleiro/pecas-aliados/chiharu-not-speaking.png",
+      "nome_original": "CHIHARU_NOT_SPEAKING_d1lqcc.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1787418061/CHIHARU_NOT_SPEAKING_d1lqcc.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-aliados-edgar-not-speaking",
+      "caminho": "tabuleiro/pecas-aliados/edgar-not-speaking.png",
+      "nome_original": "EDGAR_NOT_SPEAKING_zndhes.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1787418061/EDGAR_NOT_SPEAKING_zndhes.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-aliados-edward-not-speaking",
+      "caminho": "tabuleiro/pecas-aliados/edward-not-speaking.png",
+      "nome_original": "EDWARD_NOT_SPEAKING_wwnkgm.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1787418062/EDWARD_NOT_SPEAKING_wwnkgm.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-aliados-kaio-thauan-not-speaking",
+      "caminho": "tabuleiro/pecas-aliados/kaio-thauan-not-speaking.png",
+      "nome_original": "KAIO_THAUAN_NOT_SPEAKING_trxcey.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1787418061/KAIO_THAUAN_NOT_SPEAKING_trxcey.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-aliados-kallias-not-speaking",
+      "caminho": "tabuleiro/pecas-aliados/kallias-not-speaking.png",
+      "nome_original": "KALLIAS_NOT_SPEAKING_dx8bfu.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1787418061/KALLIAS_NOT_SPEAKING_dx8bfu.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-cabeca",
+      "caminho": "tabuleiro/pecas-inimigos/cabeca.png",
+      "nome_original": "CABECA_g6hh8d.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131100/CABECA_g6hh8d.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-cauda",
+      "caminho": "tabuleiro/pecas-inimigos/cauda.png",
+      "nome_original": "CAUDA_x1osxs.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131101/CAUDA_x1osxs.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-mao-dir",
+      "caminho": "tabuleiro/pecas-inimigos/mao-dir.png",
+      "nome_original": "MAO_DIR_r85u0l.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131102/MAO_DIR_r85u0l.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-mao-esq",
+      "caminho": "tabuleiro/pecas-inimigos/mao-esq.png",
+      "nome_original": "MAO_ESQ_b9snu8.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131102/MAO_ESQ_b9snu8.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-pe",
+      "caminho": "tabuleiro/pecas-inimigos/pe.png",
+      "nome_original": "PE_x0skb9.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131104/PE_x0skb9.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-pecas-inimigos-tronco",
+      "caminho": "tabuleiro/pecas-inimigos/tronco.png",
+      "nome_original": "TRONCO_nse0im.png",
+      "tipo": "imagem",
+      "origem": "https://res.cloudinary.com/ddzhvrcai/image/upload/v1778131105/TRONCO_nse0im.png",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-mesa-grid",
+      "caminho": "tabuleiro/mesa/grid.webp",
+      "nome_original": "Grid.png",
+      "tipo": "imagem",
+      "origem": "Desktop/Claude/Grid.png (protótipo da cena MESA no OBS)",
+      "uso": [
+        "mesa"
+      ]
+    },
+    {
+      "id": "tabuleiro-mesa-fundo",
+      "caminho": "tabuleiro/mesa/fundo-mesa.webp",
+      "nome_original": "Background Mesa.png",
+      "tipo": "imagem",
+      "origem": "Desktop/Background Mesa.png (protótipo da cena MESA no OBS)",
+      "uso": [
+        "mesa"
+      ]
+    }
+  ]
+}

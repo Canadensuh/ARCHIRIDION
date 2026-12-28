@@ -1,0 +1,33 @@
+{
+  "_ajuda": "Fitas do Teatro. Cada fita conta uma parte da história. Use 'youtube' (ID do vídeo) OU 'texto' (lista de parágrafos, exibidos em máquina de escrever). 'bloqueada: true' mostra a fita como danificada.",
+  "capitulos": [
+    { "id": "cap1", "titulo": "Capítulo 1 — Origins" },
+    { "id": "extras", "titulo": "Arquivos Avulsos" }
+  ],
+  "fitas": [
+    {
+      "id": "origins-opening", "capitulo": "cap1", "numero": "01",
+      "titulo": "Origins — Opening", "rotulo": "ORIGINS · OPENING",
+      "duracao": "--:--", "cor": "#ff9900", "youtube": "rd_VpXpwbbw",
+      "texto": []
+    },
+    {
+      "id": "origins-ending", "capitulo": "cap1", "numero": "02",
+      "titulo": "Origins — Ending", "rotulo": "ORIGINS · ENDING",
+      "duracao": "--:--", "cor": "#c8302c", "youtube": "bv8iz6GYmWM",
+      "texto": []
+    },
+    {
+      "id": "teaser-sylveris", "capitulo": "extras", "numero": "T1",
+      "titulo": "The Last Survivor of Sylveris", "rotulo": "TEASER · SYLVERIS",
+      "duracao": "--:--", "cor": "#8fd16a", "youtube": "",
+      "texto": ["Fita sem conteúdo gravado."]
+    },
+    {
+      "id": "fita-danificada", "capitulo": "extras", "numero": "??",
+      "titulo": "Sem rótulo", "rotulo": "▓▓▓▓▓▓▓▓",
+      "duracao": "??:??", "cor": "#3a3640", "bloqueada": true,
+      "texto": []
+    }
+  ]
+}

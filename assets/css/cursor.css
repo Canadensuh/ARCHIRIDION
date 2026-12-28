@@ -1,0 +1,11 @@
+/* CURSOR do site (mouse_off / mouse_on, 48×48, ponta no canto superior esquerdo).
+   mouse_off = padrão em todo lugar · mouse_on = sobre algo CLICÁVEL.
+   As outras folhas usam var(--cursor-on) / var(--cursor-off) no lugar de pointer/default. */
+:root {
+  --cursor-off: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/interface/cursor/mouse-off.png") 14 4, default;
+  --cursor-on: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/interface/cursor/mouse-on.png") 14 3, pointer;
+}
+html { cursor: var(--cursor-off); }
+a:any-link, button:not(:disabled):not([aria-disabled="true"]), select, summary, label[for],
+input[type="checkbox"], input[type="radio"], input[type="range"], input[type="button"], input[type="submit"] { cursor: var(--cursor-on); }
+input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], textarea, [contenteditable="true"] { cursor: text; }

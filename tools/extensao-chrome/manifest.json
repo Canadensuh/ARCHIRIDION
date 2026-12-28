@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "ARCHIRIDION — chat do Discord na tela inicial",
+  "version": "1.5",
+  "description": "Deixa o chat do Discord StreamKit aparecer dentro da TV da tela inicial do ARCHIRIDION. Só age no streamkit.discord.com e só avisa o site do ARCHIRIDION que está instalada.",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://streamkit.discord.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "embed",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*",
+        "http://localhost/*",
+        "https://www.archiridion.com.br/*",
+        "https://archiridion.com.br/*",
+        "file:///*"
+      ],
+      "js": [
+        "avisa-site.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://streamkit.discord.com/overlay/*"
+      ],
+      "css": [
+        "streamkit.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://streamkit.discord.com/overlay/*"
+      ],
+      "js": [
+        "streamkit-rolagem.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

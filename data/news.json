@@ -1,0 +1,45 @@
+{
+  "_ajuda": "Itens do painel NEWS da tela inicial (passam sozinhos, na ordem). tipo: patch | evento | teaser | aviso. 'imagem' = arte do anúncio (ex.: assets/img/news/x.webp). 'youtube' = ID do vídeo (usa a miniatura do YouTube se não houver imagem, e o vídeo abre ao clicar). 'novo: true' mostra o selo NEW!. 'mudancas' vira lista (bom para patch notes). 'video' = vídeo no Supabase (passa mudo, em loop, dentro da borda; 'inicio' = segundo em que começa). 'segundos' = tempo do slide na tela (padrão 8).",
+  "itens": [
+    {
+      "id": "intervallo-ii",
+      "tipo": "evento",
+      "data": "",
+      "titulo": "Intervallo II · A Fada",
+      "resumo": "O hotel continua de portas abertas. Nem todo hóspede quer ser encontrado.",
+      "corpo": [
+        "O hotel continua de portas abertas. Nem todo hóspede quer ser encontrado."
+      ],
+      "imagem": "assets/img/news/intervallo-ii.webp",
+      "novo": true
+    },
+    {
+      "id": "origins-opening",
+      "tipo": "evento",
+      "data": "",
+      "titulo": "ARCHIRIDION Origins — Opening",
+      "resumo": "A abertura do Capítulo 1.",
+      "corpo": [
+        "A abertura do Capítulo 1 — Origins."
+      ],
+      "youtube": "rd_VpXpwbbw",
+      "video": "tela-inicial/videos/origins-opening.mp4",
+      "inicio": 20,
+      "segundos": 12
+    },
+    {
+      "id": "origins-ending",
+      "tipo": "evento",
+      "data": "",
+      "titulo": "ARCHIRIDION Origins — Ending",
+      "resumo": "O encerramento do Capítulo 1.",
+      "corpo": [
+        "O encerramento do Capítulo 1 — Origins."
+      ],
+      "youtube": "bv8iz6GYmWM",
+      "video": "tela-inicial/videos/origins-ending.mp4",
+      "inicio": 20,
+      "segundos": 12
+    }
+  ]
+}
