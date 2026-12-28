@@ -3,7 +3,7 @@
 Site do RPG **ARCHIRIDION** (MPS — MapleProjectSeries). Ele não funciona como um site comum, e sim como a **tela de um jogo**. O jogador cai na tela inicial, navega por um menu, entra na mesa, abre contratos, assiste às fitas da história e encontra easter eggs.
 
 - **Stack:** HTML + CSS + JavaScript puro (ES Modules), sem build.
-- **Hospedagem:** GitHub Pages, no domínio `www.archiridion.com.br`.
+- **Hospedagem:** GitHub Pages. Por enquanto em `https://canadensuh.github.io/ARCHIRIDION/`; o domínio `www.archiridion.com.br` entra quando o site estiver completo.
 - **Banco/Login:** Supabase (opcional). Sem ele, o site roda em **modo offline**.
 
 ---
@@ -30,7 +30,6 @@ Links antigos do Google Sites (`/contracts/edgar-vane`, `/theater`, `/be-part`�
 ```
 index.html              → palco único do jogo
 404.html                → redireciona URLs antigas/desconhecidas
-CNAME                   → domínio do GitHub Pages
 data/                   → CONTEÚDO (edite aqui, sem mexer em código)
   personagens.json        fichas dos 10 contratos + lista de atributos
   news.json               painel NEWS / patch notes
@@ -194,6 +193,7 @@ No GitHub, abra **Settings → Pages**, escolha **Source: Deploy from a branch**
 
 ## Migrando o domínio do Google Sites
 
+0. **Repositório:** crie na raiz o arquivo `CNAME` com uma linha só: `www.archiridion.com.br`.
 1. **Google Sites:** no site antigo, vá em **Configurações → Domínios personalizados** e remova `www.archiridion.com.br`.
 2. **DNS** (no Registro.br ou onde o domínio estiver registrado):
    - Apague o registro antigo do Google (geralmente `www CNAME ghs.googlehosted.com`).
