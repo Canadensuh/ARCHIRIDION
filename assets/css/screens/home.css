@@ -30,7 +30,10 @@
   inset: -3%;
   background: url("../../img/menu/fundo-main-menu.webp") center / cover no-repeat;
   opacity: 0.6;
-  filter: saturate(0.88);
+  filter: saturate(0.88) blur(0);
+  /* a parte de baixo some aos poucos (fica fora da tela / embaixo da vinheta): não há corte seco na descida */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
   animation: respira 26s ease-in-out infinite alternate;
 }
 @keyframes respira { from { transform: scale(1.02); } to { transform: scale(1.07) translate(-8px, -4px); } }
@@ -48,9 +51,11 @@
 @keyframes nevoa { to { transform: translate3d(9%, -4%, 0) scale(1.15); } }
 .mm-esquerda {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0 auto -22% 0;   /* passa 22% para baixo da tela e some num degradê (sem linha seca na descida) */
   width: 60%;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   background: linear-gradient(to right, rgba(7, 4, 3, 0.92) 0%, rgba(7, 4, 3, 0.7) 40%, transparent 100%);
 }
 .mm-vinheta {
@@ -61,6 +66,44 @@
     radial-gradient(ellipse at 55% 45%, transparent 35%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.9) 100%),
     linear-gradient(to top, rgba(7, 4, 3, 0.85), transparent 35%);
 }
+
+/* ---------- ANDARES: LOBBY (em cima) ↔ CONTRATO (embaixo) ----------
+   Apertar CONTRATO = a câmera DESCE: o Lobby (fundo do hotel, suportes, botões, logo, Maple) sobe e sai
+   pela parte de cima, e o andar do Contrato (fundo da mesa + cartas) sobe de baixo. Perfil, Options,
+   NEWS e o chat ficam parados. --alt = altura do palco (home.js). */
+.mm { --andar: 1s cubic-bezier(0.7, 0, 0.3, 1); }
+.mm-fundo-contrato {
+  position: absolute;
+  inset: -22% 0 0 0;   /* passa 22% para cima da tela: essa faixa é o degradê que se mistura com o fundo do lobby */
+  background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tabuleiro/mesa/fundo-mesa.webp") center / cover no-repeat, #0b0705;
+  filter: brightness(0.45) saturate(0.8) blur(0);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+  translate: 0 100%;
+}
+/* os dois fundos andam a MESMA distância (122% da tela), então o degradê de um passa por cima do outro */
+.mm-fundo, .mm-esquerda, .mm-fundo-contrato { transition: translate var(--andar), filter 0.45s ease; }
+.mm.no-contrato .mm-fundo { translate: 0 -115%; }
+.mm.no-contrato .mm-esquerda { translate: 0 -100%; }
+/* BLUR durante a troca de andar (some quando chega) */
+.mm.is-andando .mm-fundo { filter: saturate(0.88) blur(7px); }
+.mm.is-andando .mm-fundo-contrato { filter: brightness(0.45) saturate(0.8) blur(7px); }
+.mm.no-contrato .mm-fundo-contrato { translate: 0 0; }
+.mm-suportes, .mm-menu, .mm-logo, .mm-maple { transition: translate var(--andar); }
+.mm.no-contrato :is(.mm-suportes, .mm-menu, .mm-logo, .mm-maple) { translate: 0 calc(var(--alt, 1080px) * -1 - 400px); pointer-events: none; }
+
+/* VOLTAR (canto esquerdo superior, embaixo do BETA): só no andar do Contrato */
+.mm-voltar {
+  left: 8px; top: 36px; z-index: 20;
+  width: 114px; height: 56px; padding: 0;   /* asset Voltar (228×112) pela metade */
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+  opacity: 0; translate: -30px 0; pointer-events: none;
+  transition: opacity 0.35s ease, translate 0.35s ease, filter 0.15s, transform 0.12s;
+}
+.mm-voltar img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.mm.no-contrato .mm-voltar { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: 0.7s, 0.7s, 0s, 0s; }
+.mm-voltar:hover { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)) brightness(1.15); }
+.mm-voltar:active { transform: scale(0.96); }
 
 /* palco 1920×1080 */
 .mm-stage {
@@ -95,7 +138,7 @@
 }
 
 /* ---------- logo (recorte igual ao do OBS) ---------- */
-.mm-logo { left: 622px; top: 47px; width: 655px; height: 238px; margin: 0; overflow: visible; }   /* visível: o brilho não é cortado */
+.mm-logo { left: calc(50% - 338px); top: 47px; width: 655px; height: 238px; margin: 0; overflow: visible; }   /* visível: o brilho não é cortado */
 .mm-logo img {
   position: absolute;
   /* logo nova (marca/archiridion-logo.webp, 1600×561): ocupa a caixa toda */
@@ -160,6 +203,48 @@
 .mm-btn:focus-visible { box-shadow: 0 0 0 2px var(--laranja); }
 .mm-btn:active { transform: scale(0.98); filter: brightness(0.9); }
 
+/* ---------- CONTRATO: SelectCharacterPanel + os 10 crachás (área à esquerda do NEWS) ---------- */
+@font-face { font-family: 'Bebas Kai'; src: url("../../../mesa/fontes/BebasKai.ttf") format("truetype"); font-display: swap; }
+.mm-contrato { left: 0; top: 0; width: calc(100% - 570px); height: 100%; translate: 0 calc(var(--alt, 1080px) + 400px); transition: translate var(--andar); }
+.mm.no-contrato .mm-contrato { translate: 0 0; }
+/* SelectCharacterPanel (2020×1054 → 1580×887, um pouco comprimido na largura): BEM para a esquerda (a janela pequena fica cortada fora da tela),
+   inclinado -3,5°; a janela grande que sobra é onde os crachás ficam encaixados. Medidas internas em % do painel. */
+.mm-select { position: absolute; left: -470px; top: 110px; width: 1580px; height: 887px; rotate: -3.5deg; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.8)); }
+.mm-select-painel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* título na aba de cima do painel: mesmas cores e efeitos do NEWS */
+.mm-contrato-titulo {
+  position: absolute; left: 28.1%; top: 1.9%; width: 43.6%; height: 10.6%;
+  display: grid; place-items: center; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-title); font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: 4px;
+  color: var(--ambar); text-transform: uppercase;
+  text-shadow: 0 0 4px var(--laranja), 0 0 16px rgba(255, 153, 0, 0.45), 0 3px 8px #000;
+}
+/* os 10 crachás na janela grande do painel: 5 em cima, 5 embaixo */
+.mm-cartas { position: absolute; left: 32.05%; top: 19.6%; width: 59.47%; height: 58.78%; display: grid; grid-template-columns: repeat(5, 158px); grid-auto-rows: 234px; justify-content: center; align-content: center; column-gap: 12px; row-gap: 12px; }
+.mm-carta { position: relative; width: 158px; height: 234px; padding: 0; transition: transform 0.2s ease; }
+.mm-carta:hover { transform: translateY(-6px); }
+.mm-carta:focus-visible { outline: 2px solid #ff9900; outline-offset: 3px; }
+.mm-carta.is-bloqueada { opacity: 0.7; }
+.mm-carta.is-bloqueada:hover { transform: none; }
+/* crachá em SILHUETA escura até ser confirmado */
+.mm-carta-img { position: relative; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; filter: brightness(0.2) saturate(0) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); transition: filter 0.3s ease; }
+.mm-carta.is-bloqueada .mm-carta-img { filter: brightness(0.1) saturate(0) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); }
+.mm-carta.is-confirmada .mm-carta-img { filter: brightness(1) saturate(1.1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)); }
+/* Card_Brilho em volta do crachá: acende ao clicar (junto com as cores) */
+.mm-carta-brilho { position: absolute; z-index: 1; left: 50%; top: 50%; width: 118%; height: 118%; transform: translate(-50%, -50%); background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tela-inicial/contrato/card-brilho.webp") center / contain no-repeat; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+.mm-carta.is-confirmada .mm-carta-brilho { opacity: 1; }
+.mm-carta.is-confirmada { transform: scale(1.06); }
+/* sombra forte na parte de baixo */
+.mm-carta-sombra { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 50%; border-radius: 0 0 8px 8px; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.4) 80%, transparent 100%); }
+/* número/nome + sobrenome, alinhados à direita */
+.mm-carta-info { position: absolute; z-index: 3; left: 0; right: 0; bottom: 10px; padding: 0 11px; text-align: right; pointer-events: none; font-family: 'Bebas Neue', var(--font-title); line-height: 1; }
+.mm-carta-nome { display: block; color: #ff9900; letter-spacing: 0.8px; text-shadow: 0 1px 4px #000; }
+.mm-carta-nome b { display: block; font-weight: 400; font-size: 19px; margin-bottom: 2px; }
+.mm-carta-nome i { display: block; font-style: normal; font-size: 15px; color: #ffcc00; }
+.mm-carta.is-confirmada .mm-carta-nome { text-shadow: 0 0 8px rgba(255, 153, 0, 0.6); }
+/* cadeado dos bloqueados */
+.mm-carta-cadeado { position: absolute; z-index: 4; left: 50%; top: 50%; width: 40%; height: 40%; transform: translate(-50%, -50%); background: url("https://ujhucofazdruqrkvjfwo.supabase.co/storage/v1/object/public/assets/tela-inicial/contrato/cadeado.webp") center / contain no-repeat; pointer-events: none; }
+
 /* ---------- PERFIL (canto superior direito) ----------
    Red Profile Table (1005×192 → 502×96) pendurada por 2 ganchos que vêm de cima.
    Em cima dela: foto do personagem logado (lado esquerdo vermelho), OnlineButton no canto inferior
@@ -218,9 +303,9 @@
 /* ---------- CONFIGURAÇÕES (ConfigurationTable 1354×903 → 840×560, no centro da tela) ----------
    Cobre o palco inteiro; o painel + as 2 correntes descem do alto juntos (como as HABILIDADES dos
    Contratos): cai rápido, passa um pouco, dá uma subidinha e para. Clicar fora = sobe de volta. */
-.mm-config { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 50; visibility: hidden; background: rgba(0, 0, 0, 0); transition: background 0.5s ease, visibility 0s linear 0.56s; }
+.mm-config { left: 0; top: 0; width: 100%; height: 100%; z-index: 50; visibility: hidden; background: rgba(0, 0, 0, 0); transition: background 0.5s ease, visibility 0s linear 0.56s; }
 .mm-config.aberto { visibility: visible; background: rgba(0, 0, 0, 0.45); transition: background 0.4s ease; }
-.mm-config-queda { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: translateY(-1080px); transition: transform 0.55s cubic-bezier(0.55, 0, 0.8, 0.3); }
+.mm-config-queda { position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; transform: translateY(-1080px); transition: transform 0.55s cubic-bezier(0.55, 0, 0.8, 0.3); }
 .mm-config.aberto .mm-config-queda { transform: none; transition: none; animation: config-desce 0.95s linear; }
 @keyframes config-desce {
   0%   { transform: translateY(-1080px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.5); }
@@ -242,11 +327,58 @@
   font-family: 'Bebas Neue', var(--font-title); font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: 3px;
   color: #edcda4; white-space: nowrap;
 }
+/* OPÇÕES (4 botões retangulares) dentro da área clara do painel (que vai de 588,327 a 1333,733) */
+.mm-config-opcoes { position: absolute; left: 750px; top: 352px; width: 420px; z-index: 3; display: grid; gap: 18px; }
+.mm-config-op {
+  display: flex; align-items: center; gap: 16px;
+  height: 72px; padding: 0 22px;
+  background: rgba(226, 188, 160, 0.72);   /* quase a cor do fundo do painel, um pouco transparente */
+  border: 4px solid #4f4f4f;               /* borda CINZA escura */
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(60, 30, 20, 0.35);
+  color: #000;
+  font-family: 'Bebas Neue', var(--font-title); font-size: 34px; line-height: 1; letter-spacing: 2px;
+  transition: background 0.15s, transform 0.12s;
+}
+.mm-config-op .ico {
+  width: 34px; height: 34px; flex: none;
+  /* ícone preto e cheio; a parte de baixo vai ficando transparente */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+}
+.mm-config-op:hover { background: rgba(236, 204, 178, 0.85); }
+.mm-config-op:active { transform: scale(0.97); }
+/* ÁUDIO: volumes (mesmo estilo dos botões) + Retornar */
+.mm-config-audio { position: absolute; left: 660px; top: 352px; width: 600px; z-index: 3; display: grid; gap: 18px; }
+.mm-config-audio[hidden], .mm-config-opcoes[hidden] { display: none; }
+.mm-config-audio .mm-config-op { width: 420px; justify-self: center; }
+.mm-config-vol {
+  display: grid; grid-template-columns: 232px 1fr 64px; align-items: center; gap: 16px; white-space: nowrap;
+  height: 72px; padding: 0 22px;
+  background: rgba(226, 188, 160, 0.72);
+  border: 4px solid #4f4f4f; border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(60, 30, 20, 0.35);
+  color: #000; font-family: 'Bebas Neue', var(--font-title); font-size: 30px; line-height: 1; letter-spacing: 2px;
+}
+.mm-config-vol b { font-weight: 400; text-align: right; }
+/* barra de volume: parte cheia escura, resto clarinho; puxador retangular cinza escuro */
+.mm-config-vol input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 12px; margin: 0;
+  border: 2px solid #4f4f4f; border-radius: 3px;
+  background: linear-gradient(to right, #2a1a12 var(--v, 50%), rgba(255, 255, 255, 0.35) var(--v, 50%));
+}
+.mm-config-vol input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 32px;
+  background: #3a2a22; border: 3px solid #4f4f4f; border-radius: 3px;
+}
+.mm-config-vol input[type="range"]::-moz-range-thumb { width: 12px; height: 28px; background: #3a2a22; border: 3px solid #4f4f4f; border-radius: 3px; }
+.mm-config-vol input[type="range"]:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+
 /* GARRA que segura o título por cima (a base encosta na placa; a haste sobe para fora da tela) */
 .mm-config-garra { position: absolute; left: 899px; top: -65px; width: 122px; height: 220px; z-index: 3; pointer-events: none; filter: drop-shadow(3px 6px 6px rgba(0, 0, 0, 0.7)); }
 
-/* ---------- NEWS (geometria do news.html da Exibição: 570×400 em x=1350, y=300) ---------- */
-.mm-news { left: 1350px; top: 300px; width: 570px; height: 400px; animation: entra-dir 0.7s 0.25s backwards var(--ease); }
+/* ---------- NEWS (570×400, y=300) — grudado na borda DIREITA da tela ---------- */
+.mm-news { right: 0; top: 300px; width: 570px; height: 400px; animation: entra-dir 0.7s 0.25s backwards var(--ease); }
 .mm-news > * { position: absolute; }
 @keyframes entra-dir { from { opacity: 0; transform: translateX(60px); } }
 /* NewsDisplay (balão 401×176 → 150×66) POR BAIXO da borda, no canto esquerdo; o texto NEWS por cima dele */
@@ -401,10 +533,23 @@ body.is-transitioning .mm-chat-camada { opacity: 0 !important; transition: opaci
 }
 .mm.is-retrato .mm-stage > * { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
 .mm.is-retrato .mm-suportes { display: none; }
+.mm.is-retrato:not(.no-contrato) .mm-contrato { display: none; }
+.mm.is-retrato.no-contrato :is(.mm-menu, .mm-logo, .mm-maple) { display: none; }
+.mm.is-retrato .mm-contrato { width: 100%; height: auto; translate: none; order: 0; }
+.mm.is-retrato .mm-select { position: relative; left: auto; top: auto; width: 100%; height: auto; rotate: none; }
+.mm.is-retrato .mm-select-painel { display: none; }
+.mm.is-retrato .mm-contrato-titulo { position: relative; left: auto; top: auto; width: 100%; height: auto; font-size: 7vw; white-space: normal; text-align: center; }
+.mm.is-retrato .mm-cartas { position: relative; left: auto; top: auto; width: 100%; height: auto; grid-template-columns: repeat(5, 1fr); grid-auto-rows: auto; column-gap: 2vw; row-gap: 2vw; }
+.mm.is-retrato .mm-carta { width: 100%; height: auto; }
 .mm.is-retrato .mm-versao { order: -3; font-size: 16px; }
+.mm.is-retrato .mm-voltar { order: -2; align-self: flex-start; translate: none; }
+.mm.is-retrato:not(.no-contrato) .mm-voltar { display: none; }
 .mm.is-retrato .mm-config { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; }
-.mm.is-retrato .mm-config-queda { width: 100%; height: 100%; }
+.mm.is-retrato .mm-config-queda { left: 0; top: 0; margin: 0; width: 100%; height: 100%; }
 .mm.is-retrato .mm-config-painel { left: 4vw; top: 50%; width: 92vw; height: auto; margin-top: -30vw; }
+.mm.is-retrato .mm-config-opcoes, .mm.is-retrato .mm-config-audio { left: 50%; top: 50%; width: 80vw; transform: translate(-50%, -50%); gap: 2vw; }
+.mm.is-retrato .mm-config-op { height: auto; padding: 2vw 3vw; font-size: 4.4vw; }
+.mm.is-retrato .mm-config-op .ico { width: 5vw; height: 5vw; }
 .mm.is-retrato .mm-config-corrente { display: none; }
 .mm.is-retrato .mm-perfil { order: -2; align-self: center; flex: none; margin-top: 10px; }
 .mm.is-retrato .mm-perfil > * { position: absolute; }

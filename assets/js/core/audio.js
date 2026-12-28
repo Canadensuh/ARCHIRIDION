@@ -15,6 +15,7 @@ const SONS = {
   suporte: asset('audios/efeitos/dossie/dossie-entrada.wav'),   // tela inicial: suportes caindo
   painelDesce: asset('audios/efeitos/dossie/dossie-entrada.wav'),   // painel caindo (igual às HABILIDADES dos Contratos)
   painelSobe: asset('audios/efeitos/dossie/dossie-fechar.wav'),     // painel recolhendo
+  start: asset('audios/efeitos/interface/start.mp3'),            // Start SFX: descer para o CONTRATO
   tap: asset('audios/efeitos/tabuleiro/tap-click.wav'),          // clique dos botões
   bloqueado: asset('audios/efeitos/clash-coin/coin-fail.wav'),   // botão BLOQUEADO (ainda sem função) — arquivo coin-fail
 };

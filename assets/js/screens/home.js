@@ -22,8 +22,9 @@ import { state } from '../core/state.js';
 import { on } from '../core/events.js';
 import { hasModal } from '../core/ui.js';
 import { sfx } from '../core/audio.js';
-import { reduzMovimento } from '../core/settings.js';
+import { getSettings, setSetting, reduzMovimento } from '../core/settings.js';
 import { CONFIG } from '../config.js';
+import { currentPath, go } from '../core/router.js';
 
 const MENU = [
   // sem `go` = DESLIGADO (preto e branco, não clica): a tela ainda não foi feita
@@ -45,6 +46,50 @@ const ICONES = [
 ];
 
 // Personagem logado (por enquanto fixo: as contas ainda estão desligadas)
+// Opções do painel de CONFIGURAÇÕES (Áudio abre os volumes; Retornar recolhe o painel; as outras ainda não têm tela)
+const OPCOES_CONFIG = [
+  { id: 'audio', icone: 'audio', label: 'Áudio' },
+  { id: 'atalhos', icone: 'teclado', label: 'Atalhos do Teclado' },
+  { id: 'resgate', icone: 'ticket', label: 'Código de Resgate' },
+  { id: 'retornar', icone: 'seta', label: 'Retornar' },
+];
+
+// ícones PREENCHIDOS (pretos) das opções de configurações
+const ICONE_CHEIO = {
+  config: 'M14 2.6a1.6 1.6 0 0 0-1.6-1.6h-.8A1.6 1.6 0 0 0 10 2.6v.5a1.6 1.6 0 0 1-1 1.5 1.6 1.6 0 0 1-1.8-.3l-.4-.4a1.6 1.6 0 0 0-2.2 0l-.6.6a1.6 1.6 0 0 0 0 2.2l.4.4a1.6 1.6 0 0 1 .3 1.8A1.6 1.6 0 0 1 3.1 10h-.5A1.6 1.6 0 0 0 1 11.6v.8A1.6 1.6 0 0 0 2.6 14h.5a1.6 1.6 0 0 1 1.5 1 1.6 1.6 0 0 1-.3 1.8l-.4.4a1.6 1.6 0 0 0 0 2.2l.6.6a1.6 1.6 0 0 0 2.2 0l.4-.4a1.6 1.6 0 0 1 1.8-.3 1.6 1.6 0 0 1 1 1.5v.5A1.6 1.6 0 0 0 11.6 23h.8a1.6 1.6 0 0 0 1.6-1.6v-.5a1.6 1.6 0 0 1 1-1.5 1.6 1.6 0 0 1 1.8.3l.4.4a1.6 1.6 0 0 0 2.2 0l.6-.6a1.6 1.6 0 0 0 0-2.2l-.4-.4a1.6 1.6 0 0 1-.3-1.8 1.6 1.6 0 0 1 1.5-1h.5a1.6 1.6 0 0 0 1.6-1.6v-.8a1.6 1.6 0 0 0-1.6-1.6h-.5a1.6 1.6 0 0 1-1.5-1 1.6 1.6 0 0 1 .3-1.8l.4-.4a1.6 1.6 0 0 0 0-2.2l-.6-.6a1.6 1.6 0 0 0-2.2 0l-.4.4a1.6 1.6 0 0 1-1.8.3 1.6 1.6 0 0 1-1-1.5zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',
+  teclado: 'M3.5 5h17A1.5 1.5 0 0 1 22 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5v-11A1.5 1.5 0 0 1 3.5 5zM5 8v2h2V8zm3.7 0v2h2V8zm3.6 0v2h2V8zm3.7 0v2h2V8zM5 11.5v2h2v-2zm3.7 0v2h2v-2zm3.6 0v2h2v-2zm3.7 0v2h2v-2zM7 15v1.6h10V15z',
+  ticket: 'M4 5.5h16a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v3.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4V6.5a1 1 0 0 1 1-1zM13.9 7v2.2h1.4V7zm0 3.9v2.2h1.4v-2.2zm0 3.9V17h1.4v-2.2z',
+  seta: 'M10.5 4.5 2.5 12l8 7.5V15H21.5V9H10.5z',
+  audio: 'M2.5 8.5h4.2L12 4v16l-5.3-4.5H2.5zM15 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM17.8 5.4a9 9 0 0 1 0 13.2l-1.4-1.4a7 7 0 0 0 0-10.4z',
+};
+
+// volumes da opção ÁUDIO (salvos no navegador; a música do Lobby muda na hora)
+const VOLUMES = [
+  { chave: 'volumeGeral', label: 'Volume Geral' },
+  { chave: 'volumeMusica', label: 'Música do Lobby' },
+  { chave: 'volumeEfeitos', label: 'Efeitos Sonoros' },
+];
+const iconeCheio = (nome) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICONE_CHEIO[nome]}"/></svg>`;
+
+// CONTRATO (andar de baixo): os 10 crachás em cima do SelectCharacterPanel (5 em cima, 5 embaixo),
+// no modelo antigo (Select.html): silhueta escura; clicar ACENDE o crachá e abre a mesa; bloqueado = cadeado.
+const CARTA_NOVA = (n) => asset(`tela-inicial/contrato/cartas/${n}.webp`);
+const CARTAS = [
+  { id: 'kaio', ficha: 'kaio-thauan', nome: 'KAIO', sobrenome: 'THAUAN', numero: '#68', carta: 'mesa/imagens/cartas/kaio.webp' },
+  { id: 'edward', ficha: 'edward-elias', nome: 'EDWARD', sobrenome: 'ELIAS', numero: '#29', carta: 'mesa/imagens/cartas/edward.webp' },
+  { id: 'chiharu', ficha: 'chiharu-doragon', nome: 'CHIHARU', sobrenome: 'DORAGON', numero: '#70', carta: 'mesa/imagens/cartas/chiharu.webp' },
+  { id: 'edgar', ficha: 'edgar-vane', nome: 'EDGAR', sobrenome: 'VANE', numero: '#30', carta: 'mesa/imagens/cartas/edgar.webp' },
+  { id: 'kallias', ficha: 'kallias-kristallos', nome: 'KALLIAS', sobrenome: 'KRISTALLOS', numero: '#05', carta: 'mesa/imagens/cartas/kallias.webp' },
+  { id: 'phillipe', nome: 'PHILLIPE', sobrenome: 'MOSBY', numero: '#43', carta: CARTA_NOVA('phillipe'), bloqueado: true },
+  { id: 'draken', nome: 'DRAKEN', sobrenome: 'KRYPH', numero: '#38', carta: CARTA_NOVA('draken'), bloqueado: true },
+  { id: 'joey', nome: 'JOEY', sobrenome: 'LOPES', numero: '#44', carta: CARTA_NOVA('joey'), bloqueado: true },
+  { id: 'jennie', nome: 'JENNIE', sobrenome: 'ASHVEIL', numero: '#57', carta: CARTA_NOVA('jennie'), bloqueado: true },
+  { id: 'hyunjin', nome: 'HYUNJIN', sobrenome: 'HYEON', numero: '#24', carta: CARTA_NOVA('hyunjin'), bloqueado: true },
+];
+const ehContrato = (path = currentPath()) => path === '/contratos';
+let trocarAndar = null;   // ligado no mount
+let configAbertaFn = () => false;
+
 const LOGADO = { nome: 'Sr. Shiranui', foto: () => ASSET.perfil.srShiranui, lunacy: 100 };
 
 /* SINAL (5 barrinhas): todas verdes com conexão boa; menos barras conforme a internet piora. */
@@ -198,7 +243,18 @@ function ligarChat(tela) {
 
 export default {
   id: 'home',
-  title: '',
+  title: () => (ehContrato() ? 'Contrato' : ''),
+  /* /home ↔ /contratos: só desce/sobe o andar (o router chama isto em vez de recarregar a tela) */
+  navegar(path) {
+    trocarAndar?.(ehContrato(path));
+    document.title = ehContrato(path) ? 'Contrato · ARCHIRIDION' : 'ARCHIRIDION';
+  },
+  // ESC no andar de baixo sobe de volta para o Lobby
+  onEscape() {
+    if (configAbertaFn()) return true;   // o próprio painel trata o ESC
+    if (ehContrato()) { sfx('tap'); go('/home'); return true; }
+    return false;
+  },
 
   async render() {
     precarregar(Object.values(ASSET).flatMap((v) => (typeof v === 'string' ? v : Object.values(v))));
@@ -210,14 +266,37 @@ export default {
     }
 
     return `
-      <div class="mm" data-mm>
+      <div class="mm ${ehContrato() ? 'no-contrato' : ''}" data-mm>
         <div class="mm-fundo" aria-hidden="true"></div>
+        <div class="mm-fundo-contrato" aria-hidden="true"></div>
         <div class="mm-nevoa" aria-hidden="true"><i></i><i></i></div>
         <div class="mm-esquerda" aria-hidden="true"></div>
         <div class="mm-vinheta" aria-hidden="true"></div>
 
         <div class="mm-stage" data-stage style="--btn-img:url('${ASSET.botaoMenu}')">
+          <!-- CONTRATO: o andar de BAIXO (sobe quando o botão CONTRATO é apertado) -->
+          <section class="mm-contrato" aria-label="Contrato">
+            <div class="mm-select">
+              <img class="mm-select-painel" src="${ASSET.selectPanel}" alt="" draggable="false">
+              <div class="mm-contrato-titulo">ESCOLHA SEU PERSONAGEM</div>
+              <div class="mm-cartas">
+                ${CARTAS.map((c) => `
+                  <button type="button" class="mm-carta ${c.bloqueado ? 'is-bloqueada' : ''}" data-carta="${c.id}" ${c.bloqueado ? 'aria-disabled="true" data-hover data-sfx="tap bloqueado"' : `data-hover data-sfx="tap" data-ficha="${c.ficha}"`} aria-label="${esc(`${c.nome} ${c.sobrenome}`)}">
+                    <span class="mm-carta-brilho" aria-hidden="true"></span>
+                    <img class="mm-carta-img" src="${esc(c.carta)}" alt="" draggable="false">
+                    <span class="mm-carta-sombra" aria-hidden="true"></span>
+                    <span class="mm-carta-info" aria-hidden="true">
+                      <span class="mm-carta-nome"><b>${esc(c.numero)} ${esc(c.nome)}</b><i>${esc(c.sobrenome)}</i></span>
+                    </span>
+                    ${c.bloqueado ? '<span class="mm-carta-cadeado" aria-hidden="true"></span>' : ''}
+                  </button>`).join('')}
+              </div>
+            </div>
+          </section>
+
           <span class="mm-versao">BETA · ${esc(CONFIG.versao)}</span>
+          <!-- VOLTAR: só aparece no andar do Contrato; volta para o módulo anterior (a página inicial) -->
+          <button type="button" class="mm-voltar" data-go="/home" data-hover data-sfx="tap" aria-label="Voltar"><img src="${ASSET.voltar}" alt="" draggable="false"></button>
 
           <div class="mm-suportes ${suportesJaCairam ? '' : 'is-caindo'}" aria-hidden="true">
             ${FEMS.map((y) => `<img class="mm-fem" src="${ASSET.suporteFem}" alt="" style="top:${y}px;${estiloQueda()}" draggable="false">`).join('')}
@@ -231,7 +310,7 @@ export default {
 
           <nav class="mm-menu ${suportesJaCairam ? '' : 'is-caindo'}" aria-label="Menu principal">
             ${MENU.map((m, i) => `
-              <button class="mm-btn ${m.destaque ? 'is-destaque' : ''} ${m.go ? '' : 'is-bloqueado'}" ${m.go ? `data-go="${m.go}" data-hover data-sfx="tap"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} style="--i:${i};${estiloQueda()}">
+              <button class="mm-btn ${m.destaque ? 'is-destaque' : ''} ${m.go ? '' : 'is-bloqueado'}" ${m.go ? `data-go="${m.go}" data-hover data-sfx="${m.go === '/contratos' ? 'none' : 'tap'}"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} style="--i:${i};${estiloQueda()}">
                 <span class="mm-rot">${esc(m.label)}</span>
               </button>`).join('')}
           </nav>
@@ -298,6 +377,18 @@ export default {
               <img class="mm-config-corrente mm-config-corrente-dir" src="${ASSET.correnteVertical}" alt="" draggable="false">
               <img class="mm-config-painel" data-config-painel src="${ASSET.configTable}" alt="" draggable="false">
               <img class="mm-config-garra" src="${ASSET.garra}" alt="" draggable="false">
+              <div class="mm-config-opcoes" data-config-painel>
+                ${OPCOES_CONFIG.map((o) => `<button class="mm-config-op" data-config-op="${o.id}" ${o.id === 'retornar' || o.id === 'audio' ? 'data-hover data-sfx="tap"' : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'}>${iconeCheio(o.icone)}<span>${esc(o.label)}</span></button>`).join('')}
+              </div>
+              <div class="mm-config-audio" data-config-painel hidden>
+                ${VOLUMES.map((v) => `
+                  <label class="mm-config-vol">
+                    <span>${esc(v.label)}</span>
+                    <input type="range" min="0" max="100" step="1" data-volume="${v.chave}" aria-label="${esc(v.label)}">
+                    <b data-volume-valor="${v.chave}"></b>
+                  </label>`).join('')}
+                <button class="mm-config-op" data-config-voltar data-hover data-sfx="tap">${iconeCheio('seta')}<span>Retornar</span></button>
+              </div>
               <div class="mm-config-titulo" data-config-painel><img src="${ASSET.optionsTitle}" alt="" draggable="false"><span data-config-titulo>Configurações</span></div>
             </div>
           </div>
@@ -308,8 +399,36 @@ export default {
 
   mount(root) {
     const desligarChat = ligarChat(root.querySelector('[data-chat]'));
+    /* ---- andares: LOBBY (em cima) ↔ CONTRATO (embaixo) ---- */
+    const mmEl = root.querySelector('[data-mm]');
+    let tAndando = 0;
+    trocarAndar = (descer) => {
+      if (mmEl.classList.contains('no-contrato') === descer) return;
+      mmEl.classList.toggle('no-contrato', descer);
+      // desfoque nos fundos enquanto a câmera passa de um andar para o outro (esconde a emenda das imagens)
+      mmEl.classList.add('is-andando');
+      clearTimeout(tAndando);
+      tAndando = setTimeout(() => mmEl.classList.remove('is-andando'), 550);
+      if (descer) sfx('start');   // Start SFX: descendo para o CONTRATO
+    };
+    // crachá: clicar já ACENDE (colorido + Card_Brilho) e puxa para a MESA do personagem
+    let indoPraMesa = false;
+    root.querySelector('.mm-cartas').addEventListener('click', (e) => {
+      const carta = e.target.closest('[data-ficha]');
+      if (!carta || indoPraMesa) return;
+      indoPraMesa = true;
+      carta.classList.add('is-confirmada');
+      setTimeout(() => { location.href = `mesa/${carta.dataset.ficha}.html`; }, reduzMovimento() ? 0 : 450);
+    });
+    // voltou da mesa pelo "voltar" do navegador: os crachás voltam a ficar apagados
+    const aoVoltar = (e) => {
+      if (!e.persisted) return;
+      indoPraMesa = false;
+      mmEl.querySelectorAll('.mm-carta.is-confirmada').forEach((c) => c.classList.remove('is-confirmada'));
+    };
+    addEventListener('pageshow', aoVoltar);
     // abertura: o som "dossie-entrada" toca UMA vez para a queda inteira (quando a corrente começa a cair)
-    if (!suportesJaCairam) setTimeout(() => sfx('suporte'), reduzMovimento() ? 0 : QUEDA.atraso * 1000);
+    if (!suportesJaCairam && !ehContrato()) setTimeout(() => sfx('suporte'), reduzMovimento() ? 0 : QUEDA.atraso * 1000);
     suportesJaCairam = true;
     const mm = root.querySelector('[data-mm]');
     const stage = root.querySelector('[data-stage]');
@@ -320,13 +439,19 @@ export default {
     const novo = root.querySelector('[data-novo]');
     const news = root.querySelector('.mm-news');
 
-    /* ---- palco 1920×1080 escalado ---- */
+    /* ---- palco escalado: o 1920×1080 CABE inteiro e o palco se estica até as bordas da janela ----
+       (fora de 16:9 — sem F11, janela menor — a sobra vira palco: o que é ancorado à direita/embaixo
+        continua grudado na borda da tela, e o que é do centro fica centralizado) */
     const ajustar = () => {
       const w = innerWidth;
       const h = innerHeight;
       const retrato = w < 900 || w / h < 1.2;
       mm.classList.toggle('is-retrato', retrato);
-      stage.style.setProperty('--s', retrato ? 1 : Math.min(w / 1920, h / 1080));
+      const s = Math.min(w / 1920, h / 1080);
+      stage.style.setProperty('--s', retrato ? 1 : s);
+      stage.style.width = retrato ? '' : `${w / s}px`;
+      stage.style.height = retrato ? '' : `${h / s}px`;
+      stage.style.setProperty('--alt', retrato ? '100vh' : `${h / s}px`);
       news.style.setProperty('--sn', retrato ? Math.min(1, (stage.clientWidth - 32) / 570) : 1);
     };
     ajustar();
@@ -338,6 +463,7 @@ export default {
     const DURACAO_QUEDA = 950;
     let configAndando = false;
     const configAberta = () => config.classList.contains('aberto');
+    configAbertaFn = configAberta;
     const moverConfig = (abrir) => {
       if (configAndando || abrir === configAberta()) return;
       configAndando = true;
@@ -346,16 +472,47 @@ export default {
       config.setAttribute('aria-hidden', String(!abrir));
       sfx(abrir ? 'painelDesce' : 'painelSobe');
     };
-    // o título da placa (OptionsTitle) é o nome do botão apertado
-    root.querySelector('[data-acao="config"]').addEventListener('click', (e) => {
-      config.querySelector('[data-config-titulo]').textContent = e.currentTarget.getAttribute('aria-label');
+    // o título da placa (OptionsTitle) é o nome do que está aberto: Configurações → Áudio
+    const tituloConfig = config.querySelector('[data-config-titulo]');
+    const listaConfig = config.querySelector('.mm-config-opcoes');
+    const audioConfig = config.querySelector('.mm-config-audio');
+    const mostrarVista = (vista) => {
+      listaConfig.hidden = vista !== 'lista';
+      audioConfig.hidden = vista !== 'audio';
+      tituloConfig.textContent = vista === 'audio' ? 'Áudio' : 'Configurações';
+    };
+    // volumes: lê o que está salvo e grava ao arrastar
+    const pintarVolumes = () => {
+      const s = getSettings();
+      audioConfig.querySelectorAll('[data-volume]').forEach((r) => {
+        const v = Math.round((s[r.dataset.volume] ?? 0) * 100);
+        r.value = v;
+        r.style.setProperty('--v', `${v}%`);
+        audioConfig.querySelector(`[data-volume-valor="${r.dataset.volume}"]`).textContent = `${v}%`;
+      });
+    };
+    audioConfig.addEventListener('input', (e) => {
+      const r = e.target.closest('[data-volume]');
+      if (!r) return;
+      setSetting(r.dataset.volume, Number(r.value) / 100);
+      pintarVolumes();
+    });
+    audioConfig.addEventListener('change', (e) => { if (e.target.closest('[data-volume]')) sfx('tap'); });   // soltou: ouve o volume
+    root.querySelector('[data-acao="config"]').addEventListener('click', () => {
+      mostrarVista('lista');
       moverConfig(true);
     });
-    // clicar FORA do painel (em qualquer lugar da tela) recolhe
-    config.addEventListener('click', (e) => { if (!e.target.closest('[data-config-painel]')) moverConfig(false); });
+    config.addEventListener('click', (e) => {
+      if (e.target.closest('[data-config-op="retornar"]')) { moverConfig(false); return; }
+      if (e.target.closest('[data-config-op="audio"]')) { pintarVolumes(); mostrarVista('audio'); return; }
+      if (e.target.closest('[data-config-voltar]')) { mostrarVista('lista'); return; }
+      // clicar FORA do painel (em qualquer lugar da tela) recolhe
+      if (!e.target.closest('[data-config-painel]')) moverConfig(false);
+    });
 
     const onKey = (e) => {
       if (configAberta()) { if (e.key === 'Escape') moverConfig(false); return; }
+      if (mmEl.classList.contains('no-contrato')) return;
       if (hasModal()) return;
       if (e.target.matches('input, textarea, select')) return;
       const i = botoes.indexOf(document.activeElement);
@@ -435,6 +592,9 @@ export default {
 
     return () => {
       desligarChat();
+      removeEventListener('pageshow', aoVoltar);
+      trocarAndar = null;
+      configAbertaFn = () => false;
       removeEventListener('online', sinal);
       removeEventListener('offline', sinal);
       navigator.connection?.removeEventListener?.('change', sinal);

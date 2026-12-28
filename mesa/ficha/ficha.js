@@ -4582,11 +4582,12 @@ const Dossie = (function () {
     }
     document.getElementById('dosEntrar').addEventListener('click', (e) => { e.stopPropagation(); fechar(); });
     /* o retrato do personagem (canto superior esquerdo) volta para a ESCOLHA DOS
-       PERSONAGENS (mesa/index.html). O Dossiê só abre pelo link ...html#dossie. */
+       PERSONAGENS — o andar de CONTRATO da tela inicial (../index.html#/contratos).
+       O Dossiê só abre pelo link ...html#dossie. */
     document.getElementById('coinOverlay').addEventListener('click', (e) => {
         if (e.button !== 0 || e.target.closest('#moedaBolsa')) return;
         e.stopPropagation();
-        location.href = 'index.html';
+        location.href = '../index.html#/contratos';
     });
 
     return { abrir, fechar, idsAberto, fecharIds() { playSound(audioClose); sheet.classList.remove('ids-open'); } };

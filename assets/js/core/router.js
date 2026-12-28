@@ -20,19 +20,15 @@ import { reduzMovimento } from './settings.js';
 
 const ROUTES = [
   ['/home', () => import('../screens/home.js')],
-  ['/contratos', () => import('../screens/contratos.js')],
+  ['/contratos', () => import('../screens/home.js')],   // CONTRATO = o andar de BAIXO da tela inicial
   ['/contratos/:slug', () => import('../screens/contrato.js')],
   ['/configuracoes', () => import('../screens/configuracoes.js')],
   ['/sala-de-controle', () => import('../screens/sala-de-controle.js')],
   ['/cofre', () => import('../screens/cofre.js')],
 ];
 
-/* Rotas que saem do site para outra página (a MESA do RPG fica em mesa/).
-   CONTRATOS → a tela das cartas dos personagens; cada carta abre a ficha dele.
-   location.replace: o "voltar" do navegador na tela das cartas volta para a tela inicial. */
-const SAIDAS = {
-  '/contratos': 'mesa/index.html',
-};
+/* Rotas que saem do site para outra página (nenhuma por enquanto). */
+const SAIDAS = {};
 
 let atual = null; // { screen, params, cleanup }
 let token = 0;
@@ -82,6 +78,19 @@ async function render() {
   if (!found) {
     location.replace('#/home');
     return;
+  }
+
+  /* mesma tela, outro "andar" (ex.: /home ↔ /contratos): a tela troca sozinha, sem recarregar
+     (a música, o chat e o perfil continuam) */
+  if (atual?.screen?.navegar) {
+    let mesmo = null;
+    try { mesmo = (await found.load()).default; } catch { /* segue o caminho normal */ }
+    if (meu !== token) return;
+    if (mesmo === atual.screen) {
+      atual.params = found.params;
+      mesmo.navegar(path);
+      return;
+    }
   }
 
   const stage = document.getElementById('stage');

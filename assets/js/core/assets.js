@@ -13,7 +13,7 @@ export const asset = (caminho) =>
 
 /** Assets da Tela Inicial (caminhos iguais aos da pasta assets-supabase/). */
 export const ASSET = {
-  arc: asset('marca/arc.ico'),
+  arc: asset('marca/arc.ico') + '?v=2',   // favicon = ARC Icon Logo
   logo: asset('marca/archiridion-logo.webp') + '?v=2',   // Archiridion New Logo (1600×571)
   maple: asset('marca/mapleprojectseries-logo.png'),
   botaoMenu: asset('tela-inicial/botoes/botao-main-menu.png'),
@@ -21,6 +21,10 @@ export const ASSET = {
   newsDireita: asset('tela-inicial/botoes/news-botao-direita.png'),
   gancho: asset('tela-inicial/graficos/gancho.png'),
   optionsTitle: asset('tela-inicial/graficos/options-title.webp'),   // OptionsTitle (482×127): placa do título dos painéis
+  selectPanel: asset('tela-inicial/contrato/select-character-panel.webp'),   // SelectCharacterPanel (2020×1054)
+  cardBrilho: asset('tela-inicial/contrato/card-brilho.webp'),   // Card_Brilho: em volta do crachá selecionado
+  voltar: asset('tela-inicial/contrato/voltar.webp'),            // botão Voltar (canto esquerdo superior do Contrato)
+  cadeado: asset('tela-inicial/contrato/cadeado.webp'),          // cadeado dos personagens bloqueados
   configTable: asset('tela-inicial/graficos/configuration-table.webp'),   // ConfigurationTable (1354×903)
   correnteVertical: 'mesa/imagens/corrente/corrente-vertical.webp',         // a MESMA corrente que segura as HABILIDADES (Contratos)
   ganchoRight: asset('tela-inicial/graficos/gancho-right.webp'),   // Gancho_Right (segura o NEWS pela direita)
