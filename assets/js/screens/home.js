@@ -100,6 +100,7 @@ const resgatarCodigo = (codigo) => false;   // true = código aceito
 const VOLUMES = [
   { chave: 'volumeGeral', label: 'Volume Geral' },
   { chave: 'volumeMusica', label: 'Música do Lobby' },
+  { chave: 'volumeLoja', label: 'Música do Relicário' },
   { chave: 'volumeEfeitos', label: 'Efeitos Sonoros' },
 ];
 const iconeCheio = (nome) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICONE_CHEIO[nome]}"/></svg>`;
@@ -636,6 +637,8 @@ export default {
     // na MESA, a lista já abre com o VOLTAR PARA O LOBBY marcado: ESC e ENTER saem da mesa
     const opLobby = config.querySelector('[data-config-op="lobby"]');
     const marcarLobby = () => { if (ehMesa() && !opLobby.closest('[data-vista]').hidden) opLobby.focus({ preventScroll: true }); };
+    // barras de SOBE e DESCE (asset UpDown) nas listas de Anúncios, Mensagens...
+    config.querySelectorAll('.op-rola').forEach((r) => window.BarraUpDown?.ligar(r, { largura: 26 }));
     const mostrarVista = (vista) => {
       vistas.forEach((v) => { v.hidden = v.dataset.vista !== vista; });
       tituloConfig.textContent = TITULO_CONFIG[vista];

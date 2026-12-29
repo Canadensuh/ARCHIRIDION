@@ -14,7 +14,7 @@ export const asset = (caminho) =>
 /** Assets da Tela Inicial (caminhos iguais aos da pasta assets-supabase/). */
 export const ASSET = {
   arc: asset('marca/arc.ico') + '?v=2',   // favicon = ARC Icon Logo
-  logo: asset('marca/archiridion-logo.webp') + '?v=2',   // Archiridion New Logo (1600×571)
+  logo: asset('marca/archiridion-logo.webp') + '?v=3',   // Archiridion New Logo (1600×571)
   maple: asset('marca/mapleprojectseries-logo.png'),
   botaoMenu: asset('tela-inicial/botoes/botao-main-menu.png'),
   newsEsquerda: asset('tela-inicial/botoes/news-botao-esquerda.png'),
@@ -50,7 +50,7 @@ export const ASSET = {
     vault: asset('tela-inicial/icones/cofre.webp'),             // O Cofre de Edgar
     megafone: asset('tela-inicial/icones/anuncios.webp'),       // Avisos
     envelope: asset('tela-inicial/icones/mensagens.webp'),      // Mensagens
-    box: asset('tela-inicial/icones/inventario.webp'),          // Loja
+    box: asset('tela-inicial/icones/loja.webp'),                // Loja (Shop)
     config: asset('tela-inicial/icones/configuracoes.webp'),    // Configurações
   },
 };

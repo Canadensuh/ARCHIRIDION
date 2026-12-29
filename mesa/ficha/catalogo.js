@@ -15,6 +15,18 @@ window.CATALOGO = (function () {
     const L = (p) => BASE_MESA + p;
 
     const IMG = {
+        SLOT_LOJA: A('loja/shop-slot.webp'),      // Shop Slot: a vitrine de cada item na loja
+        /* peças da loja: botões + SUPORTE MAC/FEM do Lobby (seções), Voltar, Fita (preço), Estante (prateleiras) */
+        LOJA_PECAS: {
+            BOTAO:   A('tela-inicial/botoes/botao-main-menu.png'),
+            MAC:     A('tela-inicial/graficos/suporte-mac.png'),
+            FEM:     A('tela-inicial/graficos/suporte-fem.png'),
+            VOLTAR:  A('tela-inicial/contrato/voltar.webp'),
+            FITA:    A('loja/fita.webp'),          // Fita: a base do preço (com a moeda do jogo)
+            ESTANTE: A('loja/estante.webp?v=2'),
+            PELUCIA: A('loja/cat-oni-pelucia.webp')        // Estante: 4 prateleiras, uma fileira de itens em cada
+        },
+        FUNDO_LOJA: A('loja/o-relicario.webp'),   // O Relicário: fundo da loja — guardado; por enquanto a loja usa o design anterior (testes)
         /* botões de ARMA: Punch (arma 1) e Kick (arma 2) por padrão; com uma arma
            equipada no inventário, o botão vira a moldura (Arma_Icon) com o ícone dela */
         ARMAS: {
@@ -158,6 +170,7 @@ window.CATALOGO = (function () {
     };
 
     const SONS = {
+        musicaLoja:  A('audios/musicas/shop-soundtrack.mp3'),   // Shop Soundtrack: em looping enquanto O Relicário está aberto
         coinNormal:  A('audios/efeitos/clash-coin/coin-normal.wav'),
         coinFail:    A('audios/efeitos/clash-coin/coin-fail.wav'),
         reset:       A('audios/efeitos/lifebar/reset.wav'),
@@ -195,7 +208,7 @@ window.CATALOGO = (function () {
 
     /* ===== HABILIDADES / INVENTÁRIO (igual ao CONFIG original) ===== */
     const ASSETS = {
-        MAIN_BG:            L('imagens/painel-habilidades.webp'),   // MainUI_Glossary (barra de habilidades)
+        MAIN_BG:            L('imagens/painel-habilidades.webp') + '?v=2',   // MainUI_Glossary (barra de habilidades)
         SLOT_BG:            A('interface/paineis/tv-bg.png'),
         CARD_BG:            A('interface/paineis/card-bg.png'),
         SKILL_BADGE_BG:     A('interface/paineis/skill-badge-bg.png'),
@@ -958,10 +971,14 @@ window.CATALOGO = (function () {
         POR_ITEM: { 'cupom-violeta': 3, 'cartao-black-gold': 6, 'fortuna': 7, 'urna-dourada': 8 }
     };
     /* ===== SEÇÕES DA LOJA (as gavetas do Relicário) =====
-       icone = o item que representa a seção. Cada relíquia fica em UMA seção; as armas entram sozinhas em ARMAS.
+       icone = o item que representa a seção. Cada relíquia fica em UMA seção.
+       As armas entram sozinhas, pelo tipo delas em ARMAS (tipo null = ESPECIAIS).
        Relíquia nova: pôr o id aqui (fora da lista ela só aparece na pesquisa). */
     const LOJAS = [
-        { nome: 'ARMAS', icone: 'guilhotina', categoria: 'ARMA', itens: [] },
+        { nome: 'CORTE',       icone: 'guilhotina',         categoria: 'ARMA', tipo: 'CORTE',       itens: [] },
+        { nome: 'PERFURAÇÃO',  icone: 'equalizador',        categoria: 'ARMA', tipo: 'PERFURACAO',  itens: [] },
+        { nome: 'CONTUNDENTE', icone: 'martelo-voraz',      categoria: 'ARMA', tipo: 'CONTUNDENTE', itens: [] },
+        { nome: 'ESPECIAIS',   icone: 'manopla-do-destino', categoria: 'ARMA', tipo: null,          itens: [] },
         { nome: 'CURA', icone: 'kit-medico', itens: ['doces-sortidos', 'coxa-de-frango', 'kit-de-sutura', 'bolsa-de-sangue', 'vitalis',
             'restaurador', 'nevoa', 'kit-medico', 'copo-de-licor', 'vinho-de-reserva'] },
         { nome: 'COMBATE', icone: 'luvas-flamejantes', itens: ['estaca-de-madeira', 'dupla-de-tijolos', 'prego-gigante', 'rocha-do-sapo', 'barril-bambo',

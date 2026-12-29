@@ -6,7 +6,8 @@ const KEY = 'archiridion.settings.v1';
 
 export const DEFAULTS = Object.freeze({
   volumeGeral: 0.8,
-  volumeMusica: 0.5,
+  volumeMusica: 0.5,   // música do Lobby
+  volumeLoja: 0.5,     // música do Relicário (a loja da mesa)
   volumeEfeitos: 0.7,
   efeitosCRT: true,
   reduzirMovimento: false,

@@ -133,7 +133,8 @@ export function criarAndarMesa(mm, aoMudar) {
       vigiaPecas.observe(pecas[0], { childList: true, characterData: true, attributes: true, subtree: true });
     }
     const pintar = () => {
-      const aberto = Boolean(raiz.dataset.aba) && raiz.dataset.aba !== 'ficha';   // data-aba: ficha.js, atualizarEscopo
+      // data-aba: ficha.js, atualizarEscopo. Na LOJA o Perfil e as OPTIONS continuam na frente, no lugar deles
+      const aberto = Boolean(raiz.dataset.aba) && !['ficha', 'loja'].includes(raiz.dataset.aba);
       clearTimeout(tFoco);
       if (!c?.pronta) { topo.classList.toggle('is-escuro', aberto); return; }   // cópia ainda carregando: só escurece
       const trocar = (atras) => {
@@ -251,6 +252,7 @@ export function criarAndarMesa(mm, aoMudar) {
     topo.classList.remove('is-aceso');
     mm.classList.remove('na-mesa');
     if (estava) {
+      try { quadro?.contentWindow?.fecharLoja?.(); } catch { /* ficha ainda carregando */ }
       sfx('tap');
       pausarMusica(false);
       aoMudar(false);

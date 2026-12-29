@@ -52,21 +52,43 @@ export function sfx(nome) {
 
 /** Chamado no primeiro gesto do usuário (política de autoplay dos navegadores). */
 export function unlockAudio() {
-  if (music && music.paused) music.play().catch(() => {});
+  if (music && music.paused && !naMesa) music.play().catch(() => {});
 }
 
 /* ---------------- Música ---------------- */
 let music = null;
+/* TRAVA DA MESA: enquanto a mesa está aberta a música do Lobby NÃO toca de jeito nenhum
+   (nem pelo primeiro clique, nem por playMusic, nem por mexer no volume). */
+let naMesa = false;
+let fade = null;   // { timer } do fade em andamento
 
 function volMusica() {
   const s = getSettings();
   return s.volumeGeral * s.volumeMusica;
 }
 
+/** Leva o volume da música até alvo() em ms; no fim chama fim(). alvo é função: segue o slider durante o fade. */
+function fadeMusica(alvo, ms, fim) {
+  clearInterval(fade?.timer);
+  const a = music;
+  if (!a) return;
+  const passo = 30;
+  const inicio = a.volume;
+  const t0 = performance.now();
+  fade = {
+    timer: setInterval(() => {
+      if (a !== music) { clearInterval(fade.timer); fade = null; return; }
+      const p = Math.min(1, (performance.now() - t0) / ms);
+      a.volume = Math.max(0, Math.min(1, inicio + (alvo() - inicio) * p));
+      if (p >= 1) { clearInterval(fade.timer); fade = null; fim?.(); }
+    }, passo),
+  };
+}
+
 export function playMusic(src) {
   if (!src) return;
   if (music && music.dataset.src === src) {
-    if (music.paused) music.play().catch(() => {});
+    if (music.paused && !naMesa) music.play().catch(() => {});
     return;
   }
   stopMusic();
@@ -75,23 +97,33 @@ export function playMusic(src) {
   music.dataset.src = src;
   music.volume = volMusica();
   music.addEventListener('error', () => { music = null; });
-  music.play().catch(() => {});
+  if (!naMesa) music.play().catch(() => {});   // na mesa: fica pronta, mas só toca quando voltar ao Lobby
 }
 
 export function stopMusic() {
+  clearInterval(fade?.timer);
+  fade = null;
   if (music) {
     music.pause();
     music = null;
   }
 }
 
-/** A MESA tem o próprio som: a música do Lobby pausa ao descer e continua de onde parou ao subir. */
-export function pausarMusica(pausar) {
+/** A MESA tem o próprio som: ao descer, a música do Lobby some num FADE OUT e pausa (e fica travada);
+    ao subir, volta de onde parou subindo o volume aos poucos. */
+export function pausarMusica(pausar, ms = 1000) {
+  naMesa = pausar;
   if (!music) return;
-  if (pausar) music.pause();
-  else music.play().catch(() => {});
+  if (pausar) {
+    if (music.paused) return;
+    fadeMusica(() => 0, ms, () => { if (naMesa) music?.pause(); });
+  } else {
+    if (music.paused) music.volume = 0;
+    music.play().catch(() => {});
+    fadeMusica(volMusica, 800);
+  }
 }
 
 on('settings', () => {
-  if (music) music.volume = volMusica();
+  if (music && !fade && !naMesa) music.volume = volMusica();   // durante um fade, o próprio fade segue o slider
 });

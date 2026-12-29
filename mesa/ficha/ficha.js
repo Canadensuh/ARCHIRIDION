@@ -35,6 +35,9 @@ const Palco = {
         this.s = s;
         this.ox = (window.innerWidth - this.W * s) / 2;
         this.oy = (window.innerHeight - this.H * s) / 2;
+        /* sobra da janela fora do palco 16:9 (em px do palco): a LOJA usa para cobrir a tela inteira */
+        palco.style.setProperty('--fora-x', `${this.ox / s}px`);
+        palco.style.setProperty('--fora-y', `${this.oy / s}px`);
         palco.style.transform = `translate(${this.ox}px, ${this.oy}px) scale(${s})`;
     },
     /** Converte coordenadas do mouse/toque (tela real) para o palco 1920×1080. */
@@ -575,25 +578,39 @@ function htmlHab() {
     </div>
 </div>
 
-<div class="loja" id="collectOverlay" role="dialog" aria-label="O Relicário">
+<div class="loja" id="collectOverlay" role="dialog" aria-label="O Relicário" style="--slot-loja:url('${IMG.SLOT_LOJA}');--btn-img:url('${IMG.LOJA_PECAS.BOTAO}');--fita-preco:url('${IMG.LOJA_PECAS.FITA}');--estante:url('${IMG.LOJA_PECAS.ESTANTE}')">
     <div class="loja-interior">
-        <nav class="loja-gavetas" id="lojaAbas" aria-label="Seções"></nav>
+        <!-- seções: os botões do Lobby, o 1º segurado pelo SUPORTE MAC e os outros pelos SUPORTES FEM -->
+        <img class="loja-pelucia" src="${IMG.LOJA_PECAS.PELUCIA}" alt="" draggable="false">
+        <div class="loja-menu" id="lojaMenu">
+            <div class="loja-suportes" aria-hidden="true">
+                ${C.LOJAS.slice(1).map((_, n, a) => `<img class="loja-fem" src="${IMG.LOJA_PECAS.FEM}" alt="" draggable="false" style="top:${(1.91 + 130.32 * (a.length - 1 - n)).toFixed(2)}px">`).join('')}
+                <img class="loja-mac" src="${IMG.LOJA_PECAS.MAC}" alt="" draggable="false">
+            </div>
+            <nav class="loja-gavetas" id="lojaAbas" aria-label="Seções"></nav>
+        </div>
         <div class="loja-prateleiras" id="collectGrid"></div>
         <div class="loja-vitrine vazia" id="lojaVitrine">
             <div class="redoma"><img class="redoma-item" id="redomaItem" alt=""></div>
             <div class="vitrine-card" id="vitrineCard"></div>
             <div class="vitrine-compra">
-                <div class="etiqueta"><span id="vitrinePreco"></span><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></div>
+                <div class="loja-preco grande"><b id="vitrinePreco"></b><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></div>
                 <button type="button" class="loja-comprar" id="lojaComprar">COMPRAR</button>
             </div>
         </div>
     </div>
-    <div class="loja-letreiro">
-        <div class="loja-nome">O Relicário</div>
-        <div class="loja-secao" id="collectSubtitle"></div>
-        <button type="button" class="loja-fechar" id="collectClose"><img data-asset="CLOSE_BTN" alt="Sair da loja"></button>
-    </div>
     <div class="loja-toldo"></div>
+    <div class="loja-sombra-perfil" aria-hidden="true"></div>   <!-- escurece atrás do Perfil e das OPTIONS do site (só na mesa do Lobby) -->
+    <div class="loja-letreiro">
+        <!-- a PLACA do título, pendurada por duas correntes -->
+        <div class="loja-placa">
+            <img class="loja-corrente esq" src="${C.GRID.CORRENTE.VERTICAL}" alt="" draggable="false">
+            <img class="loja-corrente dir" src="${C.GRID.CORRENTE.VERTICAL}" alt="" draggable="false">
+            <div class="loja-nome">o Relicario</div>
+        </div>
+        <div class="loja-secao" id="collectSubtitle"></div>
+    </div>
+    <button type="button" class="loja-fechar" id="collectClose" aria-label="Voltar"><img src="${IMG.LOJA_PECAS.VOLTAR}" alt="" draggable="false"></button>
     <div class="loja-balcao">
         <input type="text" class="collect-search loja-pesquisa" id="collectSearch" placeholder="Pesquisar na loja..." />
         <div class="loja-espaco"><span>ARMAS<b id="lojaEspArmas"></b></span><span>RELÍQUIAS<b id="lojaEspRel"></b></span></div>
@@ -3742,6 +3759,7 @@ const Hab = (function iniciarHab() {
         const collectClose    = document.getElementById('collectClose');
         const collectSearch   = document.getElementById('collectSearch');
         const collectGrid     = document.getElementById('collectGrid');
+        window.BarraUpDown?.ligar(collectGrid, { largura: 30, margem: 6 });   // barra de SOBE e DESCE (UpDown)
 
         const catalogoPorId = {};
         CONFIG.ITEMS_CATALOG.forEach(it => { catalogoPorId[it.id] = it; });
@@ -4211,11 +4229,14 @@ const Hab = (function iniciarHab() {
            Pesquisar procura na loja inteira. */
         const lojaAbas = document.getElementById('lojaAbas');
         const vitrine = document.getElementById('lojaVitrine');
-        let lojaAtual = 1, escolhido = null;                       // 0 = ARMAS
+        // as primeiras seções são as das ARMAS (CORTE · PERFURAÇÃO · CONTUNDENTE · ESPECIAIS)
+        const ehSecaoArma = (i) => C.LOJAS[i].categoria === 'ARMA';
+        const PRIMEIRA_RELIQUIA = C.LOJAS.findIndex(l => l.categoria !== 'ARMA');
+        let lojaAtual = PRIMEIRA_RELIQUIA, escolhido = null;
         C.LOJAS.forEach((l, i) => {
             const b = document.createElement('button');
-            b.type = 'button'; b.className = 'loja-gaveta';
-            b.innerHTML = `<span class="gaveta-icone"><img src="${catalogoPorId[l.icone].icon}" alt=""></span><span class="gaveta-placa">${esc(l.nome)}</span>`;
+            b.type = 'button'; b.className = 'loja-gaveta'; b.style.setProperty('--i', i);
+            b.innerHTML = `<span class="gaveta-rot">${esc(l.nome)}</span>`;   // igual aos botões do Lobby
             b.addEventListener('click', () => { abrirSecao(i); playSound('select-sound'); });
             lojaAbas.appendChild(b);
         });
@@ -4225,14 +4246,53 @@ const Hab = (function iniciarHab() {
             renderCollectGrid('');
             collectGrid.scrollTop = 0;
         }
+        /* SHOP SOUNDTRACK: começa subindo o volume (fade in) quando a loja abre; ao sair some num FADE OUT
+           e PAUSA onde está — ao voltar, continua dali. Volume = Volume Geral × Música do Relicário (Configurações). */
+        let musicaLoja = null, fadeLoja = 0;
+        const volumeMusicaLoja = () => {
+            let s = {};
+            try { s = JSON.parse(localStorage.getItem('archiridion.settings.v1')) || {}; } catch (_) {}
+            return Math.max(0, Math.min(1, (s.volumeGeral ?? 0.8) * (s.volumeLoja ?? 0.5)));   // Configurações → Áudio → Música do Relicário
+        };
+        function fadeMusicaLoja(alvo, ms, fim) {
+            clearInterval(fadeLoja);
+            const a = musicaLoja, inicio = a.volume, t0 = performance.now();
+            fadeLoja = setInterval(() => {
+                const p = Math.min(1, (performance.now() - t0) / ms);
+                a.volume = Math.max(0, Math.min(1, inicio + (alvo() - inicio) * p));
+                if (p >= 1) { clearInterval(fadeLoja); fadeLoja = 0; if (fim) fim(); }
+            }, 30);
+        }
+        function tocarMusicaLoja() {
+            if (!SONS.musicaLoja) return;
+            if (!musicaLoja) { musicaLoja = new Audio(SONS.musicaLoja); musicaLoja.loop = true; musicaLoja.preload = 'auto'; musicaLoja.volume = 0; }
+            if (musicaLoja.paused) musicaLoja.volume = 0;
+            musicaLoja.play().catch(() => {});
+            fadeMusicaLoja(volumeMusicaLoja, 700);
+        }
+        function pausarMusicaLoja(ms = 900) {
+            if (!musicaLoja || musicaLoja.paused) return;
+            fadeMusicaLoja(() => 0, ms, () => { if (!collectOverlay.classList.contains('active')) musicaLoja.pause(); });
+        }
+        // mexeu no volume nas Configurações (outra página/camada): acompanha na hora
+        window.addEventListener('storage', (e) => { if (musicaLoja && !fadeLoja && !musicaLoja.paused && e.key === 'archiridion.settings.v1') musicaLoja.volume = volumeMusicaLoja(); });
+        window.addEventListener('pagehide', () => { clearInterval(fadeLoja); if (musicaLoja) musicaLoja.pause(); });
+
         function openCollectModal(slotIndex) {
             pendingSlotIndex = slotIndex;
-            abrirSecao(isLargeSlot(slotIndex) ? 0 : (lojaAtual || 1));
+            // slot de arma → abre numa seção de arma (a última vista); slot de relíquia → numa de relíquia
+            const querArma = isLargeSlot(slotIndex);
+            abrirSecao(ehSecaoArma(lojaAtual) === querArma ? lojaAtual : (querArma ? 0 : PRIMEIRA_RELIQUIA));
             collectOverlay.classList.add('active');
+            tocarMusicaLoja();
+            // os SUPORTES e os botões das seções CAEM de cima, como no Lobby (mesmo som da queda)
+            const menu = document.getElementById('lojaMenu');
+            menu.classList.remove('is-caindo'); void menu.offsetWidth; menu.classList.add('is-caindo');
+            tocar(SONS.dossieEntrada);
             atualizarEscopo();                                      // aba 'loja': as teclas da ficha ficam paradas
             playSound('click-sound');
         }
-        function closeCollectModal() { collectOverlay.classList.remove('active'); pendingSlotIndex = -1; collectSearch.blur(); atualizarEscopo(); }
+        function closeCollectModal() { collectOverlay.classList.remove('active'); pausarMusicaLoja(); pendingSlotIndex = -1; collectSearch.blur(); atualizarEscopo(); }
 
         function escolher(item) {
             escolhido = item;
@@ -4250,7 +4310,9 @@ const Hab = (function iniciarHab() {
             const t = normalizeText(term.trim()), secao = C.LOJAS[lojaAtual];
             document.getElementById('collectSubtitle').textContent = t ? 'PESQUISA' : secao.nome;
             [...lojaAbas.children].forEach((b, i) => b.classList.toggle('ativa', !t && i === lojaAtual));
-            const daSecao = (it) => secao.categoria ? it.category === secao.categoria : secao.itens.includes(it.id);
+            const daSecao = (it) => secao.categoria
+                ? it.category === secao.categoria && (C.ARMAS[it.id]?.tipo ?? null) === secao.tipo
+                : secao.itens.includes(it.id);
             const list = CONFIG.ITEMS_CATALOG
                 .filter(it => t ? normalizeText(it.name).includes(t) : daSecao(it))
                 .sort((a, b) => (a.level || 0) - (b.level || 0) || C.precoDe(a) - C.precoDe(b));
@@ -4258,10 +4320,13 @@ const Hab = (function iniciarHab() {
             list.forEach(item => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.className = 'loja-item'; b.dataset.id = item.id; b.dataset.preco = C.precoDe(item);
-                b.innerHTML = `<img class="nivel" src="${CONFIG.ASSETS.LEVEL[item.level] || CONFIG.ASSETS.LEVEL[1]}" alt="Nível ${item.level}">
+                /* SHOP SLOT: nome no letreiro de cima; dentro do vidro o item, o nível (I–IV), o efeito e o preço */
+                const efeito = item.efeitoIcone || (item.effect && C.ASSETS.EFFECT[item.effect]);
+                b.innerHTML = `<span class="nome${item.name.length > 15 ? ' longo' : ''}">${esc(item.name)}</span>
                     <img class="produto" src="${item.icon}" alt="" draggable="false">
-                    <span class="etiqueta">${C.precoDe(item)}<img src="${IMG.MOEDA_BOLSA}" alt="moedas"></span>
-                    <span class="nome">${esc(item.name)}</span>`;
+                    <img class="nivel" src="${CONFIG.ASSETS.LEVEL[item.level] || CONFIG.ASSETS.LEVEL[1]}" alt="Nível ${item.level}">
+                    ${efeito ? `<img class="efeito" src="${efeito}" alt="" draggable="false">` : ''}
+                    <span class="loja-preco"><b>${C.precoDe(item)}</b><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></span>`;   // a Fita com o preço e a moeda
                 b.addEventListener('click', () => { escolher(item); playSound('select-sound'); });
                 collectGrid.appendChild(b);
             });
@@ -4377,6 +4442,8 @@ const Hab = (function iniciarHab() {
         window.invFunctions = {
             /** Abre a loja sem slot escolhido: a compra vai para o primeiro livre. */
             abrirLoja: () => openCollectModal(-1),
+            /** Fecha a loja (ex.: voltou para o Lobby com ela aberta) — a música para onde está. */
+            fecharLoja: () => { if (collectOverlay.classList.contains('active')) closeCollectModal(); },
             render: renderInventory,
             reset: resetInventory,
             changeQty: changeSelectedQty,
@@ -4561,6 +4628,7 @@ window.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 /* botão LOJA das OPTIONS (o site chama de fora): abre a loja por cima da mesa, sem descer a barra */
+window.fecharLoja = () => window.invFunctions?.fecharLoja?.();
 window.abrirLoja = () => {
     if (salaAndando || Estado.gaveta || Estado.notas || Estado.dossie || modalHabAberto()) return false;
     window.invFunctions.abrirLoja();

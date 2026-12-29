@@ -393,16 +393,16 @@
 .mm-config.is-mesa .mm-config-opcoes { top: 351px; gap: 12px; }
 .mm-config.is-mesa .mm-config-opcoes .mm-config-op { height: 62px; }
 /* ÁUDIO: volumes (mesmo estilo dos botões) + Retornar */
-.mm-config-audio { position: absolute; left: 660px; top: 352px; width: 600px; z-index: 3; display: grid; gap: 18px; }
+.mm-config-audio { position: absolute; left: 650px; top: 344px; width: 620px; z-index: 3; display: grid; gap: 14px; }
 .mm-config-audio[hidden], .mm-config-opcoes[hidden] { display: none; }
-.mm-config-audio .mm-config-op { width: 420px; justify-self: center; }
+.mm-config-audio .mm-config-op { width: 420px; height: 64px; justify-self: center; }
 .mm-config-vol {
-  display: grid; grid-template-columns: 232px 1fr 64px; align-items: center; gap: 16px; white-space: nowrap;
-  height: 72px; padding: 0 22px;
+  display: grid; grid-template-columns: 262px 1fr 60px; align-items: center; gap: 14px; white-space: nowrap;
+  height: 64px; padding: 0 20px;
   background: rgba(226, 188, 160, 0.72);
   border: 4px solid #4f4f4f; border-radius: 6px;
   box-shadow: 0 4px 8px rgba(60, 30, 20, 0.35);
-  color: #000; font-family: 'Bebas Neue', var(--font-title); font-size: 30px; line-height: 1; letter-spacing: 2px;
+  color: #000; font-family: 'Bebas Neue', var(--font-title); font-size: 28px; line-height: 1; letter-spacing: 1.5px;
 }
 .mm-config-vol b { font-weight: 400; text-align: right; }
 /* barra de volume: parte cheia escura, resto clarinho; puxador retangular cinza escuro */
