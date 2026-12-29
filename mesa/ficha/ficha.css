@@ -60,7 +60,7 @@ html, body {
     isolation: isolate;      /* os z-index daqui de dentro não passam na frente da barra */
 }
 /* TESTES/INVENTÁRIO abertos: a mesa escurece por trás da barra. É uma camada por cima da mesa e POR BAIXO
-   do retrato, da moeda da bolsa e das barras de vida/sanidade, que continuam claros. */
+   do retrato e das barras de vida/sanidade, que continuam claros. */
 .cena::after {
     content: ''; position: absolute; inset: 0; z-index: 10; pointer-events: none; visibility: hidden;
     backdrop-filter: brightness(1) saturate(1) blur(0);
@@ -68,7 +68,6 @@ html, body {
 }
 .cena.subiu::after { visibility: visible; backdrop-filter: brightness(0.25) saturate(0.6) blur(1.5px); transition: backdrop-filter 0.95s ease; }
 .cena:is(.subiu, .clareando) :is(.pos-perfil, .pos-barras) { z-index: 11; }
-.cena:is(.subiu, .clareando) .moeda-bolsa { z-index: 12; }
 .palco.sem-transicao .cena::after, .palco.sem-transicao .sala, .palco.sem-transicao .perfil-fundo { transition: none !important; }
 /* PERFIL + OPTIONS do site (cópia feita por andar-mesa.js): fica entre a mesa e a barra de TESTES/INVENTÁRIO,
    então a barra passa NA FRENTE. Só aparece com a barra ou as Anotações abertas; escurece igual à mesa. */
@@ -90,7 +89,7 @@ body.mesa-teste .mod-grid #linesCanvas { display: none; }
 /* VOLTAR: só na ficha aberta sozinha pelo endereço dela; dentro do site a saída é Configurações → Voltar para o Lobby */
 html.no-andar .btn-voltar { display: none; }
 .cena .btn-voltar {
-    position: absolute; left: 43px; top: 246px; width: 114px; height: 56px; z-index: 3;
+    position: absolute; left: 246px; top: 226px; width: 114px; height: 56px; z-index: 3;
     padding: 0; border: none; background: none; cursor: var(--cursor-on, pointer);
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
     transition: transform 0.15s ease, filter 0.2s;
@@ -116,30 +115,17 @@ html.no-andar .btn-voltar { display: none; }
 html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: quem mostra o saldo é o Perfil (andar-mesa.js) */
 .cena .pos-lunacy .mod-lunacy { transform: translateY(-50%) scale(1); }
 
-/* ---------- MOEDAS: bolsa (sobre o retrato) ⇄ extras do Clash Coin ----------
-   Mesma moeda do Clash. 0 = some · 1 = só a moeda · 2…10 = numeral romano em cima.
-   Inclinada como o retrato (≈ −5°). */
-.cena .moeda-bolsa {
-    position: absolute; left: 144px; top: 166px; width: 64px; height: 64px; z-index: 4;
-    padding: 0; border: none; background: none; cursor: var(--cursor-on, pointer);
-    display: grid; place-items: center;
-    --incl: rotate(-5deg);
-    transform: var(--incl);
-    transition: transform 0.15s ease, filter 0.15s ease;
-    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.85));
+/* ---------- MOEDAS DA BOLSA: no INVENTÁRIO, embaixo do UNIFORME; o contador fica no canto direito de baixo da moeda ---------- */
+.mod-hab .moeda-bolsa { position: relative; width: 100%; height: 100%; display: grid; place-items: center; cursor: var(--cursor-on, pointer); transition: transform 0.2s; }
+.mod-hab .moeda-bolsa:hover { transform: scale(1.05); }
+.mod-hab .mb-moeda { width: 82%; height: 82%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.8)); }
+.mod-hab .mb-num {
+    position: absolute; right: 5px; bottom: 1px; pointer-events: none;
+    font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; letter-spacing: 1px; color: #ffd98c;
+    -webkit-text-stroke: 4px #1c0a02; paint-order: stroke fill; text-shadow: 0 2px 3px #000;
 }
-.cena .moeda-bolsa img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.cena .moeda-bolsa .mb-num {
-    grid-area: 1 / 1; position: relative; top: 1px; pointer-events: none;
-    font-family: 'New Rocker', cursive; font-size: 23px; line-height: 1; letter-spacing: 0.5px;
-    color: #471800;
-    text-shadow: 0 1px 0 rgba(255, 214, 150, 0.55), 0 -1px 0 rgba(60, 15, 0, 0.5);
-}
-.cena .moeda-bolsa:hover { transform: var(--incl) translateY(-3px) scale(1.06); filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.9)) brightness(1.1); }
-.cena .moeda-bolsa:active { transform: var(--incl) scale(0.94); }
-.cena .moeda-bolsa.vazia { visibility: hidden; }
-.cena .moeda-bolsa.mudou { animation: mbPop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
-@keyframes mbPop { 0% { transform: var(--incl, none) scale(0.75); } 100% { transform: var(--incl, none); } }
+.mod-hab .moeda-bolsa.mudou :is(.mb-moeda, .mb-num) { animation: mbPop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes mbPop { 0% { transform: scale(0.75); } 100% { transform: none; } }
 
 /* extras: 5 casas em volta do Clash Coin (o JS põe left/top de cada uma a
    partir do centro da moeda: em cima, descendo pela direita até embaixo) */
@@ -411,7 +397,7 @@ html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: que
 }
 /* o ícone escurece para mostrar o valor → o texto escurece junto */
 .mod-vida .dice-image.darken ~ .rotulo-id { filter: brightness(0.5); }
-/* TIPO DE DANO (Corte · Perfuração · Contundente): em cima do Shift_Button (só com Arma_Icon).
+/* TIPO DE DANO (Corte · Perfuração · Contundente): em cima do Shift_Button.
    O hexágono do Shift_Button tem o centro em 35% / 77,2% do botão (já com o translateX dele). */
 .mod-vida .main-dice .arma-tipo {
     position: absolute; left: 26.5%; top: 66.7%; width: 21%; height: 21%; object-fit: contain;
@@ -792,7 +778,8 @@ html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: que
 }
 .mod-hab .table-wrapper {
     position: absolute; left: 430px; top: 205px; width: 760px; height: 445px;
-    overflow-y: auto; overflow-x: hidden; padding-right: 4px; background: transparent;
+    overflow: visible;   /* quem rola é a .table-scroll; só com o SCROLL do mouse (sem a barra UpDown) */
+    padding-right: 4px; background: transparent;
     z-index: 3; display: flex; flex-direction: column; scrollbar-width: none;
 }
 .mod-hab .table-wrapper::-webkit-scrollbar { display: none; }
@@ -809,7 +796,7 @@ html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: que
 .mod-hab .search-bar::placeholder, .mod-hab .inv-search::placeholder, .mod-hab .collect-search::placeholder { color: var(--c-text-muted); }
 .mod-hab .search-bar:focus, .mod-hab .inv-search:focus, .mod-hab .collect-search:focus { border-color: var(--c-gold); }
 .mod-hab .search-bar { margin-bottom: 8px; }
-.mod-hab .table-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding-right: 4px; scrollbar-width: none; }
+.mod-hab .table-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px; scrollbar-width: none; }
 .mod-hab .table-scroll::-webkit-scrollbar { display: none; }
 .mod-hab table { width: 100%; border-collapse: collapse; }
 .mod-hab thead th {
@@ -940,7 +927,7 @@ html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: que
 }
 .mod-hab .inv-search { margin-bottom: 8px; }
 .mod-hab .inv-grid {
-    flex: 1; overflow-y: auto; overflow-x: hidden; padding-right: 4px; scrollbar-width: none;
+    flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px; scrollbar-width: none;
     display: grid;
     grid-template-columns: var(--grid-small-col) repeat(8, 1fr) var(--grid-small-col) var(--grid-small-col);
     grid-template-rows: repeat(5, 1fr);
@@ -1440,7 +1427,7 @@ html.no-andar .cena .pos-lunacy { visibility: hidden; }   /* dentro do site: que
 .mod-grid .slot .peca-arma img { position: absolute; pointer-events: none; user-select: none; }
 .mod-grid .slot .peca-arma .pa-moldura { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .mod-grid .slot .peca-arma .pa-item { left: 25%; top: 21%; width: 56%; height: 52%; object-fit: contain; }   /* mesmo encaixe do botão de arma da ficha */
-.mod-grid .slot .peca-arma .pa-shift { inset: 0; width: 100%; height: 100%; object-fit: contain; transform: translateX(5.08%); }   /* Shift_Button por cima (só Arma_Icon) */
+.mod-grid .slot .peca-arma .pa-shift { inset: 0; width: 100%; height: 100%; object-fit: contain; transform: translateX(5.08%); }   /* Shift_Button por cima */
 .mod-grid .slot .peca-arma .pa-tipo { left: 24.5%; top: 66.7%; width: 21%; height: 21%; object-fit: contain; }   /* tipo de dano em cima do Shift_Button */
 
 /* ---------- TURNO ----------

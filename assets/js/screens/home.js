@@ -29,14 +29,16 @@ import { criarAndarMesa } from '../components/andar-mesa.js';
 import { carregarRecados } from '../components/recados.js';
 import { htmlSala, htmlCheia, ligarSala } from '../components/sala-controle.js';
 import { htmlCofre, ligarCofre } from '../components/cofre-edgar.js';
+import { carregarModos, modoDoCaminho, nomeDoModo, htmlJogar, ligarJogar } from '../components/area-jogar.js';
+import { htmlFacaParte, ligarFacaParte } from '../components/faca-parte.js';
 
 const MENU = [
   // sem `go` = DESLIGADO (preto e branco, não clica): a tela ainda não foi feita
-  { label: 'Jogar', destaque: true },
+  { label: 'Jogar', destaque: true, go: '/jogar' },
   { label: 'Contrato', go: '/contratos' },
   { label: 'Extração' },
   { label: 'Teatro' },
-  { label: 'Faça Parte' },
+  { label: 'Faça Parte', go: '/faca-parte' },
 ];
 
 // Botões da OptionsTable (canto superior direito). 'acao' = a vista que desce no painel (a Loja abre dentro da ficha, na mesa).
@@ -127,9 +129,15 @@ const cartaDaMesa = (path = currentPath()) => {
 };
 const ehMesa = (path = currentPath()) => path.startsWith('/mesa/');
 const ehContrato = (path = currentPath()) => path === '/contratos' || ehMesa(path);   // na MESA, o CONTRATO é o andar logo acima
+const ehJogar = (path = currentPath()) => /^\/jogar(\/|$)/.test(path);
+const ehFaca = (path = currentPath()) => path === '/faca-parte';
+/* classe da .mm para cada lugar: a câmera (CSS) vai até ele */
+const lugares = (path = currentPath()) => ({ 'no-contrato': ehContrato(path), 'no-jogar': ehJogar(path), 'no-faca': ehFaca(path) });
 const tituloDe = (path = currentPath()) => {
   const c = cartaDaMesa(path);
   if (c) return `${c.nome} ${c.sobrenome}`;
+  if (ehJogar(path)) return nomeDoModo(modoDoCaminho(path)) || 'Jogar';
+  if (ehFaca(path)) return 'Faça Parte';
   return ehContrato(path) ? 'Contrato' : '';
 };
 let trocarAndar = null;   // ligados no mount
@@ -311,7 +319,7 @@ function ligarChat(tela) {
       const r = canal.getBoundingClientRect();
       const w = canal.offsetWidth, hh = canal.offsetHeight;
       const s = w ? r.width / w : 1;   // escala do palco
-      const op = hasModal() || document.querySelector('.mm-config.aberto.is-grande') ? 0 : getComputedStyle(canal).opacity;
+      const op = hasModal() || document.querySelector('.mm-config.aberto.is-grande, .mm.no-faca') ? 0 : getComputedStyle(canal).opacity;
       const chave = [r.left, r.top, s, w, hh, op].map((v) => Math.round(v * 1000)).join(',');
       if (chave !== ultimo) {
         ultimo = chave;
@@ -349,7 +357,7 @@ export default {
   title: () => tituloDe(),
   /* /home ↔ /contratos ↔ /mesa/<ficha>: só desce/sobe o andar (o router chama isto em vez de recarregar a tela) */
   navegar(path) {
-    trocarAndar?.(ehContrato(path));
+    trocarAndar?.(path);
     trocarMesa?.(path);
     const titulo = tituloDe(path);
     document.title = titulo ? `${titulo} · ARCHIRIDION` : 'ARCHIRIDION';
@@ -358,13 +366,14 @@ export default {
   onEscape() {
     if (configAbertaFn()) return true;   // o próprio painel trata o ESC
     if (ehMesa()) return true;           // na MESA o ESC é da ficha
-    if (ehContrato()) { sfx('tap'); go('/home'); return true; }
+    if (modoDoCaminho(currentPath()) && ehJogar()) { sfx('tap'); go('/jogar'); return true; }   // dos episódios volta para as portas
+    if (ehContrato() || ehJogar() || ehFaca()) { sfx('tap'); go('/home'); return true; }
     return false;
   },
 
   async render() {
     precarregar(Object.values(ASSET).flatMap((v) => (typeof v === 'string' ? v : Object.values(v))));
-    recados = await carregarRecados();
+    [recados] = await Promise.all([carregarRecados(), carregarModos()]);
     try {
       noticias = (await loadJSON('news')).itens || [];
     } catch (err) {
@@ -373,7 +382,7 @@ export default {
     }
 
     return `
-      <div class="mm ${ehContrato() ? 'no-contrato' : ''}" data-mm>
+      <div class="mm ${Object.entries(lugares()).filter(([, sim]) => sim).map(([c]) => c).join(' ')}" data-mm>
         <div class="mm-fundo" aria-hidden="true"></div>
         <div class="mm-fundo-contrato" aria-hidden="true"></div>
         <div class="mm-nevoa" aria-hidden="true"><i></i><i></i></div>
@@ -381,6 +390,9 @@ export default {
         <div class="mm-vinheta" aria-hidden="true"></div>
 
         <div class="mm-stage" data-stage style="--btn-img:url('${ASSET.botaoMenu}')">
+          <!-- JOGAR: a sala à DIREITA (a câmera vai até ela quando o botão JOGAR é apertado) -->
+          ${htmlJogar()}
+
           <!-- CONTRATO: o andar de BAIXO (sobe quando o botão CONTRATO é apertado) -->
           <section class="mm-contrato" aria-label="Contrato">
             <div class="mm-select">
@@ -417,7 +429,7 @@ export default {
 
           <nav class="mm-menu ${suportesJaCairam ? '' : 'is-caindo'}" aria-label="Menu principal">
             ${MENU.map((m, i) => `
-              <button class="mm-btn ${m.destaque ? 'is-destaque' : ''} ${m.go ? '' : 'is-bloqueado'}" ${m.go ? `data-go="${m.go}" data-hover data-sfx="${m.go === '/contratos' ? 'none' : 'tap'}"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} style="--i:${i};${estiloQueda()}">
+              <button class="mm-btn ${m.destaque ? 'is-destaque' : ''} ${m.go ? '' : 'is-bloqueado'}" ${m.go ? `data-go="${m.go}" data-hover data-sfx="${['/contratos', '/jogar'].includes(m.go) ? 'none' : 'tap'}"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} style="--i:${i};${estiloQueda()}">
                 <span class="mm-rot">${esc(m.label)}</span>
               </button>`).join('')}
           </nav>
@@ -435,7 +447,7 @@ export default {
             <span class="mm-opcoes-garra" aria-hidden="true"><img src="${ASSET.garra}" alt="" draggable="false"></span>
             <img class="mm-opcoes-placa" src="${ASSET.perfil.opcoes}" alt="" aria-hidden="true" draggable="false">
             <div class="mm-icones" aria-label="Atalhos">
-              ${ICONES.map((b) => `<button class="mm-ico" ${b.acao ? `data-acao="${b.acao}" data-hover data-sfx="tap"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} aria-label="${esc(b.dica)}"><img src="${ASSET.icones[b.icone]}" alt="" draggable="false"></button>`).join('')}
+              ${ICONES.map((b) => `<button class="mm-ico" ${b.acao ? `data-acao="${b.acao}" data-hover data-sfx="tap"` : 'aria-disabled="true" data-hover data-sfx="tap bloqueado"'} aria-label="${esc(b.dica)}"><img src="${ASSET.icones[b.icone]}" alt="" draggable="false">${b.acao === 'anuncios' && recados.temNovo ? `<img class="mm-ico-novo" src="${ASSET.newsNovo}" alt="(novo)" draggable="false">` : ''}</button>`).join('')}
             </div>
           </div>
 
@@ -455,6 +467,7 @@ export default {
             </div>
             <div class="mm-news-display"><img src="${ASSET.newsDisplay}" alt="" aria-hidden="true" draggable="false"><h2 class="mm-news-titulo">News</h2></div>
             <img class="mm-novo" data-novo src="${ASSET.newsNovo}" alt="NEW!" draggable="false">
+            <img class="mm-newscam" src="${ASSET.newsCam}" alt="" aria-hidden="true" draggable="false">
             <div class="mm-pontos" data-pontos>${noticias.map((_, i) => `<i data-ponto="${i}"></i>`).join('')}</div>
             <div class="mm-news-ctrl">
               <button class="mm-seta" data-passo="-1" data-hover aria-label="Anúncio anterior"><img src="${ASSET.newsEsquerda}" alt="" draggable="false"></button>
@@ -477,6 +490,9 @@ export default {
               <img class="mm-maple-logo" src="${ASSET.maple}" alt="MapleProjectSeries" width="1024" height="1024" draggable="false">
             </div>
           </div>
+
+          <!-- FAÇA PARTE: o formulário surge no centro, por cima do Lobby -->
+          ${htmlFacaParte()}
 
           <!-- CONFIGURAÇÕES: o ConfigurationTable cai no centro, preso em 2 correntes (as mesmas das HABILIDADES).
                Clicar fora dele recolhe. Todas as OPTIONS usam este painel: cada data-vista é uma tela dele. -->
@@ -537,18 +553,36 @@ export default {
 
   mount(root) {
     const desligarChat = ligarChat(root.querySelector('[data-chat]'));
-    /* ---- andares: LOBBY (em cima) ↔ CONTRATO (embaixo) ---- */
+    /* ---- lugares: LOBBY ↔ CONTRATO (embaixo) · JOGAR (à direita) · FAÇA PARTE (no centro) ---- */
     const mmEl = root.querySelector('[data-mm]');
+    const jogar = ligarJogar(root);
+    const faca = ligarFacaParte(root);
+    const longeDoNews = () => ehJogar() || ehFaca();
     let tAndando = 0;
-    trocarAndar = (descer) => {
-      if (mmEl.classList.contains('no-contrato') === descer) return;
-      mmEl.classList.toggle('no-contrato', descer);
-      // desfoque nos fundos enquanto a câmera passa de um andar para o outro (esconde a emenda das imagens)
+    const mostrarLugar = (path) => {
+      const modo = ehJogar(path) ? modoDoCaminho(path) : '';
+      if (modo === null) { location.replace('#/jogar'); return; }   // porta trancada ou que não existe
+      jogar.mostrar(ehJogar(path), modo);
+      faca.mostrar(ehFaca(path));
+      root.querySelectorAll('.mm-menu, .mm-news').forEach((x) => { x.inert = ehJogar(path) || ehFaca(path); });   // fora da vista: o Tab não entra
+      root.querySelector('.mm-voltar').dataset.go = modo ? '/jogar' : '/home';
+    };
+    trocarAndar = (path) => {
+      const antes = mmEl.className;
+      const paradoAntes = /no-(jogar|faca)/.test(antes);
+      const novos = lugares(path);
+      const anda = ['no-contrato', 'no-jogar'].some((c) => mmEl.classList.contains(c) !== novos[c]);
+      Object.entries(novos).forEach(([c, sim]) => mmEl.classList.toggle(c, sim));
+      mostrarLugar(path);
+      if (paradoAntes !== longeDoNews()) pausarNews(!paradoAntes);
+      if (!anda) return;
+      // desfoque nos fundos enquanto a câmera passa de um lugar para o outro (esconde a emenda das imagens)
       mmEl.classList.add('is-andando');
       clearTimeout(tAndando);
       tAndando = setTimeout(() => mmEl.classList.remove('is-andando'), 550);
-      if (descer) sfx('start');   // Start SFX: descendo para o CONTRATO
+      if (novos['no-contrato'] || novos['no-jogar']) sfx('start');   // Start SFX: saindo do Lobby
     };
+    mostrarLugar(currentPath());
     /* ---- andar da MESA (embaixo do CONTRATO): a ficha do personagem ---- */
     let naMesa = false;
     let indoPraMesa = false;
@@ -577,7 +611,7 @@ export default {
       }, reduzMovimento() ? 0 : 450);
     });
     // abertura: o som "dossie-entrada" toca UMA vez para a queda inteira (quando a corrente começa a cair)
-    if (!suportesJaCairam && !ehContrato()) setTimeout(() => sfx('suporte'), reduzMovimento() ? 0 : QUEDA.atraso * 1000);
+    if (!suportesJaCairam && !ehContrato() && !ehJogar()) setTimeout(() => sfx('suporte'), reduzMovimento() ? 0 : QUEDA.atraso * 1000);
     suportesJaCairam = true;
     const mm = root.querySelector('[data-mm]');
     const stage = root.querySelector('[data-stage]');
@@ -600,6 +634,7 @@ export default {
       stage.style.setProperty('--s', retrato ? 1 : s);
       stage.style.width = retrato ? '' : `${w / s}px`;
       stage.style.height = retrato ? '' : `${h / s}px`;
+      stage.style.setProperty('--larg', retrato ? '100vw' : `${w / s}px`);
       stage.style.setProperty('--alt', retrato ? '100vh' : `${h / s}px`);
       mesa.ajustar(w, h, retrato);
       news.style.setProperty('--sn', retrato ? Math.min(1, (stage.clientWidth - 32) / 570) : 1);
@@ -637,8 +672,8 @@ export default {
     // na MESA, a lista já abre com o VOLTAR PARA O LOBBY marcado: ESC e ENTER saem da mesa
     const opLobby = config.querySelector('[data-config-op="lobby"]');
     const marcarLobby = () => { if (ehMesa() && !opLobby.closest('[data-vista]').hidden) opLobby.focus({ preventScroll: true }); };
-    // barras de SOBE e DESCE (asset UpDown) nas listas de Anúncios, Mensagens...
-    config.querySelectorAll('.op-rola').forEach((r) => window.BarraUpDown?.ligar(r, { largura: 26 }));
+    // barras de SOBE e DESCE (asset UpDown) em tudo que rola: Anúncios, Mensagens, Faça Parte...
+    root.querySelectorAll('.op-rola, .fp-rola, .sc-grade').forEach((r) => window.BarraUpDown?.ligar(r));
     const mostrarVista = (vista) => {
       vistas.forEach((v) => { v.hidden = v.dataset.vista !== vista; });
       tituloConfig.textContent = TITULO_CONFIG[vista];
@@ -736,7 +771,7 @@ export default {
     const onKey = (e) => {
       if (configAberta()) { if (!sala.tecla(e) && e.key === 'Escape') moverConfig(false); return; }
       if (e.key === 'Escape' && ehMesa()) { if (document.querySelector('.mm-topo.is-atras')) mesa.focar(); else if (!e.repeat) escDaMesa(); return; }
-      if (mmEl.classList.contains('no-contrato')) return;
+      if (ehContrato() || ehJogar() || ehFaca()) return;
       if (hasModal()) return;
       if (e.target.matches('input, textarea, select')) return;
       const i = botoes.indexOf(document.activeElement);
@@ -794,9 +829,9 @@ export default {
     }
     const agendar = () => {
       clearTimeout(timer);
-      if (!pausado && !naMesa && !reduzMovimento() && slides.length > 1) timer = setTimeout(() => mostrar(atual + 1, 1), (Number(noticias[atual]?.segundos) || SEG_SLIDE / 1000) * 1000);
+      if (!pausado && !naMesa && !longeDoNews() && !reduzMovimento() && slides.length > 1) timer = setTimeout(() => mostrar(atual + 1, 1), (Number(noticias[atual]?.segundos) || SEG_SLIDE / 1000) * 1000);
     };
-    // na MESA o NEWS para (carrossel e vídeo); ao subir, continua no mesmo anúncio
+    // na MESA, no JOGAR e no FAÇA PARTE o NEWS para (carrossel e vídeo); ao voltar, continua no mesmo anúncio
     function pausarNews(parar) {
       if (!parar) { pausado = false; mostrar(atual); return; }
       clearTimeout(timer);
@@ -819,6 +854,7 @@ export default {
       if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirLink(s.dataset.news); }
     });
     mostrar(0);
+    if (longeDoNews()) pausarNews(true);
     if (ehMesa()) trocarMesa(currentPath(), { animar: false });   // abriu/recarregou direto na MESA: sem descida
 
     return () => {

@@ -12,7 +12,9 @@ Site do RPG **ARCHIRIDION** (MPS — MapleProjectSeries). Ele não funciona como
 
 | Tela | Rota | O que é |
 |---|---|---|
-| Tela Inicial | `#/home` | Menu (JOGAR, CONTRATO, EXTRAÇÃO, TEATRO, FAÇA PARTE — só CONTRATO ligado; os outros ficam em preto e branco até a tela ser feita) + **NEWS** à direita |
+| Tela Inicial | `#/home` | Menu (JOGAR, CONTRATO, EXTRAÇÃO, TEATRO, FAÇA PARTE — JOGAR, CONTRATO e FAÇA PARTE ligados; os outros ficam em preto e branco até a tela ser feita) + **NEWS** à direita |
+| Jogar | `#/jogar` · `#/jogar/<modo>` | Sala à direita do Lobby: 4 portas (INTERVALLO, CHRONICLES, MEMORIES, FRACTURES) e os episódios de cada uma. Conteúdo: `data/modos.json` |
+| Faça Parte | `#/faca-parte` | Formulário de inscrição em 8 etapas, no centro da tela (`components/faca-parte.js`) |
 | Contrato | `#/contratos` → `mesa/index.html` | Cartas dos personagens; cada carta abre a ficha (`mesa/<personagem>.html`) |
 | Contrato (antigo) | `#/contratos/<personagem>` | Dossiê individual: Perfil, Atributos, Inventário, Arquivo |
 | Configurações | `#/configuracoes` | Áudio, vídeo (CRT, animações, tela cheia), jogo e conta |

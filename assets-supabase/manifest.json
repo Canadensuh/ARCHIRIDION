@@ -2753,6 +2753,114 @@
       "uso": [
         "mesa"
       ]
+    },
+    {
+      "id": "news-cam",
+      "caminho": "tela-inicial/graficos/news-cam.webp",
+      "nome_original": "NewsCam.png",
+      "tipo": "imagem",
+      "uso": [
+        "tela-inicial: canto da tela do NEWS"
+      ]
+    },
+    {
+      "id": "jogar-porta-intervallo",
+      "caminho": "jogar/portas/intervallo.webp",
+      "nome_original": "porta do modo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: portas"
+      ]
+    },
+    {
+      "id": "jogar-porta-chronicles",
+      "caminho": "jogar/portas/chronicles.webp",
+      "nome_original": "porta do modo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: portas"
+      ]
+    },
+    {
+      "id": "jogar-porta-memories",
+      "caminho": "jogar/portas/memories.webp",
+      "nome_original": "porta do modo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: portas"
+      ]
+    },
+    {
+      "id": "jogar-porta-fractures",
+      "caminho": "jogar/portas/fractures.webp",
+      "nome_original": "porta do modo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: portas"
+      ]
+    },
+    {
+      "id": "jogar-episodio-intervallo-1",
+      "caminho": "jogar/episodios/intervallo-1.webp",
+      "nome_original": "porta do episódio (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: episódios"
+      ]
+    },
+    {
+      "id": "jogar-episodio-intervallo-2",
+      "caminho": "jogar/episodios/intervallo-2.webp",
+      "nome_original": "porta do episódio (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: episódios"
+      ]
+    },
+    {
+      "id": "jogar-episodio-fechado",
+      "caminho": "jogar/episodios/fechado.webp",
+      "nome_original": "porta do episódio (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "jogar: episódios"
+      ]
+    },
+    {
+      "id": "faca-parte-o-que-e",
+      "caminho": "faca-parte/o-que-e.webp",
+      "nome_original": "formulário antigo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "faça parte"
+      ]
+    },
+    {
+      "id": "faca-parte-kadrax",
+      "caminho": "faca-parte/kadrax.webp",
+      "nome_original": "formulário antigo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "faça parte"
+      ]
+    },
+    {
+      "id": "faca-parte-kryphos",
+      "caminho": "faca-parte/kryphos.webp",
+      "nome_original": "formulário antigo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "faça parte"
+      ]
+    },
+    {
+      "id": "faca-parte-sylveris",
+      "caminho": "faca-parte/sylveris.webp",
+      "nome_original": "formulário antigo (Cloudinary)",
+      "tipo": "imagem",
+      "uso": [
+        "faça parte"
+      ]
     }
   ]
 }

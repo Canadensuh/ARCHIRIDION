@@ -21,6 +21,9 @@ import { reduzMovimento } from './settings.js';
 const ROUTES = [
   ['/home', () => import('../screens/home.js')],
   ['/contratos', () => import('../screens/home.js')],   // CONTRATO = o andar de BAIXO da tela inicial
+  ['/jogar', () => import('../screens/home.js')],       // JOGAR = a sala à DIREITA da tela inicial (as 4 portas)
+  ['/jogar/:modo', () => import('../screens/home.js')], // os episódios atrás da porta
+  ['/faca-parte', () => import('../screens/home.js')],  // FAÇA PARTE = formulário no centro, por cima do Lobby
   ['/mesa/:slug', () => import('../screens/home.js')],  // MESA do personagem = o andar embaixo do CONTRATO
   ['/contratos/:slug', () => import('../screens/contrato.js')],
   ['/configuracoes', () => import('../screens/configuracoes.js')],

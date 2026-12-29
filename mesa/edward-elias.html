@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inconsolata:wght@300;400;500;700;900&family=New+Rocker&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="ficha/ficha.css?v=20261228p">
-    <link rel="stylesheet" href="ficha/loja.css?v=20261229f">
+    <link rel="stylesheet" href="ficha/ficha.css?v=20261229t">
+    <link rel="stylesheet" href="ficha/loja.css?v=20261229k">
     <link rel="stylesheet" href="../assets/css/cursor.css">
     <script type="importmap">
     {
@@ -26,8 +26,8 @@
 <body>
 <div class="janela" id="janela"><div class="palco" id="palco"></div></div>
 
-<script src="../assets/js/components/barra-updown.js?v=1"></script>
-<script src="ficha/catalogo.js?v=20261229e"></script>
+<script src="../assets/js/components/barra-updown.js?v=3"></script>
+<script src="ficha/catalogo.js?v=20261229p"></script>
 <script>
 /* ==================================================================
    FICHA — EDWARD ELIAS
@@ -97,15 +97,7 @@
         reliquias: [
             RELIQUIA_VAZIA(1, 1, 10),
             RELIQUIA_VAZIA(2, 2, 20),
-            {
-                id: 'hab3', nome: 'RELÍQUIA DO NÓ COMPULSIVO',
-                imagem: A('personagens/edward-elias/reliquias/no-compulsivo.png'),
-                effect: 'AO ENROLAR O NÓ NO BRAÇO CONCEDA ' + VERDE('+3 PONTOS') + ' DE QUALQUER ELEMENTO',
-                curse: 'PERCA 10 DE ' + SANIDADE + ' AO USAR A RELÍQUIA',
-                coinCost: 3, cooldownSec: 120,
-                pecadoIcon: A('pecados/tabela/gloom.png'),
-                audioUse: A('audios/efeitos/personagens/edward-elias/no-compulsivo.wav')
-            },
+            RELIQUIA_VAZIA(3, 3, 30),
             RELIQUIA_VAZIA(4, 1, 10, { cargas: 3 })
         ],
 
@@ -150,8 +142,8 @@
 })();
 </script>
 <script src="ficha/mesa-sync.js?v=20261220k"></script>
-<script src="ficha/ficha.js?v=20261229d"></script>
-<script src="ficha/sessao.js?v=20261228d"></script>
+<script src="ficha/ficha.js?v=20261229y"></script>
+<script src="ficha/sessao.js?v=20261229o"></script>
 <script src="ficha/dados3d.js?v=20261228a"></script>
 </body>
 </html>

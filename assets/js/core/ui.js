@@ -61,6 +61,7 @@ export function openModal({ title, body, className = '', actions = [], onMount, 
   stack.push(api);
   requestAnimationFrame(() => wrap.classList.add('is-open'));
   onMount?.(api);
+  window.BarraUpDown?.ligar(wrap.querySelector('.modal'), { fora: 10 });   // barra de SOBE e DESCE, se não couber na tela
   (wrap.querySelector('[autofocus]') || wrap.querySelector('input, select, textarea, .modal-foot .btn'))?.focus({ preventScroll: true });
   sfx('open');
   return api;

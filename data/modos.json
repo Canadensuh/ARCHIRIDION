@@ -1,0 +1,24 @@
+{
+  "_ajuda": "As PORTAS da área JOGAR e os episódios de cada uma. bloqueado: true = porta/episódio com cadeado. imagem = caminho em assets-supabase/ (sem imagem = porta com '?'). 'total' completa a lista com episódios trancados. Episódio com 'link' abre esse endereço; sem link, mostra o 'aviso'.",
+  "modos": [
+    {
+      "id": "intervallo", "nome": "Intervallo", "imagem": "jogar/portas/intervallo.webp", "total": 9, "tituloPadrao": "Intervallo",
+      "episodios": [
+        { "titulo": "O Quadro", "imagem": "jogar/episodios/intervallo-1.webp", "data": "10/05/2026 22:00", "estado": "ACABOU", "aviso": "O Quadro já terminou." },
+        { "titulo": "A Fada", "imagem": "jogar/episodios/intervallo-2.webp", "data": "??/??/???? ??:??", "estado": "EM BREVE", "aviso": "A Fada ainda vai estrear." }
+      ]
+    },
+    {
+      "id": "chronicles", "nome": "Chronicles", "imagem": "jogar/portas/chronicles.webp", "total": 9, "bloqueado": true,
+      "episodios": [{ "titulo": "O Hotel", "imagem": "jogar/portas/chronicles.webp", "bloqueado": true }]
+    },
+    {
+      "id": "memories", "nome": "Memories", "imagem": "jogar/portas/memories.webp", "total": 9, "bloqueado": true,
+      "episodios": [{ "titulo": "Anteriormente", "imagem": "jogar/portas/memories.webp", "bloqueado": true }]
+    },
+    {
+      "id": "fractures", "nome": "Fractures", "imagem": "jogar/portas/fractures.webp", "total": 4, "bloqueado": true,
+      "episodios": [{ "titulo": "Distorção", "imagem": "jogar/portas/fractures.webp", "bloqueado": true }]
+    }
+  ]
+}

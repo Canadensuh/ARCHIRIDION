@@ -106,10 +106,9 @@ function podeTrocarArma() {
     return false;
 }
 function recusarNaMesa() { tocar(window.CATALOGO.GRID.SONS.naoPodeMarcar, 0.6); }
-/* TIPO DE DANO de uma arma do inventário (CATALOGO.ARMAS) */
+/* ÍCONE do tipo de uma arma do inventário: o do dano ou, nas ESPECIAIS, o do efeito (CATALOGO.iconeDaArma) */
 function tipoDoItem(item) {
-    const w = item && window.CATALOGO.ARMAS[item.catalogId];
-    return (w && window.CATALOGO.IMG.DANO[w.tipo]) || null;
+    return item ? window.CATALOGO.iconeDaArma(item.catalogId) : null;
 }
 /* PONTOS de um TESTE agora: os da tabela + os bônus dos itens */
 function pontosDe(nome) {
@@ -592,6 +591,7 @@ function htmlHab() {
         <div class="loja-prateleiras" id="collectGrid"></div>
         <div class="loja-vitrine vazia" id="lojaVitrine">
             <div class="redoma"><img class="redoma-item" id="redomaItem" alt=""></div>
+            <img class="vitrine-gancho" src="${C.GRID.CORRENTE.GANCHO_DIR}" alt="" draggable="false">   <!-- segura o card, vindo da borda direita -->
             <div class="vitrine-card" id="vitrineCard"></div>
             <div class="vitrine-compra">
                 <div class="loja-preco grande"><b id="vitrinePreco"></b><img src="${IMG.MOEDA_BOLSA}" alt="moedas"></div>
@@ -667,9 +667,6 @@ palco.innerHTML = `
     <div class="pos-perfil">${htmlPerfil()}</div>
     <button type="button" class="btn-voltar" id="btnVoltar" aria-label="Voltar"><img src="${CATALOGO.A('tela-inicial/contrato/voltar.webp')}" alt="" draggable="false"></button>
     <div class="pos-barras">${htmlBarras()}</div>
-    <button class="moeda-bolsa vazia" id="moedaBolsa" title="Moedas da bolsa" aria-label="Moedas da bolsa">
-        <img src="${IMG.CLASH.COROA}" alt=""><span class="mb-num" id="moedaBolsaNum"></span>
-    </button>
     <div class="pos-ataque">${htmlAtaque()}</div>
     <div class="pos-clash">${htmlClash()}</div>
     <div class="deck-cartas" id="deckCartas"></div>
@@ -751,23 +748,22 @@ const Vitais = window.Vitais = {};
     const errou = (weapon) => Math.random() * 100 < weapon.falha;
 
     /* ---------- MOEDAS DA BOLSA ----------
-       Uma moeda (igual à do Clash Coin) no canto inferior direito do retrato,
-       com a quantidade em algarismo romano em cima: 0 = não aparece ·
-       1 = só a moeda · 2…10 = II…X. Z tira uma · X põe uma.
+       Fica no INVENTÁRIO, na coluna dos itens fixos, embaixo do UNIFORME (renderInventory põe bolsaEl na casa):
+       a moeda (a mesma da loja) e o contador no canto direito de baixo. Os botões + e − do inventário põem e tiram uma. Morreu (vida ou sanidade 0) = perde todas.
        (Levar moedas da bolsa para o lado do Clash Coin SAIU em 2026-12-20.) */
-    const MOEDAS_MAX = 10;
-    const ROMANOS = ['', '', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    const MOEDAS_MAX = 30;
     let currentIndex = clamp(Mesa.get('moedas', V.moedasIniciais), 0, MOEDAS_MAX);
     let voltando = 0;                   // moedas voando do Clash para a bolsa (só aparecem ao chegar)
-    const bolsaEl = document.getElementById('moedaBolsa');
-    const bolsaNum = document.getElementById('moedaBolsaNum');
+    const bolsaEl = document.createElement('div');
+    bolsaEl.className = 'moeda-bolsa'; bolsaEl.title = 'MOEDAS';
+    bolsaEl.innerHTML = `<img class="mb-moeda" src="${IMG.MOEDA_BOLSA}" alt="Moedas" draggable="false"><span class="mb-num"></span>`;
+    const bolsaNum = bolsaEl.querySelector('.mb-num');
     let bolsaMostrada = -1;
     function updateNumber() {
         const n = Math.max(0, currentIndex - voltando);
         if (n === bolsaMostrada) return;
         bolsaMostrada = n;
-        bolsaEl.classList.toggle('vazia', n === 0);
-        bolsaNum.textContent = ROMANOS[n] || '';
+        bolsaNum.textContent = n;
         bolsaEl.classList.remove('mudou'); void bolsaEl.offsetWidth; bolsaEl.classList.add('mudou');
     }
     Moedas.bolsa = {
@@ -796,7 +792,7 @@ const Vitais = window.Vitais = {};
         return ok;
     }
     function increaseCoin() {
-        if (currentIndex < MOEDAS_MAX) { currentIndex++; updateNumber(); tocar(SONS.coinNormal); }
+        if (currentIndex < MOEDAS_MAX && lifeCurrent > 0 && sanityCurrent > 0) { currentIndex++; updateNumber(); tocar(SONS.coinNormal); }   // morto não ganha moedas
         else tocar(SONS.coinFail);
         updateAllRelicsDisabled(); updateCoinsDisplay();
     }
@@ -818,12 +814,11 @@ const Vitais = window.Vitais = {};
     const dicePanel = document.getElementById('dicePanel');
     const pecasVida = ['vidaPerfil', 'vidaBarras', 'vidaAtaque'].map(id => document.getElementById(id));
 
-    /* a arma i usa a moldura Arma_Icon? (arma do inventário equipada ou arma "normal")
-       → leva o Shift_Button e o ícone do tipo de dano por cima */
+    /* ícone em cima do Shift_Button: o tipo (ou efeito) da arma do inventário; nos golpes, o do personagem
+       (typeIcon) ou, no SOCO e no CHUTE, CONTUNDENTE */
     function visualDaArma(i) {
         const it = equipadas[i], w = armas[i];
-        const base = !!it || w.imagem === IMG.ARMAS.BASE;
-        return { base, tipo: base ? ((it && tipoDoItem(it)) || w.typeIcon || null) : null };
+        return { tipo: it ? tipoDoItem(it) : (w.typeIcon || IMG.DANO.CONTUNDENTE) };
     }
     /* A ARMA EM USO no lugar i (0 = SOCO · 1 = CHUTE).
        Arma do inventário no slot → SUBSTITUI o golpe do personagem: números de CATALOGO.ARMAS; os efeitos
@@ -859,7 +854,7 @@ const Vitais = window.Vitais = {};
             arma: armaIdx, armaNome: arma().name, armaImagem: armas[armaIdx].imagem,
             armaItem: (equipadas[armaIdx] && equipadas[armaIdx].icon) || null,   // arma do inventário equipada (ícone em cima da moldura Arma_Icon)
             armaCard: cardDaArma(equipadas[armaIdx]),
-            armaTipo: visualDaArma(armaIdx).tipo,                                 // tipo de dano em cima do Shift_Button (só Arma_Icon)                             // o card dela: pendurado na mesa durante o turno (sessao.js)
+            armaTipo: visualDaArma(armaIdx).tipo,                                 // tipo de dano em cima do Shift_Button                             // o card dela: pendurado na mesa durante o turno (sessao.js)
             cargas: Object.assign({}, cargas),
             morto: lifeCurrent === 0 || sanityCurrent === 0
         };
@@ -902,8 +897,14 @@ const Vitais = window.Vitais = {};
         else if (sanityCurrent <= 20) sanityFiller.classList.add('pulse-medium');
         else if (sanityCurrent <= 30) sanityFiller.classList.add('pulse-low');
     }
+    /* MORREU: a bolsa esvazia (reviver não devolve) */
+    function perderMoedas() {
+        if (!currentIndex) return;
+        currentIndex = voltando = 0;
+        updateNumber(); updateAllRelicsDisabled(); updateCoinsDisplay();
+    }
     function updateDeathEffect() {
-        if (lifeCurrent === 0 || sanityCurrent === 0) { barsContainer.classList.add('death'); coinOverlay.classList.add('death'); dicePanel.classList.add('disabled'); }
+        if (lifeCurrent === 0 || sanityCurrent === 0) { barsContainer.classList.add('death'); coinOverlay.classList.add('death'); dicePanel.classList.add('disabled'); perderMoedas(); }
         else { barsContainer.classList.remove('death'); coinOverlay.classList.remove('death'); dicePanel.classList.remove('disabled'); }
     }
     function updateLife() {
@@ -1087,10 +1088,9 @@ const Vitais = window.Vitais = {};
         if (item && item.icon) { mainArmaItem.src = item.icon; mainArmaItem.alt = item.name || ''; mainArmaItem.hidden = false; }
         else { mainArmaItem.hidden = true; mainArmaItem.removeAttribute('src'); }
         /* CAMADAS (de baixo para cima): Arma_Icon · arma do inventário · Shift_Button · tipo de dano.
-           Punch_Icon / Kick_Icon → só o ícone (sem Shift_Button e sem tipo).
-           Arma_Icon → Shift_Button por cima e, em cima dele, o tipo (Corte · Perfuração · Contundente). */
+            SOCO, CHUTE e armas: todos levam o Shift_Button por cima e, em cima dele, o tipo (Corte · Perfuração · Contundente, ou o efeito das ESPECIAIS). */
         const v = visualDaArma(armaIdx);
-        mainArmaShift.hidden = !v.base;
+        mainArmaShift.hidden = false;
         if (v.tipo) { if (mainArmaTipo.getAttribute('src') !== v.tipo) mainArmaTipo.src = v.tipo; mainArmaTipo.hidden = false; }
         else { mainArmaTipo.hidden = true; mainArmaTipo.removeAttribute('src'); }
     }
@@ -1195,13 +1195,13 @@ const Vitais = window.Vitais = {};
     mainContainer.addEventListener('contextmenu', (e) => { e.preventDefault(); hideProfileTooltip(); hideHabTooltip(); showMainTooltip(e); });
     document.querySelectorAll('.mod-vida .hab-dice').forEach(el => { el.addEventListener('contextmenu', (e) => { e.preventDefault(); hideProfileTooltip(); hideMainTooltip(); showHabTooltip(el.id, e); }); });
 
-    /* O valor do dano/desvio aparece no botão da arma (como no LifeBar original)
+    /* O valor do dano aparece no botão da arma (como no LifeBar original)
        E TAMBÉM sobe em cima da peça do personagem no tabuleiro (sessao.js). */
     const mainDigits = document.getElementById('mainDigits');
     let digitosTimer = null, digitosFade = null;
     [...Object.values(IMG.DIGITOS), IMG.CRITICO].forEach(u => { new Image().src = u; });   // já carregados no primeiro ataque
     const digitosHtml = (valor) => String(valor).split('').map(d => `<img class="digit-img" src="${IMG.DIGITOS[d]}" alt="${d}">`).join('');
-    /* imagem = só o ícone (erro, evade) · critico = ícone do CRÍTICO à esquerda e o dano em VERMELHO à direita */
+    /* imagem = só o ícone (erro) · critico = ícone do CRÍTICO à esquerda e o dano em VERMELHO à direita */
     function mostrarNoBotao(valor, imagem, critico) {
         clearTimeout(digitosTimer); clearTimeout(digitosFade);
         mainDigits.classList.remove('show', 'fade-out');
@@ -1262,16 +1262,6 @@ const Vitais = window.Vitais = {};
             Mesa.evento('troca-arma', { arma: arma().name, som: antes.switchSound || null });
             return;
         }
-        if (e.shiftKey) {
-            const wep = arma();
-            const isEvade = Math.random() * 100 < wep.dodge;      // DODGE = % de chance do desvio perfeito
-            const dodgeVal = randomInt(1, Math.max(1, wep.dodge));             // não foi perfeito: o valor do desvio
-            mostrarNoBotao(dodgeVal, isEvade ? IMG.EVADE : null);
-            const som = isEvade ? wep.dodgeSound : wep.shiftSound;
-            tocar(som);
-            Mesa.evento('desvio', { arma: wep.name, valor: dodgeVal, evadiu: isEvade, som: som || null });
-            return;
-        }
         if (!podeAgirNaMesa()) return;                        // turno de outro jogador: não ataca
         atacar();
     });
@@ -1311,10 +1301,8 @@ const Vitais = window.Vitais = {};
         if (Palco.aba !== 'ficha' || Palco.digitando()) return;
         if (e.ctrlKey || e.altKey || e.metaKey) return;
         const key = e.key.toLowerCase();
-        if (['q', 'w', 'e', 'r', 'a', 's', 'd', 'f', 'z', 'x', 't'].includes(key)) e.preventDefault();
-        if (key === 'z') decreaseCoin(1);
-        else if (key === 'x') increaseCoin();
-        else if (key === 'q') applyDamage(10);
+        if (['q', 'w', 'e', 'r', 'a', 's', 'd', 'f', 't'].includes(key)) e.preventDefault();
+        if (key === 'q') applyDamage(10);
         else if (key === 'w') applyDamage(1);
         else if (key === 'e') increaseLife(1);
         else if (key === 'r') increaseLife(10);
@@ -1385,6 +1373,8 @@ const Vitais = window.Vitais = {};
         moedasMax: MOEDAS_MAX,
         /** Compra na LOJA. false = moedas insuficientes. */
         pagar: (n) => decreaseCoin(n),
+        /** Botões + e − do INVENTÁRIO: põe ou tira uma moeda. */
+        mudarMoedas(delta) { if (delta > 0) increaseCoin(); else decreaseCoin(1); },
         /** Cupom Violeta: as moedas da compra voltam. */
         devolver(n) { currentIndex = Math.min(MOEDAS_MAX, currentIndex + n); updateNumber(); updateAllRelicsDisabled(); updateCoinsDisplay(); },
         publicar,                       // os pontos dos TESTES mudaram: o card na mesa muda junto
@@ -3682,12 +3672,12 @@ const Hab = (function iniciarHab() {
         searchInput.addEventListener('input', renderSkills);
 
         document.getElementById('btn-plus').addEventListener('click', () => {
-            if (currentPage === 'inventory') return window.invFunctions?.changeQty?.(1);
+            if (currentPage === 'inventory') return Vitais.mudarMoedas(1);      // no inventário, + e − são das MOEDAS
             if (window.sinFunctions?.getSelectedIndex() !== -1) window.sinFunctions.changeValue(1);
             else changeSkillValue(1);
         });
         document.getElementById('btn-minus').addEventListener('click', () => {
-            if (currentPage === 'inventory') return window.invFunctions?.changeQty?.(-1);
+            if (currentPage === 'inventory') return Vitais.mudarMoedas(-1);
             if (window.sinFunctions?.getSelectedIndex() !== -1) window.sinFunctions.changeValue(-1);
             else changeSkillValue(-1);
         });
@@ -3759,7 +3749,8 @@ const Hab = (function iniciarHab() {
         const collectClose    = document.getElementById('collectClose');
         const collectSearch   = document.getElementById('collectSearch');
         const collectGrid     = document.getElementById('collectGrid');
-        window.BarraUpDown?.ligar(collectGrid, { largura: 30, margem: 6 });   // barra de SOBE e DESCE (UpDown)
+        window.BarraUpDown?.ligar(collectGrid, { margem: 0 });   // barra de SOBE e DESCE (UpDown)
+        window.BarraUpDown?.ligar(grid, { fora: 56 });
 
         const catalogoPorId = {};
         CONFIG.ITEMS_CATALOG.forEach(it => { catalogoPorId[it.id] = it; });
@@ -3815,6 +3806,14 @@ const Hab = (function iniciarHab() {
                 return `<div class="skill-badge"><img class="skill-icon" src="${icon}" alt="${esc(trimmed)}" /><span class="skill-name">${esc(trimmed)}</span></div>`;
             }).join('');
         }
+        /* MOEDAS: não é um item de verdade (não ocupa slots[]), mas clica e mostra o CARD como os outros */
+        const ITEM_MOEDAS = {
+            name: 'MOEDAS', icon: IMG.MOEDA_BOLSA, level: 1, effect: 'AUMENTO_DE_MOEDA',
+            desc: `As moedas que você carrega, até o limite de ${Vitais.moedasMax}. Servem para comprar armas e relíquias na loja O Relicário. Quem morre perde todas.`,
+            skill: ['Profissão', 'Atualidades']
+        };
+        const casaMoedas = () => FIXED_SLOTS.find(i => !slots[i]);      // a 1ª casa livre depois dos itens fixos (embaixo do UNIFORME)
+        const itemDaCasa = (i) => slots[i] || (i >= 0 && i === casaMoedas() ? ITEM_MOEDAS : null);
         function updateDetailCard(item) {
             if (!item) { detailWrap.classList.remove('active'); return; }
             detailWrap.classList.add('active');
@@ -3897,6 +3896,12 @@ const Hab = (function iniciarHab() {
                         pedirUso(i);
                     });
                     if (!fixed) card.addEventListener('mousedown', (e) => iniciarArrasto(e, i, card));
+                } else if (i === casaMoedas() && Moedas.bolsa) {
+                    slot.classList.add('has-item');
+                    if (i === selectedSlotIndex) slot.classList.add('selected');
+                    slot.addEventListener('click', (e) => { e.stopPropagation(); selectSlot(i); });
+                    Moedas.bolsa.el.style.opacity = term && !'moedas'.includes(term) ? '0.15' : '';
+                    slot.appendChild(Moedas.bolsa.el);
                 } else if (fixed) {
                     const dot = document.createElement('span');
                     dot.className = 'dot-icon'; dot.textContent = '•';
@@ -4143,8 +4148,8 @@ const Hab = (function iniciarHab() {
             }
             playSound('click-sound');
             renderInventory();
-            updateViewer(slots[selectedSlotIndex] || null);
-            updateDetailCard(slots[selectedSlotIndex] || null);
+            updateViewer(itemDaCasa(selectedSlotIndex));
+            updateDetailCard(itemDaCasa(selectedSlotIndex));
         }
         function removeItemFromSlot(index) {
             if (index < 0 || index >= TOTAL_SLOTS || !slots[index]) return;
@@ -4156,7 +4161,7 @@ const Hab = (function iniciarHab() {
         }
         function selectSlot(index) {
             if (index < 0 || index >= TOTAL_SLOTS) return;
-            const item = slots[index];
+            const item = itemDaCasa(index);
             if (!item) return;
             selectedSlotIndex = index;
             playSound('select-sound');
@@ -4236,7 +4241,9 @@ const Hab = (function iniciarHab() {
         C.LOJAS.forEach((l, i) => {
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'loja-gaveta'; b.style.setProperty('--i', i);
-            b.innerHTML = `<span class="gaveta-rot">${esc(l.nome)}</span>`;   // igual aos botões do Lobby
+            // igual aos botões do Lobby, com o item que representa a seção ao lado do nome (campo icone em C.LOJAS)
+            const icone = CONFIG.ITEMS_CATALOG.find(it => it.id === l.icone)?.icon;
+            b.innerHTML = `${icone ? `<img class="gaveta-ico" src="${icone}" alt="" draggable="false">` : ''}<span class="gaveta-rot${l.nome.length > 10 ? ' longo' : ''}">${esc(l.nome)}</span>`;
             b.addEventListener('click', () => { abrirSecao(i); playSound('select-sound'); });
             lojaAbas.appendChild(b);
         });
@@ -4311,7 +4318,7 @@ const Hab = (function iniciarHab() {
             document.getElementById('collectSubtitle').textContent = t ? 'PESQUISA' : secao.nome;
             [...lojaAbas.children].forEach((b, i) => b.classList.toggle('ativa', !t && i === lojaAtual));
             const daSecao = (it) => secao.categoria
-                ? it.category === secao.categoria && (C.ARMAS[it.id]?.tipo ?? null) === secao.tipo
+                ? it.category === secao.categoria && C.tipoDaArma(it.id) === secao.tipo
                 : secao.itens.includes(it.id);
             const list = CONFIG.ITEMS_CATALOG
                 .filter(it => t ? normalizeText(it.name).includes(t) : daSecao(it))
@@ -4378,8 +4385,8 @@ const Hab = (function iniciarHab() {
             slots[target] = itemDoCatalogo(catalogItem);
             selectedSlotIndex = target;
             renderInventory();
-            updateViewer(slots[selectedSlotIndex] || null);
-            updateDetailCard(slots[selectedSlotIndex] || null);
+            updateViewer(itemDaCasa(selectedSlotIndex));
+            updateDetailCard(itemDaCasa(selectedSlotIndex));
         }
         collectClose.addEventListener('click', closeCollectModal);
         collectSearch.addEventListener('input', () => renderCollectGrid(collectSearch.value));
@@ -4391,22 +4398,6 @@ const Hab = (function iniciarHab() {
         }, true);
 
 
-        function changeSelectedQty(delta) {
-            if (selectedSlotIndex < 0 || selectedSlotIndex >= TOTAL_SLOTS) return;
-            if (isFixedSlot(selectedSlotIndex)) return;
-            const item = slots[selectedSlotIndex];
-            if (!item) return;
-            if (delta > 0) {
-                comprar(catalogoPorId[item.catalogId], -1);              // mais um igual: também é comprado
-            } else {
-                if (armaTravada(selectedSlotIndex)) return;
-                slots[selectedSlotIndex] = null;
-                selectedSlotIndex = -1;
-                updateViewer(null); updateDetailCard(null);
-                playSound('click-sound');
-                renderInventory();
-            }
-        }
         function resetInventory() {
             if (LARGE_SLOTS.some(i => slots[i]) && LARGE_SLOTS.some(armaTravada)) return;
             slots = new Array(TOTAL_SLOTS).fill(null);
@@ -4446,7 +4437,6 @@ const Hab = (function iniciarHab() {
             fecharLoja: () => { if (collectOverlay.classList.contains('active')) closeCollectModal(); },
             render: renderInventory,
             reset: resetInventory,
-            changeQty: changeSelectedQty,
             getSelectedIndex: () => selectedSlotIndex,
             /* a barra subiu: o card sai do gancho (clique no item de novo para ver) */
             soltarCard() {

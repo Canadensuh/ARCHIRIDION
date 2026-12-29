@@ -65,7 +65,7 @@ window.CATALOGO = (function () {
         SEM:          A('combate/resultados/sem.png'),
         ARC_COIN:     A('combate/moedas/arc-coin.png'),
         COIN_PRESET:  A('combate/moedas/coin-preset.png'),
-        MOEDA_BOLSA:  A('interface/lifebar/arc-coin.png'),      // moedas da bolsa, embaixo da sanidade
+        MOEDA_BOLSA:  A('interface/lifebar/arc-coin.png'),      // moedas da bolsa (inventário, loja)
         /* ícone que aparece em cima da peça no stagger: [nível 1, 2, 3] */
         STAGGER: [
             A('combate/stagger/stagger.png'),
@@ -962,22 +962,22 @@ window.CATALOGO = (function () {
         DODGE: 'Reflexos',
         CURA: 'Medicina'
     };
-    /* ===== LOJA: preço em MOEDAS (as da bolsa, máx. 10) =====
+    /* ===== LOJA: preço em MOEDAS (as da bolsa, máx. 30) =====
        Pelo nível do item (1 · 2 · 3 · 4). POR_ITEM: preço próprio.
        Quem devolve moedas ao usar custa MAIS do que devolve (senão vira moeda infinita). */
     const PRECOS = {
-        ARMA:       [2, 3, 5, 7],
-        UTILITARIO: [1, 2, 3, 4],
-        POR_ITEM: { 'cupom-violeta': 3, 'cartao-black-gold': 6, 'fortuna': 7, 'urna-dourada': 8 }
+        ARMA:       [6, 9, 15, 21],
+        UTILITARIO: [3, 6, 9, 12],
+        POR_ITEM: { 'cupom-violeta': 9, 'cartao-black-gold': 8, 'fortuna': 15, 'urna-dourada': 20 }
     };
     /* ===== SEÇÕES DA LOJA (as gavetas do Relicário) =====
        icone = o item que representa a seção. Cada relíquia fica em UMA seção.
-       As armas entram sozinhas, pelo tipo delas em ARMAS (tipo null = ESPECIAIS).
+       As armas entram sozinhas, pelo tipoDaArma: com EFEITO (Sangramento, Tremor…) = ESPECIAIS (null); as outras, pelo tipo em ARMAS.
        Relíquia nova: pôr o id aqui (fora da lista ela só aparece na pesquisa). */
     const LOJAS = [
         { nome: 'CORTE',       icone: 'guilhotina',         categoria: 'ARMA', tipo: 'CORTE',       itens: [] },
         { nome: 'PERFURAÇÃO',  icone: 'equalizador',        categoria: 'ARMA', tipo: 'PERFURACAO',  itens: [] },
-        { nome: 'CONTUNDENTE', icone: 'martelo-voraz',      categoria: 'ARMA', tipo: 'CONTUNDENTE', itens: [] },
+        { nome: 'CONTUNDENTE', icone: 'punho-de-pedra',     categoria: 'ARMA', tipo: 'CONTUNDENTE', itens: [] },
         { nome: 'ESPECIAIS',   icone: 'manopla-do-destino', categoria: 'ARMA', tipo: null,          itens: [] },
         { nome: 'CURA', icone: 'kit-medico', itens: ['doces-sortidos', 'coxa-de-frango', 'kit-de-sutura', 'bolsa-de-sangue', 'vitalis',
             'restaurador', 'nevoa', 'kit-medico', 'copo-de-licor', 'vinho-de-reserva'] },
@@ -1007,7 +1007,7 @@ window.CATALOGO = (function () {
          acerto   aviso que sobe na mesa em todo ataque · critico: aviso só no crítico
          criticoVida  vida que o usuário recupera no crítico
        UTILITÁRIO usado (botão direito → SIM; sai do inventário):
-         vida · sanidade · escudo · moedas (as do retrato, máx. 10) · lunacy   → no próprio usuário
+         vida · sanidade · escudo · moedas (as da bolsa, máx. 30) · lunacy   → no próprio usuário
          aliados  o mesmo, nas outras fichas abertas · reviver: vida do aliado morto que volta
          dano     dano do arremesso, mostrado como um ataque · bonusCritico: a mais quando sai crítico
          porTurno · turnos   dano por turno (entra no {d} do aviso) · bonusCritico: igual ao de cima
@@ -1129,5 +1129,18 @@ window.CATALOGO = (function () {
         'colosso':              { dano: 48, critico: 12, limiar: 47, dodge: 4,  falha: 14, tipo: 'CONTUNDENTE' }
     };
 
-    return { SUPA, A, IMG, SONS, ASSETS, SINS, SKILLS, DICE, ITEMS_CATALOG, ARMAS, GOLPES, INFLUENCIA, PRECOS, precoDe, LOJAS, CHANCE_CRITICO_ITEM, EFEITOS, GRID, JOGADORES };
+    /* TIPO DA ARMA (seção da loja e ícone do botão de ATAQUE):
+         com efeito próprio (campo effect do item: SANGRAMENTO, TREMOR…) = ESPECIAL → tipo null e o ícone é o do efeito;
+         sem efeito (effect AUMENTO_DE_DANO_CORTANTE / PERFURANTE / CONTUNDENTE) → o tipo de ARMAS e o ícone do dano. */
+    const tipoDaArma = (id) => {
+        const it = ITEMS_CATALOG.find(i => i.id === id);
+        return it && /^AUMENTO_DE_DANO_/.test(it.effect || '') && ARMAS[id] ? ARMAS[id].tipo : null;
+    };
+    const iconeDaArma = (id) => {
+        if (!ARMAS[id]) return null;
+        const it = ITEMS_CATALOG.find(i => i.id === id);
+        return IMG.DANO[tipoDaArma(id)] || (it && ASSETS.EFFECT[it.effect]) || null;
+    };
+
+    return { tipoDaArma, iconeDaArma, SUPA, A, IMG, SONS, ASSETS, SINS, SKILLS, DICE, ITEMS_CATALOG, ARMAS, GOLPES, INFLUENCIA, PRECOS, precoDe, LOJAS, CHANCE_CRITICO_ITEM, EFEITOS, GRID, JOGADORES };
 })();

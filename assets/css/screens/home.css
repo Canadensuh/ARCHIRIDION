@@ -339,6 +339,9 @@
 .mm-ico:hover img, .mm-ico:focus-visible img { transform: rotate(9deg); }
 .mm-ico img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)); }
 
+/* selo NEW! no canto superior direito do botão ANÚNCIOS (enquanto houver 'novo: true' em data/patch-notes.json) */
+.mm-ico .mm-ico-novo, .mm-ico:hover .mm-ico-novo { position: absolute; right: -9px; top: -13px; width: 46px; height: auto; transform-origin: 70% 95%; animation: balanca 2.4s ease-in-out infinite; pointer-events: none; }
+
 /* ---------- CONFIGURAÇÕES (ConfigurationTable 1354×903 → 840×560, no centro da tela) ----------
    Cobre o palco inteiro; o painel + as 2 correntes descem do alto juntos (como as HABILIDADES dos
    Contratos): cai rápido, passa um pouco, dá uma subidinha e para. Clicar fora = sobe de volta. */

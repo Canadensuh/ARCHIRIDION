@@ -12,6 +12,7 @@ import { initAuth } from './services/auth.js';
 
 applySettings();
 bindGlobalUI();
+window.BarraUpDown?.ligarPagina();   // barra de SOBE e DESCE da pagina inteira
 bindHud();
 
 // Primeiro gesto do usuário libera o áudio (política de autoplay) e começa a trilha do menu.

@@ -17,7 +17,7 @@
   color: #1c100a; font-family: var(--font-title); letter-spacing: 1px;
 }
 .op-lista > .mm-config-op { width: 420px; height: 62px; justify-self: center; }
-.op-rola { overflow-y: auto; padding-right: 40px; display: grid; gap: 14px; align-content: start; }   /* a direita fica para a barra UpDown */
+.op-rola { overflow-y: auto; padding-right: 68px; display: grid; gap: 14px; align-content: start; }   /* a direita fica para a barra UpDown */
 .op-vazio { font-size: 30px; text-align: center; padding-top: 100px; }
 
 .op-msg { display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: start; }
@@ -157,6 +157,7 @@
 .mm.is-retrato .op-vista:not(.sc-sala) { background: #d9b79f; }
 .mm.is-retrato .op-vista .mm-config-op { width: 100%; height: 52px; font-size: 26px; }
 .mm.is-retrato .op-msg { grid-template-columns: 70px 1fr; gap: 16px; }
+.mm.is-retrato .op-rola { padding-right: 38px; }
 .mm.is-retrato .op-msg > img { width: 70px; }
 .mm.is-retrato .op-msg-balao::before { top: 22px; }
 .mm.is-retrato :is(.op-msg-balao p, .op-patch li) { font-size: 17px; }

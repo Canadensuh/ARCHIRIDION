@@ -48,6 +48,11 @@ export const CONFIG = {
     menu: 'assets/audio/menu.mp3', // trilha do MAIN MENU (toca depois do primeiro clique/tecla)
   },
 
+  // FAÇA PARTE: para onde vão as respostas (Google Apps Script → planilha do formulário antigo)
+  inscricao: {
+    url: 'https://script.google.com/macros/s/AKfycbyxF4suDCuvXnEiDYfSNh-EECb28yllYZLA-oicQuE2-d8fo0h19c91Wh2tUZl4tjixMw/exec',
+  },
+
   links: {
     youtube: 'https://www.youtube.com/@ARCHIRIDION',
     discord: 'https://discord.gg/VJeNq2aDKq',

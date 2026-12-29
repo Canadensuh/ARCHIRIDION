@@ -11,6 +11,12 @@ const BASE = (CONFIG.assets?.url || 'assets-supabase').replace(/\/+$/, '');
 export const asset = (caminho) =>
   `${BASE}/${String(caminho).replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`;
 
+/**
+ * Assets NOVOS, que ainda não foram enviados ao Supabase: usam a cópia do próprio site (assets-supabase/).
+ * Depois de rodar `python tools/enviar-assets.py`, troque a linha por: export const assetNovo = asset;
+ */
+export const assetNovo = (caminho) => `assets-supabase/${caminho}`;
+
 /** Assets da Tela Inicial (caminhos iguais aos da pasta assets-supabase/). */
 export const ASSET = {
   arc: asset('marca/arc.ico') + '?v=2',   // favicon = ARC Icon Logo
@@ -31,6 +37,7 @@ export const ASSET = {
   newsBorda: asset('tela-inicial/graficos/news-overlay.webp'),   // NewsOverlay (1024×390); a antiga era news-borda-anuncios.png
   newsNovo: asset('tela-inicial/graficos/news-selo-novo.png'),
   newsDisplay: asset('tela-inicial/graficos/news-display.webp'),   // NewsDisplay (balão do título NEWS)
+  newsCam: assetNovo('tela-inicial/graficos/news-cam.webp'),   // NewsCam (584×577): a câmera que filma o NEWS
   suporteMac: asset('tela-inicial/graficos/suporte-mac.png'),
   suporteFem: asset('tela-inicial/graficos/suporte-fem.png'),
   securitySquare: asset('tela-inicial/graficos/security-square.webp') + '?v=2',   // moldura atrás da logo MapleProjectSeries

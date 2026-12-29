@@ -79,7 +79,7 @@ function digitos(n) {
 function fxNumero(j, classe, valor) {
     soltarFx(j, 'fx-dano ' + classe, `<div class="fxd-num">${digitos(valor)}</div>`, 2800);
 }
-/* só o ícone (evade, falha) */
+/* só o ícone (falha) */
 function fxImagem(j, classe, img) {
     soltarFx(j, 'fx-dano ' + classe, `<div class="fxd-num"><img class="fxd-img" src="${img}" alt=""></div>`, 2800);
 }
@@ -150,10 +150,6 @@ function mostrarEvento(slug, ev) {
             /* efeito que o mestre aplica no inimigo (Tremor, Queimadura…) */
             ev.textos.forEach((t, i) => setTimeout(() => fxTexto(j, esc(t), 'fx-aviso'), i * 900));
             break;
-        case 'desvio':
-            if (ev.evadiu) fxImagem(j, 'evade', IMG.EVADE);
-            else fxNumero(j, 'desvio', ev.valor);
-            break;
         case 'pericia':
             fxTexto(j, `${esc(ev.pericia)} · <strong>${ev.total}</strong>`);
             break;
@@ -187,7 +183,7 @@ function htmlInfo(j) {
     const e = estados[j.slug] || {};
     const moedas = num(e.moedas, num(j.moedas, null));
     return `<span class="pi-vida">${num(e.vida, j.vidaMax)}</span><span class="pi-sep">/</span><span class="pi-san">${num(e.sanidade, j.sanidadeMax)}</span>`
-         + `<span class="pi-moeda"><img src="${IMG.CLASH.COROA}" alt="">${moedas === null ? '—' : moedas}</span>`;
+         + `<span class="pi-moeda"><img src="${IMG.MOEDA_BOLSA}" alt="">${moedas === null ? '—' : moedas}</span>`;
 }
 function atualizarInfos() {
     lista.forEach(j => {
@@ -203,21 +199,20 @@ function atualizarInfos() {
 }
 /* ---------- ARMA EM USO: no canto direito do ícone, sempre visível ----------
    Igual ao botão de arma do canto esquerdo da ficha: Punch_Icon / Kick_Icon
-   (arma 1 / arma 2) sozinhos ou, com Arma_Icon (arma do inventário ou arma
-   normal), a arma por cima, o Shift_Button e o ícone do tipo de dano em cima dele.
+   (arma 1 / arma 2) ou Arma_Icon com a arma por cima; em todos, o Shift_Button e o ícone do tipo de dano em cima dele.
    Quem ainda não abriu a ficha aparece com a arma 1 dele (CATALOGO.JOGADORES).
    Fica na CASA, ao lado do ícone (não dentro dele): assim não escurece junto
    quando a corrente começa e fica por cima da corrente e dos ganchos. */
 function armaDe(j) {
     const e = estados[j.slug] || {};
-    const tipo = ('armaTipo' in e) ? e.armaTipo : null;
+    const tipo = e.armaTipo || (e.armaItem ? null : IMG.DANO.CONTUNDENTE);   // SOCO e CHUTE = Contundente
     if (e.armaItem) return { moldura: IMG.ARMAS.BASE, item: e.armaItem, tipo };
     if (e.armaImagem) return { moldura: e.armaImagem, item: null, tipo };
     if (j.slug === EU && F.armas && F.armas.length) {
         const w = F.armas[num(e.arma, 0)] || F.armas[0];
-        return { moldura: w.imagem, item: null, tipo: w.typeIcon || null };
+        return { moldura: w.imagem, item: null, tipo: w.typeIcon || tipo };
     }
-    return { moldura: j.arma || IMG.ARMAS.SOCO, item: null, tipo: j.armaTipo || null };
+    return { moldura: j.arma || IMG.ARMAS.SOCO, item: null, tipo: j.armaTipo || tipo };
 }
 function atualizarArmas() {
     /* tira as que sobraram (casa vazia ou outro personagem nela) */
@@ -242,10 +237,10 @@ function atualizarArmas() {
         if (mold.getAttribute('src') !== w.moldura) mold.src = w.moldura;
         if (w.item) { if (item.getAttribute('src') !== w.item) item.src = w.item; item.hidden = false; }
         else { item.hidden = true; item.removeAttribute('src'); }
-        /* Punch/Kick: só o ícone · Arma_Icon: Shift_Button por cima e o tipo de dano em cima dele */
-        const base = w.moldura === IMG.ARMAS.BASE, tipo = el.querySelector('.pa-tipo');
-        el.querySelector('.pa-shift').hidden = !base;
-        if (base && w.tipo) { if (tipo.getAttribute('src') !== w.tipo) tipo.src = w.tipo; tipo.hidden = false; }
+        /* todos (SOCO, CHUTE e armas): Shift_Button por cima e o tipo em cima dele */
+        const tipo = el.querySelector('.pa-tipo');
+        el.querySelector('.pa-shift').hidden = false;
+        if (w.tipo) { if (tipo.getAttribute('src') !== w.tipo) tipo.src = w.tipo; tipo.hidden = false; }
         else { tipo.hidden = true; tipo.removeAttribute('src'); }
         if (slot.lastElementChild !== el) slot.appendChild(el);   // depois do ícone (o CSS some com ela quando ele morre)
     });

@@ -31,6 +31,7 @@ export async function carregarRecados() {
   const [m, p] = await Promise.all(['mensagens', 'patch-notes'].map((n) => loadJSON(n).catch((err) => { console.warn(err); return {}; })));
   return {
     mensagens: m.mensagens?.length ? m.mensagens.map(mensagem).join('') : vazio('Nenhuma mensagem.'),
+    temNovo: Boolean(p.patches?.some((x) => x.novo)),   // selo NEW! no botão ANÚNCIOS
     anuncios: p.patches?.length ? p.patches.map(patch).join('') : vazio('Nenhum anúncio.'),
   };
 }
