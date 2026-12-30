@@ -15,7 +15,7 @@ window.CATALOGO = (function () {
     const L = (p) => BASE_MESA + p;
 
     const IMG = {
-        SLOT_LOJA: A('loja/shop-slot.webp'),      // Shop Slot: a vitrine de cada item na loja
+        SLOT_LOJA: A('loja/shop-slot.webp') + '?v=2',      // Shop Slot: a vitrine de cada item na loja
         /* peças da loja: botões + SUPORTE MAC/FEM do Lobby (seções), Voltar, Fita (preço), Estante (prateleiras) */
         LOJA_PECAS: {
             BOTAO:   A('tela-inicial/botoes/botao-main-menu.png'),
@@ -65,7 +65,7 @@ window.CATALOGO = (function () {
         SEM:          A('combate/resultados/sem.png'),
         ARC_COIN:     A('combate/moedas/arc-coin.png'),
         COIN_PRESET:  A('combate/moedas/coin-preset.png'),
-        MOEDA_BOLSA:  A('interface/lifebar/arc-coin.png'),      // moedas da bolsa (inventário, loja)
+        MOEDA_BOLSA:  A('interface/lifebar/arc-coin.png') + '?v=2',      // moedas da bolsa (inventário, loja)
         /* ícone que aparece em cima da peça no stagger: [nível 1, 2, 3] */
         STAGGER: [
             A('combate/stagger/stagger.png'),

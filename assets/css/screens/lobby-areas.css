@@ -6,12 +6,12 @@
 /* ---------- NEWSCAM: canto inferior direito da tela do NEWS, com a lente (ponta esquerda) para cima ----------
    Gira devagar em volta do próprio eixo: a ponta sobe e desce, como se filmasse os anúncios. */
 .mm-newscam {
-  left: 440px; top: 180px; width: 140px; height: 138px; z-index: 6; pointer-events: none;
-  transform-origin: 62% 58%; rotate: 14deg;
+  left: 450px; top: 201px; width: 120px; height: 92px; z-index: 6; pointer-events: none;
+  transform-origin: 62% 58%; rotate: 0deg;
   filter: brightness(1.55) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
   animation: newscam 7s ease-in-out infinite alternate;
 }
-@keyframes newscam { from { rotate: 5deg; } to { rotate: 25deg; } }
+@keyframes newscam { from { rotate: -10deg; } to { rotate: 10deg; } }
 .mm-news-ctrl { right: 138px; }   /* as setas dão lugar à câmera */
 
 /* ---------- JOGAR: a câmera vai para a DIREITA ----------

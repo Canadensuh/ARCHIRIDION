@@ -37,7 +37,7 @@ export const ASSET = {
   newsBorda: asset('tela-inicial/graficos/news-overlay.webp'),   // NewsOverlay (1024×390); a antiga era news-borda-anuncios.png
   newsNovo: asset('tela-inicial/graficos/news-selo-novo.png'),
   newsDisplay: asset('tela-inicial/graficos/news-display.webp'),   // NewsDisplay (balão do título NEWS)
-  newsCam: assetNovo('tela-inicial/graficos/news-cam.webp'),   // NewsCam (584×577): a câmera que filma o NEWS
+  newsCam: asset('tela-inicial/graficos/news-cam.webp') + '?v=2',   // NewsCam (400×305): a câmera que filma o NEWS
   suporteMac: asset('tela-inicial/graficos/suporte-mac.png'),
   suporteFem: asset('tela-inicial/graficos/suporte-fem.png'),
   securitySquare: asset('tela-inicial/graficos/security-square.webp') + '?v=2',   // moldura atrás da logo MapleProjectSeries
